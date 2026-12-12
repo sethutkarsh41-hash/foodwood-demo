@@ -630,6 +630,7 @@ body[data-mood="drinks"] .menu-section{background:#dce8e6}
 .checkout-panel{border-radius:14px}
 .toast{background:#291a19;border-radius:10px}
 .poster-visual .hero-image{animation:foodwood-hero-zoom 18s ease-in-out infinite alternate;will-change:transform}
+.poster-visual.is-loop-paused .hero-image,body.page-hidden .poster-visual .hero-image{animation-play-state:paused}
 @keyframes foodwood-hero-zoom{from{transform:scale(1.015)}to{transform:scale(1.105)}}
 @media(max-width:900px){
  .hero-poster{min-height:570px;grid-template-columns:.85fr 1.15fr;gap:25px}
@@ -1022,6 +1023,21 @@ function initFoodwoodMotion(){
  window.foodwoodRefreshMotion();ScrollTrigger.refresh();
 }
 if(document.readyState==='complete')initFoodwoodMotion();else window.addEventListener('load',initFoodwoodMotion,{once:true});
+
+/* Pause the decorative hero loop when it cannot be seen. */
+(function(){
+ const visual=document.querySelector('.poster-visual');
+ if(!visual)return;
+ if('IntersectionObserver'in window){
+  const observer=new IntersectionObserver(function(entries){
+   entries.forEach(function(entry){visual.classList.toggle('is-loop-paused',!entry.isIntersecting)});
+  },{threshold:0.05});
+  observer.observe(visual);
+ }
+ document.addEventListener('visibilitychange',function(){
+  document.body.classList.toggle('page-hidden',document.hidden);
+ });
+})();
 </script>
 </body>
 </html>
