@@ -8,6 +8,16 @@ Open `index.html` in a browser, or serve this folder with any static file server
 ## Deploy free
 Upload the folder to a GitHub repository and connect it to Cloudflare Pages, using the repository root as the output directory. No build command is needed. The free `*.pages.dev` address is suitable for a demo, subject to Cloudflare's current plan limits and name availability.
 
+
+## Experience and motion
+
+The homepage uses a food-led poster hero and a scroll-led menu. The page atmosphere shifts as visitors move through the Classic, Veggie, Sides and Drinks sections.
+
+- **GSAP + ScrollTrigger** orchestrate the hero entrance, image parallax and section reveals.
+- **Lenis** provides smooth scrolling and is synchronized with GSAP ScrollTrigger.
+- The motion respects `prefers-reduced-motion`; native scrolling remains the fallback if the optional libraries fail to load.
+- These libraries are loaded from public CDNs, so the animated enhancements require an internet connection. The menu, cart and WhatsApp order handoff remain plain HTML/CSS/JavaScript.
+
 ## Order flow
 - Customers browse a sample menu, add/remove quantities, and enter delivery details.
 - Checkout opens a prefilled WhatsApp message addressed to **+91 90052 65561**.
