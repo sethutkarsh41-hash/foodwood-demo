@@ -114,35 +114,123 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @media(prefers-reduced-motion:reduce){
   .hero-photo,.food-image img,.food-card,.cart-btn{transition:none!important}
 }
+
+/* Foodwood art direction: bold pizzeria poster, warm paper + tomato red + olive */
+:root{--paper:#f4eddf;--cream:#fffaf0;--ink:#20231a;--muted:#77776b;--line:#ded5c5;--red:#e33f26;--red-dark:#bd2d1c;--yellow:#f4c84f}
+body{background:var(--paper)}
+.topbar{background:var(--red);color:#fff9e9;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.topbar b{color:#ffe28a}
+header{background:rgba(244,237,223,.94);border-bottom:1px solid #d9cebb}
+.brand-mark{background:var(--red);border-radius:4px 15px 4px 15px;transform:rotate(-8deg)}
+.hero-poster{padding:42px 0 38px;grid-template-columns:.92fr 1.08fr;gap:clamp(24px,4vw,58px);min-height:600px;align-items:center}
+.poster-copy{padding:22px 0 22px 8px}
+.poster-copy .hero-kicker{background:#fff8e9;border:1px solid #e4d6c0;color:#b93825;border-radius:4px;padding:9px 12px;letter-spacing:.16em}
+.poster-copy h1{font-family:'DM Sans',sans-serif;font-size:clamp(66px,8.1vw,112px);font-weight:900;line-height:.79;letter-spacing:-.105em;margin:29px 0 26px;text-transform:uppercase;color:#20231a}
+.poster-copy h1 em{color:var(--red);font-style:normal}
+.hero-period{color:#20231a}
+.poster-copy>p{max-width:385px;color:#65665b;font-size:15px;line-height:1.8}
+.poster-copy .hero-actions{margin-top:25px;gap:9px}
+.poster-copy .hero-primary{background:var(--red);border-radius:5px;box-shadow:5px 5px 0 #20231a;padding:16px 19px;font-size:11px;letter-spacing:.055em}
+.poster-copy .hero-primary:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 #20231a}
+.poster-copy .hero-secondary{background:transparent;border:1px solid #bfb5a4;border-radius:5px;padding:15px 17px;font-size:11px;letter-spacing:.05em}
+.poster-foot{display:flex;align-items:center;gap:12px;margin-top:37px}
+.poster-star{display:grid;place-items:center;width:38px;height:38px;background:#f2c94e;color:#22251c;font-size:20px;border-radius:50%}
+.poster-foot strong,.poster-foot small{display:block}
+.poster-foot strong{font-size:10px;letter-spacing:.11em}
+.poster-foot small{font-size:11px;color:#77776b;margin-top:4px}
+.poster-visual{height:535px;min-height:0;border-radius:5px;background:#d79b57;box-shadow:12px 12px 0 #20231a;overflow:hidden}
+.poster-visual .hero-photo{inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2;transform:none;filter:saturate(1.13) contrast(1.04)}
+.poster-visual:hover .hero-photo{transform:scale(1.035)}
+.poster-grain{position:absolute;inset:0;background:linear-gradient(180deg,#14170e5c 0%,transparent 34%,transparent 55%,#14170eb8 100%);pointer-events:none}
+.poster-topline{position:absolute;left:22px;right:22px;top:20px;display:flex;justify-content:space-between;color:#fff8e9;font-size:9px;font-weight:800;letter-spacing:.16em}
+.poster-orbit{position:absolute;right:24px;top:70px;width:105px;height:105px;border-radius:50%;background:#f4c84f;color:#22251c;display:flex;align-items:center;justify-content:center;flex-direction:column;transform:rotate(11deg);box-shadow:5px 5px 0 #20231a}
+.poster-orbit span{font-size:10px;font-weight:900;letter-spacing:.16em}
+.poster-orbit b{font-size:26px;line-height:1.1}
+.poster-bottom{position:absolute;left:24px;bottom:25px;right:24px;display:flex;justify-content:space-between;align-items:end;color:white}
+.poster-bottom>span{font-weight:900;font-size:clamp(32px,4vw,54px);line-height:.82;letter-spacing:-.07em}
+.poster-bottom>b{font-size:clamp(48px,6vw,76px);line-height:.8;letter-spacing:-.08em}
+.poster-bottom>b span{font-size:.45em;vertical-align:top;color:#f4c84f}
+.poster-side-note{position:absolute;left:24px;top:44%;writing-mode:vertical-rl;transform:rotate(180deg);color:#fff8e9;font-size:9px;letter-spacing:.2em;font-weight:900}
+.poster-strip{border-top:2px solid #20231a;border-bottom:2px solid #20231a;margin-bottom:18px}
+.poster-strip .fresh-item{padding:18px 22px}
+.poster-strip .fresh-number{font-family:'DM Sans',sans-serif;font-weight:900;color:var(--red);font-size:19px}
+.poster-strip .fresh-item b{font-size:12px;letter-spacing:-.02em}
+.menu-section{padding:62px 0 78px}
+.section-head h2{font-family:'DM Sans',sans-serif;font-weight:900;letter-spacing:-.065em}
+.eyebrow{color:var(--red)}
+.filter{border-radius:5px}
+.filter.active{background:var(--red);border-color:var(--red)}
+.search{border-radius:5px}
+.food-card{border-radius:5px;background:var(--cream);border-color:#e1d7c7}
+.food-card:hover{border-color:var(--red)}
+.food-image{background:#e9ddc9}
+.tag{border-radius:3px;background:#f4c84f;color:#20231a}
+.add-btn{border-radius:4px;background:#f5e5d2;color:#b93825}
+.add-btn:hover{background:var(--red)}
+.why{background:#20231a}
+.admin{background:#eee5d5}
+.primary,.cart-btn{border-radius:5px}
+.cart-btn{background:#20231a}
+.drawer,.checkout-panel{border-radius:8px}
+@media(max-width:850px){
+ .hero-poster{grid-template-columns:1fr;gap:24px;padding-top:36px;min-height:0}
+ .poster-copy{padding:8px 0}
+ .poster-copy h1{font-size:clamp(76px,13vw,108px)}
+ .poster-visual{height:440px}
+}
+@media(max-width:560px){
+ .topbar{font-size:8px;letter-spacing:.08em;padding:9px 7px}
+ .hero-poster{padding:32px 0 27px;gap:22px}
+ .poster-copy h1{font-size:clamp(66px,18vw,88px);margin:23px 0 20px}
+ .poster-copy>p{font-size:13px;line-height:1.7}
+ .poster-copy .hero-primary{padding:14px 13px;font-size:9px}
+ .poster-copy .hero-secondary{padding:13px 12px;font-size:9px}
+ .poster-foot{margin-top:25px}
+ .poster-visual{height:355px;box-shadow:7px 7px 0 #20231a}
+ .poster-topline{left:14px;right:14px;top:14px;font-size:7px}
+ .poster-orbit{width:77px;height:77px;right:14px;top:57px}
+ .poster-orbit span{font-size:8px}
+ .poster-orbit b{font-size:19px}
+ .poster-side-note{left:14px;font-size:7px}
+ .poster-bottom{left:16px;right:16px;bottom:18px}
+ .poster-bottom>span{font-size:37px}
+ .poster-bottom>b{font-size:54px}
+ .poster-strip{grid-template-columns:1fr;margin-bottom:5px}
+ .poster-strip .fresh-item{padding:12px 4px}
+ .poster-strip .fresh-item+.fresh-item{border-left:0;border-top:1px solid #d5cbbb}
+ .menu-section{padding:43px 0 52px}
+}
+@media(prefers-reduced-motion:reduce){.poster-visual .hero-photo{transition:none!important}}
+
 </style>
 </head>
 <body>
 <div class="topbar">GOOD FOOD, GOOD MOOD. <b>FREE DELIVERY</b> ON ORDERS OVER ₹499 <span style="opacity:.6">· DEMO STORE</span></div>
 <header><div class="wrap nav"><a class="brand" href="#home" aria-label="Foodwood home"><span class="brand-mark">f.</span>foodwood</a><nav class="navlinks" aria-label="Main navigation"><a href="#menu">Menu</a><a href="#why">Why Foodwood</a><a href="#orders">Order status</a></nav><div class="nav-actions"><button class="pill" onclick="document.querySelector('#menu').scrollIntoView({behavior:'smooth'})">Explore menu</button><button class="cart-btn" onclick="openCart()" aria-label="Open shopping cart">Your box <span class="cart-count" id="cartCount">0</span></button></div></div></header>
-<main id="home"><section class="wrap hero" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <div class="hero-kicker"><span class="kicker-spark">✳</span> THE FOODWOOD EXPERIENCE</div>
-    <h1 id="hero-title">Good days<br>start with<br><em>great pizza.</em></h1>
-    <p>Golden crusts, generous toppings and the kind of cheesy comfort that makes an ordinary day feel like a plan.</p>
+<main id="home"><section class="wrap hero hero-poster" aria-labelledby="hero-title">
+  <div class="hero-copy poster-copy">
+    <div class="hero-kicker"><span class="kicker-spark">✳</span> HOT OUT OF THE OVEN</div>
+    <h1 id="hero-title">THIS IS<br>YOUR <em>PIZZA</em><br>ERA<span class="hero-period">.</span></h1>
+    <p>Big flavour. Golden crust. Extra cheese energy. Your next favourite slice is only a few taps away.</p>
     <div class="hero-actions">
-      <button class="primary hero-primary" onclick="document.querySelector('#menu').scrollIntoView({behavior:'smooth'})">Explore the menu <span aria-hidden="true">↗</span></button>
-      <button class="secondary hero-secondary" onclick="openCart()">Build your box <span aria-hidden="true">＋</span></button>
+      <button class="primary hero-primary" onclick="document.querySelector('#menu').scrollIntoView({behavior:'smooth'})">ORDER YOUR FAVOURITE <span aria-hidden="true">↗</span></button>
+      <button class="secondary hero-secondary" onclick="openCart()">BUILD A BOX <span aria-hidden="true">＋</span></button>
     </div>
-    <div class="hero-signoff">
-      <span class="signoff-icon">✦</span>
-      <span><strong>Made for your kind of craving.</strong><small>Pick your favourite. We'll handle the delicious part.</small></span>
-    </div>
+    <div class="poster-foot"><span class="poster-star">✳</span><span><strong>GOOD FOOD. NO BORING BITES.</strong><small>Pizza nights, lunch breaks, random Tuesdays.</small></span></div>
   </div>
-  <div class="hero-visual">
-    <img class="hero-photo" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1400&q=88" alt="Freshly baked pizza topped with vegetables and melted cheese" fetchpriority="high">
-    <div class="visual-shade"></div>
-    <div class="visual-topline"><span>FOODWOOD / EST. FOR GOOD DAYS</span><span>✳ FRESH CRAVINGS</span></div>
-    <div class="visual-stamp" aria-label="Freshly made"><span>FRESH</span><b>✳</b><span>ALWAYS</span></div>
-    <div class="visual-caption">
-      <div><small>A CLASSIC THAT NEVER MISSES</small><strong>Make room for<br>one more slice.</strong></div>
-      <div class="visual-price"><small>STARTING AT</small><b>₹199</b><span>Margherita</span></div>
-    </div>
+  <div class="hero-visual poster-visual">
+    <img class="hero-photo" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1400&q=88" alt="Freshly baked pizza with colourful toppings and melted cheese" fetchpriority="high">
+    <div class="poster-grain"></div>
+    <div class="poster-topline"><span>FW / 001</span><span>FRESHLY MADE · ALWAYS</span></div>
+    <div class="poster-orbit"><span>HOT</span><b>✳</b><span>STUFF</span></div>
+    <div class="poster-bottom"><span>THE GOOD<br>STUFF</span><b>₹199<span>+</span></b></div>
+    <div class="poster-side-note">MADE FOR<br>SHARING<br>(OR NOT)</div>
   </div>
+</section>
+<section class="fresh-strip wrap poster-strip" aria-label="Foodwood highlights">
+  <div class="fresh-item"><span class="fresh-number">01</span><span><b>Choose your craving</b><small>Classics, veggie favourites and more</small></span></div>
+  <div class="fresh-item"><span class="fresh-number">02</span><span><b>Make it a whole meal</b><small>Add sides and something cold</small></span></div>
+  <div class="fresh-item"><span class="fresh-number">03</span><span><b>Send it. Sorted.</b><small>Review your order on WhatsApp</small></span></div>
 </section>
 <section class="fresh-strip wrap" aria-label="Foodwood highlights">
   <div class="fresh-item"><span class="fresh-number">01</span><span><b>Pick your mood</b><small>Classics, veggie favourites and more</small></span></div>
