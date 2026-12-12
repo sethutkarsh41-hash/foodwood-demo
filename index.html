@@ -285,6 +285,45 @@ body[data-mood="classic"] .topbar,body[data-mood="classic"] .brand-mark,body[dat
   .poster-visual .hero-photo,.poster-orbit{animation:none!important}
 }
 
+
+
+/* PIXELFORGE interaction pass: clear feedback, touch-first ordering and restrained loops */
+button,.filter,.add-btn{ -webkit-tap-highlight-color:transparent }
+button:focus-visible,.filter:focus-visible,.add-btn:focus-visible,.mobile-cart-dock:focus-visible{outline:3px solid #e34d3270;outline-offset:3px}
+.filter{transition:background .2s,color .2s,border-color .2s,transform .2s}
+.filter:active,.add-btn:active,.secondary:active,.primary:active{transform:scale(.97)}
+.add-btn{min-width:76px;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
+.add-btn.is-added{background:var(--green);color:#fff;box-shadow:0 5px 14px #426b4c30;animation:add-confirm .28s ease-out}
+@keyframes add-confirm{0%{transform:scale(.92)}65%{transform:scale(1.07)}100%{transform:scale(1)}}
+.cart-count.bump{animation:cart-bump .34s cubic-bezier(.2,.8,.2,1)}
+@keyframes cart-bump{0%{transform:scale(1)}45%{transform:scale(1.3)}100%{transform:scale(1)}}
+.poster-orbit b{display:block;will-change:transform}
+.pizza-steam{position:absolute;z-index:2;left:51%;top:30%;width:76px;height:76px;pointer-events:none}
+.pizza-steam i{position:absolute;bottom:0;width:15px;height:40px;border-left:2px solid #fff9e8d9;border-radius:50%;filter:drop-shadow(0 1px 2px #17171470);animation:steam-rise 2.7s ease-in-out infinite}
+.pizza-steam i:nth-child(1){left:8px;animation-delay:0s}
+.pizza-steam i:nth-child(2){left:31px;height:48px;animation-delay:.65s}
+.pizza-steam i:nth-child(3){left:53px;height:35px;animation-delay:1.3s}
+@keyframes steam-rise{0%{opacity:0;transform:translate3d(0,12px,0) scale(.8) rotate(8deg)}35%{opacity:.9}100%{opacity:0;transform:translate3d(5px,-25px,0) scale(1.08) rotate(-8deg)}}
+.poster-visual.motion-paused .pizza-steam i{animation-play-state:paused}
+.mobile-cart-dock{display:none}
+.mobile-cart-dock[hidden]{display:none!important}
+@media(max-width:700px){
+  body.has-mobile-cart{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  .mobile-cart-dock{position:fixed;z-index:35;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;min-height:66px;padding:9px 12px;border:1px solid #ffffff24;border-radius:16px;background:#20231a;color:#fffdf7;box-shadow:0 12px 35px #17171438;text-align:left;animation:dock-enter .28s cubic-bezier(.2,.8,.2,1); }
+  .mobile-cart-icon{width:39px;height:39px;flex:none;display:grid;place-items:center;border-radius:12px;background:#ffffff16;font-size:20px}
+  .mobile-cart-copy{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+  .mobile-cart-copy b{font-size:12px}
+  .mobile-cart-copy small{font-size:10px;color:#c5c4b8}
+  .mobile-cart-total{font-size:13px;font-weight:900;white-space:nowrap}
+  .mobile-cart-action{display:flex;align-items:center;gap:5px;background:var(--yellow);color:#20231a;padding:11px 12px;border-radius:10px;font-size:11px;font-weight:900;white-space:nowrap}
+  .mobile-cart-action b{font-size:15px}
+}
+@keyframes dock-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+  .pizza-steam i{animation:none!important;opacity:0}
+  .add-btn.is-added,.cart-count.bump,.mobile-cart-dock{animation:none!important}
+  .poster-orbit b{transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -305,6 +344,7 @@ body[data-mood="classic"] .topbar,body[data-mood="classic"] .brand-mark,body[dat
   <div class="hero-visual poster-visual">
     <img class="hero-photo" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1400&q=88" alt="Freshly baked pizza with colourful toppings and melted cheese" fetchpriority="high">
     <div class="poster-grain"></div>
+    <div class="pizza-steam" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="poster-topline"><span>FW / 001</span><span>FRESHLY MADE · ALWAYS</span></div>
     <div class="poster-orbit"><span>HOT</span><b>✳</b><span>STUFF</span></div>
     <div class="poster-bottom"><span>THE GOOD<br>STUFF</span><b>₹199<span>+</span></b></div>
@@ -327,6 +367,12 @@ body[data-mood="classic"] .topbar,body[data-mood="classic"] .brand-mark,body[dat
 <section class="admin" id="orders"><div class="wrap"><div class="admin-top"><div><div class="eyebrow">For the people behind the oven</div><h2>Order desk</h2><p>A local demo dashboard. Orders placed on this browser appear here.</p><span class="demo-label">Demo data stored on this device</span></div><button class="admin-toggle" onclick="toggleAdmin()" id="adminToggle">Open order desk +</button></div><div class="admin-content" id="adminContent"><div class="admin-cards"><div class="stat"><small>Orders received</small><b id="statOrders">0</b></div><div class="stat"><small>Order value</small><b id="statValue">₹0</b></div><div class="stat"><small>Awaiting action</small><b id="statPending">0</b></div></div><div class="orders"><div class="orders-head"><span>Order</span><span>Customer</span><span>Total</span><span>Status</span></div><div id="orderRows"><div class="admin-empty">No orders yet. Your first pizza order will show up here.</div></div></div><p class="hint">This dashboard uses this browser's local storage only. It is not a secure multi-device restaurant management system. Use WhatsApp to receive customer orders.</p></div></div></section>
 </main>
 <footer class="footer"><div class="wrap footer-inner"><span class="brand" style="font-size:17px"><span class="brand-mark" style="width:28px;height:28px;font-size:16px;border-radius:9px">f.</span>foodwood</span><span>© 2026 Foodwood · A demo ordering experience</span><span>Made for hungry humans. 🍕</span></div></footer>
+<button class="mobile-cart-dock" id="mobileCartDock" type="button" onclick="openCart()" hidden aria-hidden="true">
+  <span class="mobile-cart-icon" aria-hidden="true">🍕</span>
+  <span class="mobile-cart-copy"><b id="mobileCartCount">0 items</b><small>Ready when you are</small></span>
+  <span class="mobile-cart-total" id="mobileCartTotal">₹0</span>
+  <span class="mobile-cart-action">Review box <b aria-hidden="true">↗</b></span>
+</button>
 <div class="drawer-backdrop" id="backdrop" onclick="closeCart()"></div><aside class="drawer" id="drawer" role="dialog" aria-label="Your cart" aria-modal="true" aria-hidden="true" inert><div class="drawer-head"><h2>Your pizza box</h2><button class="close" onclick="closeCart()" aria-label="Close cart">×</button></div><div class="cart-lines" id="cartLines"><div class="empty"><div class="big">🍕</div>Your box is looking a little empty.<br>Add something delicious.</div></div><div class="cart-bottom"><div class="subtotal"><span>Subtotal</span><span id="subtotal">₹0</span></div><button class="primary full" id="checkoutBtn" onclick="openCheckout()" disabled style="opacity:.45">Continue to checkout →</button><div class="hint">Delivery availability and any applicable fee are confirmed by the restaurant on WhatsApp. The amount above is your food subtotal.</div></div></aside>
 <div class="checkout" id="checkout" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" aria-hidden="true"><div class="checkout-panel"><div class="checkout-head"><h2 id="checkoutTitle">Almost delicious.</h2><button class="close" onclick="closeCheckout()" aria-label="Close checkout">×</button></div><p>Where should we bring your order? Add your details and we'll prepare your WhatsApp order.</p><form id="orderForm"><div class="form-grid"><div class="field"><label for="customerName">YOUR NAME *</label><input id="customerName" name="name" autocomplete="name" required placeholder="e.g. Aanya Sharma"></div><div class="field"><label for="customerPhone">MOBILE NUMBER *</label><input id="customerPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+ -]{10,15}" required placeholder="10-digit number"></div><div class="field wide"><label for="customerAddress">DELIVERY ADDRESS *</label><textarea id="customerAddress" name="address" autocomplete="street-address" required placeholder="House, street, area, landmark"></textarea></div><div class="field wide"><label for="customerNote">ORDER NOTE (OPTIONAL)</label><input id="customerNote" name="note" placeholder="Less spicy, call on arrival…"></div></div><label class="field" style="font-size:11px;font-weight:800;margin-bottom:8px">PAYMENT METHOD</label><div class="pay-options"><button type="button" class="pay-option selected" data-pay="COD" onclick="selectPayment('COD')">💵 Cash on delivery<span>Pay when your order arrives</span></button><button type="button" class="pay-option" data-pay="UPI" onclick="selectPayment('UPI')">📱 UPI<span>Pay directly to the restaurant</span></button></div><div class="checkout-total"><span>Food subtotal</span><span id="checkoutTotal">₹0</span></div><div class="checkout-actions"><button type="button" class="secondary" onclick="closeCheckout()">Back</button><button type="submit" class="primary" id="placeOrder">Place order on WhatsApp ↗</button></div><div class="hint">UPI is selected as a payment preference only. This demo does not collect or verify payments. Confirm UPI details and payment directly with the restaurant.</div></form></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -349,16 +395,16 @@ const products=[
 let cart={};let category='All';let payment='COD';let lastFocus=null;
 const money=n=>'₹'+n.toLocaleString('en-IN');
 const menuMoodMeta={Classic:{id:'classic',number:'01',title:'THE ORIGINALS',subtitle:'The classics. The comfort zone. The first slice always wins.',label:'THE PIZZA CLUB'},Veggie:{id:'veggie',number:'02',title:'GARDEN PARTY',subtitle:'Fresh, colourful, full of crunch and big flavour.',label:'THE GREEN SIDE'},Sides:{id:'sides',number:'03',title:'LITTLE EXTRAS',subtitle:'The supporting cast that somehow steals the show.',label:'THE GOOD ADD-ONS'},Drinks:{id:'drinks',number:'04',title:'SIP & RESET',subtitle:'Something chilled for the ride between bites.',label:'THE COOL DOWN'}}; 
-function productCard(p){return `<article class="food-card"><div class="food-image"><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.opacity='.15'"><span class="tag">${p.tag}</span></div><div class="food-body"><div class="food-title"><h3>${p.name}</h3><span class="price">${money(p.price)}</span></div><p class="food-desc">${p.desc}</p><div class="food-foot"><span class="rating"><b>★</b> ${p.rating} · ${p.cat}</span><button class="add-btn" onclick="addToCart(${p.id})">+ Add</button></div></div></article>`}
+function productCard(p){return `<article class="food-card"><div class="food-image"><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.opacity='.15'"><span class="tag">${p.tag}</span></div><div class="food-body"><div class="food-title"><h3>${p.name}</h3><span class="price">${money(p.price)}</span></div><p class="food-desc">${p.desc}</p><div class="food-foot"><span class="rating"><b>★</b> ${p.rating} · ${p.cat}</span><button class="add-btn" onclick="addToCart(${p.id},this)">+ Add</button></div></div></article>`}
 function renderMenu(){const q=document.getElementById('search').value.toLowerCase();const cats=['Classic','Veggie','Sides','Drinks'];document.getElementById('menuSections').innerHTML=cats.map(cat=>{const m=menuMoodMeta[cat],list=products.filter(p=>p.cat===cat&&(category==='All'||category===cat)&&(p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)));if(!list.length)return '';return `<section class="menu-mood" data-mood="${m.id}" data-number="${m.number}" id="mood-${cat.toLowerCase()}" aria-label="${cat} menu"><div class="mood-head"><div><div class="mood-kicker">${m.label} / ${m.number}</div><h3>${m.title}</h3></div><p>${m.subtitle}</p></div><div class="mood-grid">${list.map(productCard).join('')}</div></section>`}).join('')||'<div class="empty">No bites found. Try another search. 🍕</div>';observeMenuMoods();if(window.foodwoodRefreshMotion)window.foodwoodRefreshMotion();}
 document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;category=b.dataset.cat;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderMenu();if(category!=='All'){scrollToSection('#mood-'+category.toLowerCase())}});document.getElementById('search').addEventListener('input',renderMenu);
 let moodObserver=null;
 function observeMenuMoods(){if(moodObserver)moodObserver.disconnect();const sections=[...document.querySelectorAll('.menu-mood')];if(!('IntersectionObserver'in window)){sections.forEach(s=>s.classList.add('in-view'));return}moodObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){sections.forEach(s=>s.classList.toggle('is-active',s===entry.target));entry.target.classList.add('in-view');document.body.dataset.mood=entry.target.dataset.mood;const cat=entry.target.id.replace('mood-','');document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.cat.toLowerCase()===cat||b.dataset.cat==='All'&&cat==='classic'))}})},{rootMargin:'-28% 0px -48% 0px',threshold:0});sections.forEach(s=>moodObserver.observe(s))}
-function addToCart(id){cart[id]=(cart[id]||0)+1;renderCart();toast(products.find(p=>p.id===id).name+' added to your box')}
+function addToCart(id,button){cart[id]=(cart[id]||0)+1;renderCart();if(button){const label=button.dataset.label||'+ Add';button.dataset.label=label;button.textContent='✓ Added';button.classList.add('is-added');clearTimeout(button._resetTimer);button._resetTimer=setTimeout(()=>{if(button.isConnected){button.textContent=label;button.classList.remove('is-added')}},950)}toast(products.find(p=>p.id===id).name+' added to your box')}
 function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderCart()}
 function total(){return Object.entries(cart).reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0)}
 function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
-function renderCart(){document.getElementById('cartCount').textContent=count();document.getElementById('subtotal').textContent=money(total());document.getElementById('checkoutTotal').textContent=money(total());document.getElementById('checkoutBtn').disabled=!count();document.getElementById('checkoutBtn').style.opacity=count()?1:.45;const lines=Object.entries(cart);document.getElementById('cartLines').innerHTML=lines.length?lines.map(([id,q])=>{const p=products.find(x=>x.id==id);return `<div class="cart-line"><img src="${p.img}" alt=""><div><h4>${p.name}</h4><small>${money(p.price)} each</small><div class="qty"><button aria-label="Remove one ${p.name}" onclick="changeQty(${id},-1)">−</button><b>${q}</b><button aria-label="Add one ${p.name}" onclick="changeQty(${id},1)">+</button></div></div><span class="line-total">${money(p.price*q)}</span></div>`}).join(''):'<div class="empty"><div class="big">🍕</div>Your box is looking a little empty.<br>Add something delicious.</div>'}
+function renderCart(){const itemCount=count(),subtotal=total(),countEl=document.getElementById('cartCount'),dock=document.getElementById('mobileCartDock');countEl.textContent=itemCount;countEl.classList.remove('bump');void countEl.offsetWidth;countEl.classList.add('bump');document.getElementById('subtotal').textContent=money(subtotal);document.getElementById('checkoutTotal').textContent=money(subtotal);document.getElementById('checkoutBtn').disabled=!itemCount;document.getElementById('checkoutBtn').style.opacity=itemCount?1:.45;if(dock){dock.hidden=!itemCount;dock.setAttribute('aria-hidden',itemCount?'false':'true');document.getElementById('mobileCartCount').textContent=itemCount+' '+(itemCount===1?'item':'items');document.getElementById('mobileCartTotal').textContent=money(subtotal);dock.setAttribute('aria-label','Review your box, '+itemCount+' '+(itemCount===1?'item':'items')+', food subtotal '+money(subtotal));document.body.classList.toggle('has-mobile-cart',itemCount>0)}const lines=Object.entries(cart);document.getElementById('cartLines').innerHTML=lines.length?lines.map(([id,q])=>{const p=products.find(x=>x.id==id);return `<div class="cart-line"><img src="${p.img}" alt=""><div><h4>${p.name}</h4><small>${money(p.price)} each</small><div class="qty"><button aria-label="Remove one ${p.name}" onclick="changeQty(${id},-1)">−</button><b>${q}</b><button aria-label="Add one ${p.name}" onclick="changeQty(${id},1)">+</button></div></div><span class="line-total">${money(p.price*q)}</span></div>`}).join(''):'<div class="empty"><div class="big">🍕</div>Your box is looking a little empty.<br>Add something delicious.</div>'}
 function openCart(){lastFocus=document.activeElement;pausePageScroll();const drawer=document.getElementById('drawer');drawer.removeAttribute('inert');drawer.setAttribute('aria-hidden','false');drawer.classList.add('open');document.getElementById('backdrop').classList.add('open');document.body.style.overflow='hidden';document.querySelector('#drawer .close').focus()}
 function closeCart(){const drawer=document.getElementById('drawer');drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');drawer.setAttribute('inert','');document.getElementById('backdrop').classList.remove('open');document.body.style.overflow='';resumePageScroll();if(lastFocus&&lastFocus.isConnected)lastFocus.focus()}
 function openCheckout(){if(!count())return;closeCart();pausePageScroll();const checkout=document.getElementById('checkout');checkout.setAttribute('aria-hidden','false');checkout.classList.add('open');document.body.style.overflow='hidden';document.getElementById('customerName').focus()}
@@ -439,7 +485,17 @@ function initFoodwoodMotion(){
       .from('.poster-visual',{y:28,rotate:1.5,autoAlpha:0,duration:.9},'-=.72')
       .from('.poster-foot',{y:12,autoAlpha:0,duration:.45},'-=.3');
 
-    gsap.to('.poster-orbit',{rotation:360,duration:28,ease:'none',repeat:-1});
+    window.foodwoodOrbitTween=gsap.to('.poster-orbit',{rotation:360,duration:22,ease:'none',repeat:-1});
+    gsap.to('.poster-orbit b',{scale:1.18,duration:1.1,ease:'sine.inOut',yoyo:true,repeat:-1,transformOrigin:'50% 50%'});
+    const heroVisual=document.querySelector('.poster-visual');
+    if(heroVisual&&'IntersectionObserver'in window){
+      const heroMotionObserver=new IntersectionObserver(entries=>{
+        const visible=entries[0].isIntersecting;
+        heroVisual.classList.toggle('motion-paused',!visible);
+        if(window.foodwoodOrbitTween){if(visible)window.foodwoodOrbitTween.play();else window.foodwoodOrbitTween.pause()}
+      },{threshold:.05});
+      heroMotionObserver.observe(heroVisual);
+    }
     gsap.to('.poster-visual .hero-photo',{
       yPercent:-5,scale:1.09,ease:'none',
       scrollTrigger:{trigger:'.hero-poster',start:'top top',end:'bottom top',scrub:1}
