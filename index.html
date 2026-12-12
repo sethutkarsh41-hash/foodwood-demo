@@ -288,8 +288,8 @@ body[data-mood="classic"] .topbar,body[data-mood="classic"] .brand-mark,body[dat
 </style>
 </head>
 <body>
-<div class="topbar">GOOD FOOD, GOOD MOOD. <b>FREE DELIVERY</b> ON ORDERS OVER ₹499 <span style="opacity:.6">· DEMO STORE</span></div>
-<header><div class="wrap nav"><a class="brand" href="#home" aria-label="Foodwood home"><span class="brand-mark">f.</span>foodwood</a><nav class="navlinks" aria-label="Main navigation"><a href="#menu">Menu</a><a href="#why">Why Foodwood</a><a href="#orders">Order status</a></nav><div class="nav-actions"><button class="pill" onclick="scrollToSection('#menu')">Explore menu</button><button class="cart-btn" onclick="openCart()" aria-label="Open shopping cart">Your box <span class="cart-count" id="cartCount">0</span></button></div></div></header>
+<div class="topbar">GOOD FOOD, GOOD MOOD. <b>DELIVERY DETAILS CONFIRMED ON WHATSAPP</b> <span style="opacity:.6">· DEMO STORE</span></div>
+<header><div class="wrap nav"><a class="brand" href="#home" aria-label="Foodwood home"><span class="brand-mark">f.</span>foodwood</a><nav class="navlinks" aria-label="Main navigation"><a href="#menu">Menu</a><a href="#why">Why Foodwood</a><a href="#orders">Demo order desk</a></nav><div class="nav-actions"><button class="pill" onclick="scrollToSection('#menu')">Explore menu</button><button class="cart-btn" onclick="openCart()" aria-label="Open shopping cart">Your box <span class="cart-count" id="cartCount">0</span></button></div></div></header>
 <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
 <main id="home"><section class="wrap hero hero-poster" aria-labelledby="hero-title">
   <div class="hero-copy poster-copy">
@@ -297,7 +297,7 @@ body[data-mood="classic"] .topbar,body[data-mood="classic"] .brand-mark,body[dat
     <h1 id="hero-title">THIS IS<br>YOUR <em>PIZZA</em><br>ERA<span class="hero-period">.</span></h1>
     <p>Big flavour. Golden crust. Extra cheese energy. Your next favourite slice is only a few taps away.</p>
     <div class="hero-actions">
-      <button class="primary hero-primary" onclick="document.querySelector('#menu').scrollIntoView({behavior:'smooth'})">ORDER YOUR FAVOURITE <span aria-hidden="true">↗</span></button>
+      <button class="primary hero-primary" onclick="scrollToSection('#menu')">ORDER YOUR FAVOURITE <span aria-hidden="true">↗</span></button>
       <button class="secondary hero-secondary" onclick="openCart()">BUILD A BOX <span aria-hidden="true">＋</span></button>
     </div>
     <div class="poster-foot"><span class="poster-star">✳</span><span><strong>GOOD FOOD. NO BORING BITES.</strong><small>Pizza nights, lunch breaks, random Tuesdays.</small></span></div>
@@ -327,8 +327,8 @@ body[data-mood="classic"] .topbar,body[data-mood="classic"] .brand-mark,body[dat
 <section class="admin" id="orders"><div class="wrap"><div class="admin-top"><div><div class="eyebrow">For the people behind the oven</div><h2>Order desk</h2><p>A local demo dashboard. Orders placed on this browser appear here.</p><span class="demo-label">Demo data stored on this device</span></div><button class="admin-toggle" onclick="toggleAdmin()" id="adminToggle">Open order desk +</button></div><div class="admin-content" id="adminContent"><div class="admin-cards"><div class="stat"><small>Orders received</small><b id="statOrders">0</b></div><div class="stat"><small>Order value</small><b id="statValue">₹0</b></div><div class="stat"><small>Awaiting action</small><b id="statPending">0</b></div></div><div class="orders"><div class="orders-head"><span>Order</span><span>Customer</span><span>Total</span><span>Status</span></div><div id="orderRows"><div class="admin-empty">No orders yet. Your first pizza order will show up here.</div></div></div><p class="hint">This dashboard uses this browser's local storage only. It is not a secure multi-device restaurant management system. Use WhatsApp to receive customer orders.</p></div></div></section>
 </main>
 <footer class="footer"><div class="wrap footer-inner"><span class="brand" style="font-size:17px"><span class="brand-mark" style="width:28px;height:28px;font-size:16px;border-radius:9px">f.</span>foodwood</span><span>© 2026 Foodwood · A demo ordering experience</span><span>Made for hungry humans. 🍕</span></div></footer>
-<div class="drawer-backdrop" id="backdrop" onclick="closeCart()"></div><aside class="drawer" id="drawer" aria-label="Your cart" aria-modal="true"><div class="drawer-head"><h2>Your pizza box</h2><button class="close" onclick="closeCart()" aria-label="Close cart">×</button></div><div class="cart-lines" id="cartLines"><div class="empty"><div class="big">🍕</div>Your box is looking a little empty.<br>Add something delicious.</div></div><div class="cart-bottom"><div class="subtotal"><span>Subtotal</span><span id="subtotal">₹0</span></div><button class="primary full" id="checkoutBtn" onclick="openCheckout()" disabled style="opacity:.45">Continue to checkout →</button><div class="hint">Delivery fee, if any, is confirmed by the restaurant.</div></div></aside>
-<div class="checkout" id="checkout" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle"><div class="checkout-panel"><div class="checkout-head"><h2 id="checkoutTitle">Almost delicious.</h2><button class="close" onclick="closeCheckout()" aria-label="Close checkout">×</button></div><p>Where should we bring your order? Add your details and we'll prepare your WhatsApp order.</p><form id="orderForm"><div class="form-grid"><div class="field"><label for="customerName">YOUR NAME *</label><input id="customerName" name="name" autocomplete="name" required placeholder="e.g. Aanya Sharma"></div><div class="field"><label for="customerPhone">MOBILE NUMBER *</label><input id="customerPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+ -]{10,15}" required placeholder="10-digit number"></div><div class="field wide"><label for="customerAddress">DELIVERY ADDRESS *</label><textarea id="customerAddress" name="address" autocomplete="street-address" required placeholder="House, street, area, landmark"></textarea></div><div class="field wide"><label for="customerNote">ORDER NOTE (OPTIONAL)</label><input id="customerNote" name="note" placeholder="Less spicy, call on arrival…"></div></div><label class="field" style="font-size:11px;font-weight:800;margin-bottom:8px">PAYMENT METHOD</label><div class="pay-options"><button type="button" class="pay-option selected" data-pay="COD" onclick="selectPayment('COD')">💵 Cash on delivery<span>Pay when your order arrives</span></button><button type="button" class="pay-option" data-pay="UPI" onclick="selectPayment('UPI')">📱 UPI<span>Pay directly to the restaurant</span></button></div><div class="checkout-total"><span>Order total</span><span id="checkoutTotal">₹0</span></div><div class="checkout-actions"><button type="button" class="secondary" onclick="closeCheckout()">Back</button><button type="submit" class="primary" id="placeOrder">Place order on WhatsApp ↗</button></div><div class="hint">UPI is selected as a payment preference only. This demo does not collect or verify payments. Confirm UPI details and payment directly with the restaurant.</div></form></div></div>
+<div class="drawer-backdrop" id="backdrop" onclick="closeCart()"></div><aside class="drawer" id="drawer" role="dialog" aria-label="Your cart" aria-modal="true" aria-hidden="true" inert><div class="drawer-head"><h2>Your pizza box</h2><button class="close" onclick="closeCart()" aria-label="Close cart">×</button></div><div class="cart-lines" id="cartLines"><div class="empty"><div class="big">🍕</div>Your box is looking a little empty.<br>Add something delicious.</div></div><div class="cart-bottom"><div class="subtotal"><span>Subtotal</span><span id="subtotal">₹0</span></div><button class="primary full" id="checkoutBtn" onclick="openCheckout()" disabled style="opacity:.45">Continue to checkout →</button><div class="hint">Delivery availability and any applicable fee are confirmed by the restaurant on WhatsApp. The amount above is your food subtotal.</div></div></aside>
+<div class="checkout" id="checkout" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" aria-hidden="true"><div class="checkout-panel"><div class="checkout-head"><h2 id="checkoutTitle">Almost delicious.</h2><button class="close" onclick="closeCheckout()" aria-label="Close checkout">×</button></div><p>Where should we bring your order? Add your details and we'll prepare your WhatsApp order.</p><form id="orderForm"><div class="form-grid"><div class="field"><label for="customerName">YOUR NAME *</label><input id="customerName" name="name" autocomplete="name" required placeholder="e.g. Aanya Sharma"></div><div class="field"><label for="customerPhone">MOBILE NUMBER *</label><input id="customerPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+ -]{10,15}" required placeholder="10-digit number"></div><div class="field wide"><label for="customerAddress">DELIVERY ADDRESS *</label><textarea id="customerAddress" name="address" autocomplete="street-address" required placeholder="House, street, area, landmark"></textarea></div><div class="field wide"><label for="customerNote">ORDER NOTE (OPTIONAL)</label><input id="customerNote" name="note" placeholder="Less spicy, call on arrival…"></div></div><label class="field" style="font-size:11px;font-weight:800;margin-bottom:8px">PAYMENT METHOD</label><div class="pay-options"><button type="button" class="pay-option selected" data-pay="COD" onclick="selectPayment('COD')">💵 Cash on delivery<span>Pay when your order arrives</span></button><button type="button" class="pay-option" data-pay="UPI" onclick="selectPayment('UPI')">📱 UPI<span>Pay directly to the restaurant</span></button></div><div class="checkout-total"><span>Food subtotal</span><span id="checkoutTotal">₹0</span></div><div class="checkout-actions"><button type="button" class="secondary" onclick="closeCheckout()">Back</button><button type="submit" class="primary" id="placeOrder">Place order on WhatsApp ↗</button></div><div class="hint">UPI is selected as a payment preference only. This demo does not collect or verify payments. Confirm UPI details and payment directly with the restaurant.</div></form></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
@@ -359,24 +359,55 @@ function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id]
 function total(){return Object.entries(cart).reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0)}
 function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
 function renderCart(){document.getElementById('cartCount').textContent=count();document.getElementById('subtotal').textContent=money(total());document.getElementById('checkoutTotal').textContent=money(total());document.getElementById('checkoutBtn').disabled=!count();document.getElementById('checkoutBtn').style.opacity=count()?1:.45;const lines=Object.entries(cart);document.getElementById('cartLines').innerHTML=lines.length?lines.map(([id,q])=>{const p=products.find(x=>x.id==id);return `<div class="cart-line"><img src="${p.img}" alt=""><div><h4>${p.name}</h4><small>${money(p.price)} each</small><div class="qty"><button aria-label="Remove one ${p.name}" onclick="changeQty(${id},-1)">−</button><b>${q}</b><button aria-label="Add one ${p.name}" onclick="changeQty(${id},1)">+</button></div></div><span class="line-total">${money(p.price*q)}</span></div>`}).join(''):'<div class="empty"><div class="big">🍕</div>Your box is looking a little empty.<br>Add something delicious.</div>'}
-function openCart(){lastFocus=document.activeElement;pausePageScroll();document.getElementById('drawer').classList.add('open');document.getElementById('backdrop').classList.add('open');document.body.style.overflow='hidden';document.querySelector('#drawer .close').focus()}
-function closeCart(){document.getElementById('drawer').classList.remove('open');document.getElementById('backdrop').classList.remove('open');document.body.style.overflow='';resumePageScroll();if(lastFocus)lastFocus.focus()}
-function openCheckout(){if(!count())return;closeCart();pausePageScroll();document.getElementById('checkout').classList.add('open');document.body.style.overflow='hidden';document.getElementById('customerName').focus()}
-function closeCheckout(){document.getElementById('checkout').classList.remove('open');document.body.style.overflow='';resumePageScroll()}
+function openCart(){lastFocus=document.activeElement;pausePageScroll();const drawer=document.getElementById('drawer');drawer.removeAttribute('inert');drawer.setAttribute('aria-hidden','false');drawer.classList.add('open');document.getElementById('backdrop').classList.add('open');document.body.style.overflow='hidden';document.querySelector('#drawer .close').focus()}
+function closeCart(){const drawer=document.getElementById('drawer');drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');drawer.setAttribute('inert','');document.getElementById('backdrop').classList.remove('open');document.body.style.overflow='';resumePageScroll();if(lastFocus&&lastFocus.isConnected)lastFocus.focus()}
+function openCheckout(){if(!count())return;closeCart();pausePageScroll();const checkout=document.getElementById('checkout');checkout.setAttribute('aria-hidden','false');checkout.classList.add('open');document.body.style.overflow='hidden';document.getElementById('customerName').focus()}
+function closeCheckout(){const checkout=document.getElementById('checkout');checkout.classList.remove('open');checkout.setAttribute('aria-hidden','true');document.body.style.overflow='';resumePageScroll();if(lastFocus&&lastFocus.isConnected)lastFocus.focus()}
 function selectPayment(p){payment=p;document.querySelectorAll('.pay-option').forEach(b=>b.classList.toggle('selected',b.dataset.pay===p))}
 function getOrders(){try{return JSON.parse(localStorage.getItem('foodwood_orders')||'[]')}catch(e){return []}}
 function saveOrder(order){const orders=getOrders();orders.unshift(order);try{localStorage.setItem('foodwood_orders',JSON.stringify(orders.slice(0,100)))}catch(e){toast('Could not save locally. WhatsApp order can still continue.')}}
 function renderOrders(){const orders=getOrders();document.getElementById('statOrders').textContent=orders.length;document.getElementById('statValue').textContent=money(orders.reduce((s,o)=>s+o.total,0));document.getElementById('statPending').textContent=orders.length;document.getElementById('orderRows').innerHTML=orders.length?orders.map(o=>`<div class="order-row"><span><b>${o.id}</b><br><small>${o.date}</small></span><span>${escapeHtml(o.name)}<br><small>${escapeHtml(o.phone)}</small></span><span><b>${money(o.total)}</b><br><small>${o.payment}</small></span><span><i class="status">Prepared in demo</i></span></div>`).join(''):'<div class="admin-empty">No orders yet. Your first pizza order will show up here.</div>'}
 function toggleAdmin(){const el=document.getElementById('adminContent');el.classList.toggle('show');document.getElementById('adminToggle').textContent=el.classList.contains('show')?'Close order desk −':'Open order desk +';renderOrders()}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();if(!count())return;const name=document.getElementById('customerName').value.trim(),phone=document.getElementById('customerPhone').value.trim(),address=document.getElementById('customerAddress').value.trim(),note=document.getElementById('customerNote').value.trim();if(!name||!phone||!address){toast('Please complete the required details');return}const items=Object.entries(cart).map(([id,q])=>({product:products.find(p=>p.id==id).name,qty:q,price:products.find(p=>p.id==id).price}));const order={id:'FW'+Date.now().toString().slice(-6),date:new Date().toLocaleString('en-IN'),name,phone,address,note,payment,items,total:total()};saveOrder(order);const lines=items.map(i=>`• ${i.product} x${i.qty} = ${money(i.price*i.qty)}`).join('\n');const message=`🍕 *NEW FOODWOOD ORDER*\n\n*Order:* ${order.id}\n*Customer:* ${name}\n*Mobile:* ${phone}\n*Delivery address:* ${address}\n\n*Items*\n${lines}\n\n*Total: ${money(order.total)}*\n*Payment:* ${payment==='COD'?'Cash on delivery':'UPI (confirm directly)'}${note?'\n*Note:* '+note:''}\n\nPlease confirm this order.`;const url=`https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(message)}`;cart={};renderCart();closeCheckout();document.getElementById('orderForm').reset();selectPayment('COD');renderOrders();toast('Order prepared. Opening WhatsApp…');setTimeout(()=>window.open(url,'_blank','noopener,noreferrer'),350)});
+document.getElementById('orderForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!count())return;
+  const name=document.getElementById('customerName').value.trim();
+  const phone=document.getElementById('customerPhone').value.trim();
+  const address=document.getElementById('customerAddress').value.trim();
+  const note=document.getElementById('customerNote').value.trim();
+  if(!name||!phone||!address){toast('Please complete the required details');return}
+  const items=Object.entries(cart).map(([id,q])=>({product:products.find(p=>p.id==id).name,qty:q,price:products.find(p=>p.id==id).price}));
+  const order={id:'FW'+Date.now().toString().slice(-6),date:new Date().toLocaleString('en-IN'),name,phone,address,note,payment,items,total:total()};
+  const lines=items.map(i=>'• '+i.product+' x'+i.qty+' = '+money(i.price*i.qty)).join('\n');
+  const message=['🍕 *NEW FOODWOOD ORDER*','','*Order:* '+order.id,'*Customer:* '+name,'*Mobile:* '+phone,'*Delivery address:* '+address,'','*Items*',lines,'','*Food subtotal: '+money(order.total)+'*','*Delivery fee:* To be confirmed by restaurant','*Payment:* '+(payment==='COD'?'Cash on delivery':'UPI (confirm directly)'),note?'*Note:* '+note:'','Please confirm this order.'].filter(Boolean).join('\n');
+  const url='https://wa.me/'+OWNER_WHATSAPP+'?text='+encodeURIComponent(message);
+  saveOrder(order);
+  // Open inside the submit gesture to avoid the delayed-popup blocker issue.
+  const waWindow=window.open(url,'_blank');
+  if(waWindow)waWindow.opener=null;else window.location.assign(url);
+  cart={};renderCart();closeCheckout();document.getElementById('orderForm').reset();selectPayment('COD');renderOrders();
+  toast('Order prepared. Opening WhatsApp…');
+});
 function toast(s){const el=document.getElementById('toast');el.textContent=s;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();closeCheckout()}});
+document.addEventListener('keydown',e=>{
+  const checkoutOpen=document.getElementById('checkout').classList.contains('open');
+  const drawerOpen=document.getElementById('drawer').classList.contains('open');
+  const dialog=checkoutOpen?document.querySelector('#checkout .checkout-panel'):drawerOpen?document.getElementById('drawer'):null;
+  if(e.key==='Escape'){if(checkoutOpen)closeCheckout();else if(drawerOpen)closeCart();return}
+  if(e.key!=='Tab'||!dialog)return;
+  const focusable=[...dialog.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>!el.hasAttribute('hidden')&&el.getAttribute('aria-hidden')!=='true');
+  if(!focusable.length){e.preventDefault();return}
+  const first=focusable[0],last=focusable[focusable.length-1];
+  if(e.shiftKey&&(document.activeElement===first||!dialog.contains(document.activeElement))){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&(document.activeElement===last||!dialog.contains(document.activeElement))){e.preventDefault();first.focus()}
+});
 renderMenu();renderCart();renderOrders();
 
 function scrollToSection(target){
-  if(window.foodwoodLenis) window.foodwoodLenis.scrollTo(target,{offset:-82,duration:1.05});
-  else document.querySelector(target)?.scrollIntoView({behavior:'smooth',block:'start'});
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(window.foodwoodLenis&&!reduceMotion) window.foodwoodLenis.scrollTo(target,{offset:-82,duration:1.05});
+  else document.querySelector(target)?.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});
 }
 function pausePageScroll(){if(window.foodwoodLenis)window.foodwoodLenis.stop()}
 function resumePageScroll(){if(window.foodwoodLenis)window.foodwoodLenis.start()}
@@ -386,7 +417,7 @@ function initFoodwoodMotion(){
   gsap.registerPlugin(ScrollTrigger);
   const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if(window.Lenis){
+  if(window.Lenis&&!reduceMotion){
     const lenis=new Lenis({autoRaf:false,anchors:true,smoothWheel:true,syncTouch:false,lerp:.09});
     lenis.on('scroll',({progress})=>{
       ScrollTrigger.update();
@@ -414,20 +445,25 @@ function initFoodwoodMotion(){
       scrollTrigger:{trigger:'.hero-poster',start:'top top',end:'bottom top',scrub:1}
     });
 
-    gsap.utils.toArray('.menu-mood').forEach(section=>{
-      const heading=section.querySelector('.mood-head');
-      const cards=section.querySelectorAll('.food-card');
-      gsap.from(heading,{y:28,autoAlpha:0,duration:.62,ease:'power3.out',scrollTrigger:{trigger:section,start:'top 82%',once:true}});
-      gsap.from(cards,{y:30,autoAlpha:0,stagger:.09,duration:.62,ease:'power3.out',scrollTrigger:{trigger:section,start:'top 76%',once:true}});
-    });
-
     gsap.utils.toArray('.why-item').forEach((item,index)=>{
       gsap.from(item,{y:22,autoAlpha:0,duration:.55,delay:index*.07,ease:'power2.out',scrollTrigger:{trigger:item,start:'top 88%',once:true}});
     });
     gsap.from('.poster-strip .fresh-item',{y:16,autoAlpha:0,stagger:.1,duration:.5,scrollTrigger:{trigger:'.poster-strip',start:'top 90%',once:true}});
   }
 
-  window.foodwoodRefreshMotion=()=>ScrollTrigger.refresh();
+  window.foodwoodRefreshMotion=()=>{
+    if(!reduceMotion){
+      gsap.utils.toArray('.menu-mood:not([data-motion-ready])').forEach(section=>{
+        section.setAttribute('data-motion-ready','true');
+        const heading=section.querySelector('.mood-head');
+        const cards=section.querySelectorAll('.food-card');
+        if(heading)gsap.from(heading,{y:28,autoAlpha:0,duration:.62,ease:'power3.out',scrollTrigger:{trigger:section,start:'top 82%',once:true}});
+        if(cards.length)gsap.from(cards,{y:30,autoAlpha:0,stagger:.09,duration:.62,ease:'power3.out',scrollTrigger:{trigger:section,start:'top 76%',once:true}});
+      });
+    }
+    ScrollTrigger.refresh();
+  };
+  window.foodwoodRefreshMotion();
   ScrollTrigger.refresh();
 }
 
