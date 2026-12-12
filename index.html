@@ -531,6 +531,166 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @media(prefers-reduced-motion:reduce){
   .poster-visual .hero-image{animation:none;transform:scale(1.025);will-change:auto}
 }
+
+/* PIXELFORGE 2.3 — Foodwood editorial pizza-club redesign */
+:root{
+ --paper:#f8f1e5;--surface:#fffaf1;--ink:#291a19;--muted:#796b60;--line:#e7d8c7;
+ --tomato:#d7472f;--tomato-dark:#b82f22;--leaf:#315b3b;--butter:#f2c65c;
+ --content:1280px;--ease:cubic-bezier(.2,.75,.25,1);
+}
+body{background:var(--paper);color:var(--ink);transition:background-color .65s var(--ease),color .4s}
+body:before{opacity:.045;background-size:6px 6px}
+.announcement{background:#291a19;color:#fff7e9;min-height:34px;font-size:9px;letter-spacing:.2em}
+.announcement .dot{background:#f2c65c;box-shadow:0 0 0 4px rgba(242,198,92,.15)}
+.site-header{background:rgba(248,241,229,.9);border-bottom:1px solid rgba(41,26,25,.1)}
+.brand{font-family:"DM Sans",sans-serif;font-size:25px;font-weight:900;letter-spacing:-1.7px;color:#291a19}
+.brand-mark{background:#d7472f;border-radius:50%;transform:none;box-shadow:none}
+.nav-links{gap:30px}
+.nav-links a{font-size:10px;letter-spacing:.14em}
+.cart-button{background:#291a19;border-radius:999px;box-shadow:0 8px 22px rgba(41,26,25,.13)}
+.cart-button:hover{background:#4b2924}
+.hero-poster{width:min(1280px,calc(100% - 72px));min-height:680px;grid-template-columns:.76fr 1.24fr;gap:clamp(28px,4vw,62px);padding:56px 0 70px}
+.poster-copy{max-width:560px;padding:8px 0 8px 10px}
+.hero-kicker{font-size:10px;letter-spacing:.22em;color:#a63828}
+.eyebrow-mark{width:8px;height:8px;border-radius:50%;background:#d7472f;box-shadow:0 0 0 5px rgba(215,71,47,.12)}
+#hero-title{max-width:650px;margin:25px 0 20px;font-family:"DM Sans",sans-serif;font-size:clamp(65px,8.2vw,116px);line-height:.82;letter-spacing:-.095em;font-weight:900;color:#291a19}
+#hero-title em{color:#d7472f;white-space:normal}
+#hero-title em:after{display:none}
+.hero-description{max-width:390px;font-size:15px;line-height:1.8;color:#75665b}
+.hero-actions{margin-top:30px;gap:10px}
+.button-primary,.button-secondary{min-height:52px;border-radius:12px;font-size:10px;letter-spacing:.11em}
+.button-primary{background:#d7472f;border-color:#d7472f;box-shadow:0 12px 26px rgba(215,71,47,.2)}
+.button-secondary{background:transparent;border-color:#cdbdad;color:#291a19}
+.hero-foot{margin-top:44px;padding-top:17px;border-top:1px solid #e3d4c2}
+.hero-foot-mark{background:#f2c65c;color:#291a19;border-radius:50%}
+.hero-foot strong{color:#315b3b;font-size:10px;letter-spacing:.13em}
+.poster-visual{height:590px;border-radius:8px 8px 8px 110px;box-shadow:0 34px 90px rgba(41,26,25,.2)}
+.poster-visual:after{background:linear-gradient(180deg,rgba(22,16,13,.08),transparent 40%,rgba(22,16,13,.68))}
+.hero-image{object-position:center 48%;transform-origin:54% 48%}
+.visual-topline{left:29px;right:29px;top:27px;font-size:9px;letter-spacing:.19em}
+.visual-stamp{top:78px;right:28px;width:98px;height:98px;background:#f2c65c;color:#291a19;font-size:8px;letter-spacing:.14em}
+.visual-stamp b{color:#d7472f;font-size:22px}
+.visual-caption{left:31px;right:31px;bottom:30px}
+.visual-caption small{color:#f2c65c}
+.visual-caption strong{font-family:"DM Sans",sans-serif;font-size:clamp(30px,3.5vw,48px);font-weight:900;letter-spacing:-.06em}
+.visual-price{background:#fffaf1;border-radius:8px}
+.visual-price b{font-family:"DM Sans",sans-serif;color:#d7472f}
+.steam{top:33%;left:48%;opacity:.95}
+.steam i{border-left:2px solid rgba(255,250,241,.95);filter:none}
+.fresh-strip{width:min(1120px,calc(100% - 72px));margin:0 auto 84px;padding:21px 24px;background:#fffaf1;border:1px solid #e9dccb;border-radius:18px;box-shadow:0 14px 40px rgba(41,26,25,.06)}
+.fresh-number{color:#d7472f}
+.fresh-item b{color:#291a19}
+.menu-section{padding:100px 0 110px;background:#f0e4d5;transition:background-color .75s var(--ease)}
+body[data-mood="classic"] .menu-section{background:#f0e4d5}
+body[data-mood="veggie"] .menu-section{background:#e5ebdc}
+body[data-mood="sides"] .menu-section{background:#f2e7c9}
+body[data-mood="drinks"] .menu-section{background:#dce8e6}
+.section-intro h2{font-family:"DM Sans",sans-serif;font-weight:900;letter-spacing:-.075em;color:#291a19}
+.section-intro>p{color:#75665b}
+.menu-tools{background:#fffaf1;border:1px solid #e5d7c6;border-radius:14px;padding:12px;box-shadow:0 10px 28px rgba(41,26,25,.045)}
+.filter{border-radius:8px;background:#f4eadc;color:#59483e;border:1px solid transparent;letter-spacing:.04em}
+.filter.active{background:#291a19;border-color:#291a19;color:#fffaf1;box-shadow:none}
+.search-wrap{width:min(280px,30%)}
+.search{border-radius:8px;background:#f8f1e5;border-color:#e5d7c6}
+.menu-sections{gap:58px}
+.menu-mood{padding:0 0 50px;border:0;border-bottom:1px solid rgba(41,26,25,.16);border-radius:0;background:transparent!important}
+.menu-mood:after{top:-22px;right:4px;color:rgba(41,26,25,.07);font-size:clamp(120px,19vw,230px)}
+.mood-head{margin-bottom:25px}
+.mood-kicker{color:#a63828;letter-spacing:.2em}
+.mood-head h3{font-family:"DM Sans",sans-serif;font-weight:900;font-size:clamp(38px,5vw,60px);letter-spacing:-.08em;color:#291a19}
+.mood-head>p{font-size:12px;color:#75665b}
+.mood-grid{gap:16px}
+.food-card{background:#fffaf1;border:1px solid rgba(41,26,25,.08);border-radius:12px;box-shadow:0 9px 26px rgba(41,26,25,.055);transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.food-card:hover{transform:translateY(-5px);box-shadow:0 20px 38px rgba(41,26,25,.13);border-color:rgba(215,71,47,.25)}
+.food-image{height:auto;aspect-ratio:1.28/1;background:#e8d7c1}
+.food-image img{transition:transform .7s var(--ease)}
+.food-card:hover .food-image img{transform:scale(1.045)}
+.tag{background:#f2c65c;color:#291a19;border-radius:4px;font-size:8px;letter-spacing:.12em}
+.food-body{padding:17px 16px 15px}
+.food-title h4{font-family:"DM Sans",sans-serif;font-size:16px;font-weight:900;letter-spacing:-.045em;color:#291a19}
+.price{font-size:15px;color:#d7472f}
+.food-desc{font-size:10px;color:#796b60;line-height:1.65}
+.food-foot{border-top:1px solid #eee3d5}
+.add-btn{background:#315b3b;color:#fffaf1;border-radius:7px;min-height:36px;padding:0 15px}
+.add-btn:hover{background:#23452c}
+.why{background:#291a19;padding:76px 0}
+.why:after{color:rgba(255,255,255,.025)}
+.why-item{border-top:1px solid rgba(255,255,255,.17)}
+.why-icon{background:#f2c65c;color:#291a19;border-radius:12px}
+.why-item h3{font-family:"DM Sans",sans-serif;font-size:17px;letter-spacing:-.04em}
+.order-desk{background:#f8f1e5;padding:78px 0}
+.admin-top h2{font-family:"DM Sans",sans-serif;font-weight:900;letter-spacing:-.07em;color:#291a19}
+.admin-toggle{background:#291a19;border-radius:9px}
+.admin-content{border-radius:14px}
+.stat b{font-family:"DM Sans",sans-serif;color:#315b3b}
+.footer{background:#1d1514}
+.mobile-cart-dock{background:#291a19;border-radius:12px}
+.mobile-cart-action{border-radius:8px}
+.drawer{background:#fffaf1}
+.checkout-panel{border-radius:14px}
+.toast{background:#291a19;border-radius:10px}
+.poster-visual .hero-image{animation:foodwood-hero-zoom 18s ease-in-out infinite alternate;will-change:transform}
+@keyframes foodwood-hero-zoom{from{transform:scale(1.015)}to{transform:scale(1.105)}}
+@media(max-width:900px){
+ .hero-poster{min-height:570px;grid-template-columns:.85fr 1.15fr;gap:25px}
+ .poster-visual{height:490px}
+ .mood-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .wrap,.hero-poster,.fresh-strip{width:calc(100% - 32px)}
+ .hero-poster{padding:34px 0 44px;gap:24px}
+ .poster-copy{padding:0 2px}
+ #hero-title{font-size:clamp(59px,15vw,82px);line-height:.85;margin:20px 0 16px}
+ .hero-description{font-size:13px;max-width:330px}
+ .hero-actions{grid-template-columns:1fr 1fr;margin-top:22px}
+ .button-primary,.button-secondary{min-height:48px;padding:0 10px;font-size:8px;letter-spacing:.07em}
+ .hero-foot{margin-top:27px}
+ .poster-visual{height:clamp(320px,88vw,430px);border-radius:8px 8px 8px 68px}
+ .visual-topline{left:16px;right:16px;top:17px;font-size:7px}
+ .visual-stamp{width:76px;height:76px;right:15px;top:58px;font-size:7px}
+ .visual-stamp b{font-size:18px}
+ .visual-caption{left:17px;right:17px;bottom:18px}
+ .visual-caption strong{font-size:27px}
+ .visual-price{min-width:88px;padding:10px}
+ .visual-price b{font-size:24px}
+ .steam{top:32%;left:44%}
+ .fresh-strip{margin-bottom:50px;padding:16px 17px;gap:14px}
+ .menu-section{padding:65px 0 70px}
+ .section-intro h2{font-size:39px}
+ .menu-tools{padding:10px;border-radius:11px}
+ .filters{gap:6px}
+ .filter{padding:9px 12px;font-size:9px}
+ .menu-sections{gap:38px}
+ .menu-mood{padding-bottom:34px}
+ .mood-head h3{font-size:34px}
+ .mood-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .food-image{height:auto;aspect-ratio:1.12/1}
+ .food-body{padding:11px 10px 10px}
+ .food-title{align-items:flex-start;flex-direction:column;gap:3px}
+ .food-title h4{font-size:13px}
+ .price{font-size:13px}
+ .food-desc{font-size:9px;min-height:39px;margin:6px 0 9px}
+ .food-foot{padding-top:9px;margin-top:7px;align-items:stretch;flex-direction:column}
+ .rating{font-size:8px}
+ .add-btn{width:100%;min-height:33px;font-size:9px}
+ .why{padding:48px 0}
+ .why-item h3{font-size:17px}
+ .order-desk{padding:52px 0}
+ .admin-top h2{font-size:39px}
+}
+@media(max-width:380px){
+ .hero-poster,.wrap,.fresh-strip{width:calc(100% - 26px)}
+ .mood-grid{gap:8px}
+ .food-body{padding:9px 8px}
+ .food-title h4{font-size:12px}
+ .poster-visual{height:340px}
+ .visual-caption strong{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){
+ .poster-visual .hero-image{animation:none;transform:scale(1.025);will-change:auto}
+ .menu-section{transition:none}
+}
+
 </style>
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css">
 </head>
@@ -548,8 +708,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   <section class="hero wrap hero-poster" aria-labelledby="hero-title">
     <div class="hero-copy poster-copy">
       <div class="eyebrow hero-kicker"><span class="eyebrow-mark"></span> HOT OUT OF THE OVEN</div>
-      <h1 id="hero-title">A LITTLE<br>CRUST. <em>A LOT.</em><br>OF JOY.</h1>
-      <p class="hero-description">Hand-stretched comfort, golden edges and toppings worth slowing down for. Your next favourite bite is waiting.</p>
+      <h1 id="hero-title">GOOD<br>MOOD.<br><em>GREAT PIZZA.</em></h1>
+      <p class="hero-description">Hot from the oven. Loaded with the good stuff. Find your craving, build your box, and make today taste better.</p>
       <div class="hero-actions">
         <button class="button-primary" type="button" onclick="scrollToSection('#menu')">EXPLORE THE MENU <span aria-hidden="true">↗</span></button>
         <button class="button-secondary" type="button" onclick="openCart()">BUILD YOUR BOX <span aria-hidden="true">＋</span></button>
@@ -558,10 +718,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     </div>
     <div class="hero-visual poster-visual">
       <img class="hero-image" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1400&q=88" alt="Freshly baked pizza with colourful toppings and melted cheese" fetchpriority="high">
-      <div class="visual-topline"><span>FW / 001</span><span>FRESHLY MADE · ALWAYS</span></div>
-      <div class="visual-stamp">MADE WITH <b>♥</b> EXTRA JOY</div>
+      <div class="visual-topline"><span>FOODWOOD / PIZZA CLUB</span><span>FRESH FROM THE OVEN</span></div>
+      <div class="visual-stamp">GOOD MOOD <b>♥</b> GOOD FOOD</div>
       <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="visual-caption"><div><small>THE ONE YOU CAME FOR</small><strong>Worth the first bite.</strong></div><div class="visual-price"><small>STARTING FROM</small><b>₹199</b><span>Good things begin here</span></div></div>
+      <div class="visual-caption"><div><small>THE MAIN EVENT</small><strong>One more slice.</strong></div><div class="visual-price"><small>STARTING FROM</small><b>₹199</b><span>Good things begin here</span></div></div>
     </div>
   </section>
   <section class="fresh-strip wrap poster-strip" aria-label="How Foodwood works">
@@ -571,7 +731,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   </section>
   <section class="menu-section scroll-menu" id="menu" aria-labelledby="menu-title">
     <div class="wrap">
-      <div class="section-intro"><div><div class="eyebrow">THE FOODWOOD MENU</div><h2 id="menu-title">Follow your appetite.</h2></div><p>Pick a category or keep scrolling. There is no wrong answer here.</p></div>
+      <div class="section-intro"><div><div class="eyebrow">THE FOODWOOD MENU</div><h2 id="menu-title">Pick your pizza mood.</h2></div><p>Scroll through the menu. Each section brings a new flavour, colour and craving.</p></div>
       <div class="menu-tools">
         <div class="filters" id="filters" role="group" aria-label="Filter menu by category">
           <button class="filter active" type="button" data-cat="All" aria-pressed="true">Everything</button><button class="filter" type="button" data-cat="Classic" aria-pressed="false">Classics</button><button class="filter" type="button" data-cat="Veggie" aria-pressed="false">Veggie</button><button class="filter" type="button" data-cat="Sides" aria-pressed="false">Sides</button><button class="filter" type="button" data-cat="Drinks" aria-pressed="false">Drinks</button>
