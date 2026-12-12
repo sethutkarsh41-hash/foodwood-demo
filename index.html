@@ -1,380 +1,456 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171714">
-<title>Foodwood — Pizza, made for good days</title>
-<meta name="description" content="Order hot, fresh pizza from Foodwood. Build your box, choose delivery, and order on WhatsApp.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f1e7">
+<title>Foodwood — A good day starts with pizza</title>
+<meta name="description" content="Fresh pizza, comforting sides and something cold. Explore the Foodwood menu and place your order on WhatsApp.">
+<meta property="og:title" content="Foodwood — A good day starts with pizza">
+<meta property="og:description" content="Big flavour. Golden crust. Find your next favourite slice.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#191a16;--paper:#f7f5ef;--cream:#fffdf7;--muted:#77786e;--line:#e7e3d9;--red:#e34d32;--red-dark:#c83d27;--green:#426b4c;--yellow:#f5c85a;--shadow:0 18px 50px #17171412;--r:22px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 40px));margin:auto}.topbar{background:var(--ink);color:#f8f4e9;text-align:center;padding:9px 14px;font-size:12px;letter-spacing:.04em}.topbar b{color:var(--yellow)}header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#f7f5efeF;position:sticky;top:0;z-index:20;backdrop-filter:blur(16px)}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:23px;letter-spacing:-1.2px}.brand-mark{width:36px;height:36px;background:var(--red);color:white;border-radius:12px;display:grid;place-items:center;font-size:20px;transform:rotate(-7deg)}.navlinks{display:flex;gap:30px;font-size:13px;font-weight:700;color:#55564e}.navlinks a:hover{color:var(--red)}.nav-actions{display:flex;gap:10px;align-items:center}.pill{border:1px solid var(--line);background:transparent;padding:11px 16px;border-radius:999px;font-size:13px;font-weight:700}.cart-btn{background:var(--ink);color:white;border:0;padding:12px 17px;border-radius:999px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:9px}.cart-count{background:var(--yellow);color:var(--ink);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px}.hero{padding:52px 0 54px;display:grid;grid-template-columns:1.02fr .98fr;gap:36px;align-items:center}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:9px}.eyebrow:before{content:'';height:2px;width:22px;background:var(--red)}h1,h2,h3,p{margin-top:0}h1{font-family:'Playfair Display',serif;font-size:clamp(48px,6.3vw,78px);line-height:.99;letter-spacing:-2.7px;margin:18px 0 18px;max-width:590px}h1 em{font-style:normal;color:var(--red)}.hero-copy>p{color:var(--muted);line-height:1.75;font-size:15px;max-width:430px}.hero-actions{display:flex;gap:12px;margin-top:27px;flex-wrap:wrap}.primary{background:var(--red);color:white;border:0;border-radius:999px;padding:15px 23px;font-weight:800;box-shadow:0 8px 18px #e34d3230;transition:transform .18s,background .18s,box-shadow .18s}.primary:hover{background:var(--red-dark);box-shadow:0 11px 22px #e34d3238;transform:translateY(-2px)}button:active{transform:scale(.97)}.secondary{border:1px solid var(--line);background:var(--cream);border-radius:999px;padding:14px 20px;font-weight:700}.hero-note{display:flex;align-items:center;gap:12px;margin-top:34px;color:var(--muted);font-size:12px}.avatars{display:flex}.avatars span{width:28px;height:28px;border:2px solid var(--paper);border-radius:50%;display:grid;place-items:center;background:#f3d9b8;margin-right:-7px;font-size:13px}.hero-note strong{color:var(--ink)}.hero-art{position:relative;min-height:440px;border-radius:34px;overflow:hidden;background:#e9b85d;isolation:isolate}.hero-art:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,#fff6d66b,transparent 34%),linear-gradient(145deg,#f2ca76,#d99043);z-index:-1}.hero-art img{position:absolute;width:112%;height:112%;object-fit:cover;inset:-6%;mix-blend-mode:multiply;filter:saturate(1.08);mask-image:radial-gradient(ellipse at center,#000 55%,transparent 78%)}.hero-sticker{position:absolute;left:24px;top:25px;background:var(--cream);border-radius:50%;width:92px;height:92px;display:grid;place-items:center;text-align:center;font-size:11px;font-weight:800;line-height:1.25;transform:rotate(-12deg);box-shadow:var(--shadow)}.hero-tag{position:absolute;right:20px;bottom:20px;background:var(--ink);color:white;padding:14px 18px;border-radius:15px;font-size:12px}.hero-tag b{display:block;color:var(--yellow);font-size:18px;margin-bottom:3px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:14px 0 25px}.section-head h2{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,44px);letter-spacing:-1.2px;margin:8px 0 0}.section-head p{color:var(--muted);font-size:13px;margin:0}.menu-section{padding:48px 0 72px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:25px}.filter{border:1px solid var(--line);background:transparent;color:#65665e;border-radius:999px;padding:10px 16px;font-size:12px;font-weight:700}.filter.active{background:var(--ink);border-color:var(--ink);color:white}.search{margin-left:auto;border:1px solid var(--line);background:var(--cream);border-radius:999px;padding:10px 15px;min-width:190px;outline:none;font-size:12px}.search:focus,input:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px #e34d3218;outline:none}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}.food-card{background:var(--cream);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .2s,box-shadow .2s}.food-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.food-image{height:205px;position:relative;overflow:hidden;background:#eee2cd}.food-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.food-card:hover .food-image img{transform:scale(1.045)}.tag{position:absolute;left:13px;top:13px;background:#fffdf0eF;border-radius:999px;padding:7px 10px;font-size:10px;font-weight:800}.food-body{padding:17px}.food-title{display:flex;justify-content:space-between;gap:10px;align-items:start}.food-title h3{font-size:16px;margin:0 0 7px;letter-spacing:-.3px}.price{font-weight:800;font-size:15px;white-space:nowrap}.food-desc{color:var(--muted);font-size:12px;line-height:1.55;min-height:38px;margin-bottom:15px}.food-foot{display:flex;justify-content:space-between;align-items:center}.rating{font-size:11px;color:#7b7b70}.rating b{color:#d28b1d}.add-btn{border:0;background:#f5e9df;color:var(--red-dark);padding:9px 14px;border-radius:999px;font-size:12px;font-weight:800;transition:.18s}.add-btn:hover{background:var(--red);color:white}.why{background:#20211b;color:#f9f5e9;padding:48px 0}.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.why-item{display:flex;gap:14px;align-items:start}.why-icon{width:42px;height:42px;flex:none;border-radius:14px;background:#ffffff12;display:grid;place-items:center;font-size:19px}.why-item h3{font-size:14px;margin:2px 0 7px}.why-item p{font-size:12px;line-height:1.6;color:#b9b9ac;margin:0}.footer{padding:30px 0;color:var(--muted);font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.drawer-backdrop{position:fixed;inset:0;background:#10110dcc;z-index:40;opacity:0;pointer-events:none;transition:opacity .22s}.drawer-backdrop.open{opacity:1;pointer-events:auto}.drawer{position:fixed;z-index:41;right:0;top:0;height:100dvh;width:min(460px,100%);background:var(--cream);padding:25px;transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px #0002}.drawer.open{transform:translateX(0)}.drawer-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px}.drawer-head h2{font-family:'Playfair Display',serif;font-size:27px;margin:0}.close{border:1px solid var(--line);background:white;width:38px;height:38px;border-radius:50%;font-size:20px}.cart-lines{overflow:auto;flex:1;padding:12px 0}.empty{text-align:center;margin:auto;color:var(--muted);padding:50px 15px}.empty .big{font-size:48px;margin-bottom:12px}.cart-line{display:grid;grid-template-columns:62px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}.cart-line img{width:62px;height:62px;object-fit:cover;border-radius:13px}.cart-line h4{margin:0 0 5px;font-size:13px}.cart-line small{color:var(--muted)}.qty{display:flex;align-items:center;gap:9px;margin-top:8px}.qty button{border:1px solid var(--line);background:white;width:25px;height:25px;border-radius:50%;font-weight:700}.line-total{font-weight:800;font-size:13px}.cart-bottom{border-top:1px solid var(--line);padding-top:17px}.subtotal{display:flex;justify-content:space-between;font-weight:800;margin-bottom:14px}.full{width:100%;border-radius:13px;padding:15px}.checkout{position:fixed;inset:0;background:#10110dcc;z-index:60;display:none;align-items:center;justify-content:center;padding:18px}.checkout.open{display:flex}.checkout-panel{width:min(570px,100%);max-height:92dvh;overflow:auto;background:var(--cream);border-radius:24px;padding:26px;box-shadow:0 24px 90px #0004;animation:rise .25s ease-out}.checkout-head{display:flex;justify-content:space-between;align-items:center}.checkout-head h2{font-family:'Playfair Display',serif;font-size:28px;margin:0}.checkout-panel>p{font-size:12px;color:var(--muted);margin:8px 0 20px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}.field.wide{grid-column:1/-1}.field label{font-size:11px;font-weight:800;color:#55564e}.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;background:white;font-size:13px}.field textarea{resize:vertical;min-height:75px}.pay-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 16px}.pay-option{border:1px solid var(--line);background:white;border-radius:12px;padding:13px;text-align:left;font-size:12px;font-weight:800}.pay-option.selected{border:2px solid var(--red);background:#fff7f3}.pay-option span{display:block;color:var(--muted);font-weight:500;font-size:10px;margin-top:4px}.checkout-total{display:flex;justify-content:space-between;padding:15px 0;border-top:1px solid var(--line);font-weight:800}.checkout-actions{display:flex;gap:10px}.checkout-actions button{flex:1}.hint{font-size:10px;color:var(--muted);line-height:1.5;margin-top:11px}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:white;padding:12px 17px;border-radius:999px;font-size:12px;z-index:100;pointer-events:none;transition:.2s;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}.admin{padding:55px 0 65px;background:#efede5}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:15px}.admin-top h2{font-family:'Playfair Display',serif;font-size:32px;margin:0}.admin-top p{color:var(--muted);font-size:12px;margin:5px 0 0}.admin-toggle{border:1px solid #d8d4c9;background:transparent;border-radius:999px;padding:10px 15px;font-size:11px;font-weight:800}.admin-content{display:none;margin-top:22px}.admin-content.show{display:block}.admin-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:15px}.stat{background:var(--cream);border:1px solid var(--line);border-radius:15px;padding:16px}.stat small{color:var(--muted);font-size:11px}.stat b{display:block;font-size:24px;margin-top:6px}.orders{background:var(--cream);border:1px solid var(--line);border-radius:16px;overflow:hidden}.orders-head,.order-row{display:grid;grid-template-columns:1.2fr 1.5fr 1fr 1fr;gap:12px;padding:13px 16px;font-size:11px;align-items:center}.orders-head{background:#f2efe7;color:var(--muted);font-weight:800}.order-row{border-top:1px solid var(--line);line-height:1.5}.status{border-radius:999px;background:#e5f0e5;color:#426b4c;padding:5px 8px;font-size:10px;font-weight:800;display:inline-block}.admin-empty{padding:30px;text-align:center;color:var(--muted);font-size:12px}.demo-label{display:inline-flex;align-items:center;gap:6px;color:#77786e;font-size:10px;background:#e7e3d9;padding:6px 9px;border-radius:999px;margin-top:8px}.demo-label:before{content:'';width:6px;height:6px;background:#d49d35;border-radius:50%}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@media(max-width:850px){.hero{grid-template-columns:1fr;gap:28px;padding-top:40px}.hero-art{min-height:380px}.grid{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}.why-grid{gap:16px}.why-item{flex-direction:column}}@media(max-width:560px){.wrap{width:min(100% - 28px,1180px)}header{height:68px}.brand{font-size:20px}.brand-mark{width:32px;height:32px}.pill{display:none}.hero{padding:35px 0 38px;gap:24px}.hero-art{min-height:300px;border-radius:25px}.hero-sticker{width:76px;height:76px;font-size:9px}.hero-tag{font-size:10px}.hero-tag b{font-size:16px}h1{font-size:52px;letter-spacing:-2px}.hero-copy>p{font-size:14px}.section-head{align-items:start;flex-direction:column}.menu-section{padding:34px 0 48px}.filters{gap:7px}.filter{padding:9px 12px}.search{width:100%;margin:4px 0 0}.grid{grid-template-columns:1fr 1fr;gap:10px}.food-image{height:140px}.food-body{padding:12px}.food-title{display:block}.food-title h3{font-size:13px}.price{font-size:13px}.food-desc{font-size:10px;min-height:45px}.rating{font-size:9px}.add-btn{padding:8px 10px;font-size:10px}.tag{font-size:9px;left:8px;top:8px}.why{padding:35px 0}.why-grid{grid-template-columns:1fr;gap:20px}.why-item{flex-direction:row}.footer{padding:24px 0}.form-grid{grid-template-columns:1fr}.field.wide{grid-column:auto}.checkout-panel{padding:20px}.admin-cards{grid-template-columns:1fr 1fr}.orders-head,.order-row{grid-template-columns:1fr 1.2fr .8fr;font-size:10px}.orders-head span:last-child,.order-row>span:last-child{display:none}.admin-top h2{font-size:26px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-
-/* PixelForge homepage refresh: stronger hierarchy, image clarity and mobile-first rhythm */
-.topbar{background:#1d211b;padding:10px 14px;font-size:11px;letter-spacing:.095em}
-header{height:78px;background:rgba(247,245,239,.94);border-bottom:1px solid rgba(31,32,26,.08)}
-.brand{font-size:24px;letter-spacing:-1.4px}
-.brand-mark{width:38px;height:38px;border-radius:13px 13px 13px 5px;background:var(--red);font-size:21px;box-shadow:0 6px 16px #e34d3228}
-.navlinks{gap:32px;font-size:13px}
-.navlinks a{transition:color .18s ease}
-.cart-btn{padding:12px 18px;transition:transform .18s ease,background .18s ease}
-.cart-btn:hover{background:#34362e;transform:translateY(-1px)}
-.hero{padding:64px 0 45px;grid-template-columns:.88fr 1.12fr;gap:clamp(28px,5vw,66px);min-height:570px}
-.hero-copy{padding:14px 0 18px}
-.hero-kicker{display:inline-flex;align-items:center;gap:9px;border:1px solid #e8d9ce;background:#fffaf4;color:#a84430;border-radius:999px;padding:8px 12px;font-size:10px;font-weight:800;letter-spacing:.14em}
-.kicker-spark{font-size:14px;color:var(--red)}
-.hero h1{font-family:'DM Sans',sans-serif;font-size:clamp(56px,6.1vw,82px);line-height:.96;letter-spacing:-.075em;font-weight:800;margin:24px 0 19px;max-width:560px}
-.hero h1 em{color:var(--red);font-style:normal;white-space:nowrap}
-.hero-copy>p{font-size:15px;line-height:1.8;max-width:410px;color:#66675e}
-.hero-actions{gap:11px;margin-top:26px}
-.hero-primary{border-radius:13px;padding:16px 22px;font-size:13px;box-shadow:0 11px 24px #e34d322d}
-.hero-secondary{border-radius:13px;padding:15px 19px;font-size:13px}
-.hero-signoff{display:flex;align-items:center;gap:12px;margin-top:32px}
-.signoff-icon{width:36px;height:36px;border-radius:12px;background:#f2e7d8;color:#b84d35;display:grid;place-items:center;font-size:17px}
-.hero-signoff strong,.hero-signoff small{display:block}
-.hero-signoff strong{font-size:12px}
-.hero-signoff small{margin-top:4px;font-size:11px;color:var(--muted)}
-.hero-visual{height:490px;position:relative;overflow:hidden;border-radius:28px;background:#d79b57;isolation:isolate;box-shadow:0 24px 60px #21180f20}
-.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;transform:scale(1.015);transition:transform .8s cubic-bezier(.2,.7,.2,1);z-index:-2}
-.hero-visual:hover .hero-photo{transform:scale(1.055)}
-.visual-shade{position:absolute;inset:0;background:linear-gradient(180deg,#17171440 0%,transparent 32%,transparent 50%,#171714c9 100%);z-index:-1}
-.visual-topline{position:absolute;top:20px;left:22px;right:22px;display:flex;justify-content:space-between;gap:10px;color:white;font-size:9px;font-weight:800;letter-spacing:.14em}
-.visual-topline span:last-child{color:#ffe3ac}
-.visual-stamp{position:absolute;top:70px;right:22px;width:82px;height:82px;display:flex;align-items:center;justify-content:center;flex-direction:column;border-radius:50%;background:#fff8e9;color:#a9432e;box-shadow:0 10px 28px #17171425;transform:rotate(9deg);font-weight:800;font-size:9px;letter-spacing:.12em}
-.visual-stamp b{font-size:24px;line-height:1.1;color:var(--red)}
-.visual-caption{position:absolute;left:26px;right:26px;bottom:25px;display:flex;align-items:end;justify-content:space-between;gap:16px;color:white}
-.visual-caption small{display:block;font-size:9px;font-weight:800;letter-spacing:.13em;color:#ffe0b2;margin-bottom:9px}
-.visual-caption strong{display:block;font-family:'Playfair Display',serif;font-size:clamp(27px,3.1vw,39px);line-height:1.03;font-weight:700;letter-spacing:-.04em}
-.visual-price{min-width:104px;padding:12px 14px;border-radius:14px;background:#fff8e9;color:var(--ink);text-align:left}
-.visual-price small{color:#777267;font-size:8px;margin:0 0 3px}
-.visual-price b{display:block;font-size:27px;line-height:1.1;letter-spacing:-1px}
-.visual-price span{display:block;font-size:10px;color:#777267;margin-top:2px}
-.fresh-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:10px}
-.fresh-item{display:flex;align-items:center;gap:13px;padding:20px 22px}
+:root{
+  color-scheme:light;
+  --paper:#f5f1e7;--surface:#fffdf7;--ink:#1d211b;--muted:#77776d;--line:#e5dfd2;
+  --tomato:#df4b32;--tomato-dark:#bd3925;--leaf:#426346;--leaf-light:#e6eee2;--butter:#f2c85c;
+  --shadow:0 18px 50px rgba(34,31,23,.09);--radius:22px;--content:1180px;
+  --ease:cubic-bezier(.2,.75,.25,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:100px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opacity:.12;background-image:radial-gradient(rgba(67,54,37,.38) .55px,transparent .7px);background-size:5px 5px;mix-blend-mode:multiply}
+body.locked{overflow:hidden}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+.wrap{width:min(var(--content),calc(100% - 48px));margin-inline:auto}
+.announcement{height:32px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px;background:var(--ink);color:#f9f4e9;font-size:9px;font-weight:800;letter-spacing:.16em;text-align:center}
+.announcement b{color:var(--butter)}
+.announcement .dot{width:5px;height:5px;background:var(--tomato);border-radius:50%}
+.site-header{position:sticky;top:0;z-index:30;height:76px;background:rgba(245,241,231,.91);border-bottom:1px solid rgba(29,33,27,.08);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:inline-flex;align-items:center;gap:11px;font-weight:900;font-size:24px;letter-spacing:-1.3px}
+.brand-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:13px 13px 13px 5px;background:var(--leaf);color:#fff;font-family:"Playfair Display",serif;font-size:22px;font-weight:800;transform:rotate(-6deg);box-shadow:0 6px 15px rgba(66,99,70,.2)}
+.nav-links{display:flex;align-items:center;gap:30px;color:#5d6055;font-size:12px;font-weight:800}
+.nav-links a{position:relative;padding:10px 0;transition:color .2s}
+.nav-links a:after{content:"";position:absolute;left:0;right:100%;bottom:3px;height:2px;background:var(--tomato);transition:right .2s var(--ease)}
+.nav-links a:hover{color:var(--tomato)}
+.nav-links a:hover:after{right:0}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-note{font-size:10px;color:var(--muted);font-weight:700}
+.cart-button{display:inline-flex;align-items:center;gap:11px;min-height:44px;padding:0 16px;border:0;border-radius:13px;background:var(--ink);color:#fff;font-size:12px;font-weight:800;transition:transform .18s,background .18s}
+.cart-button:hover{background:#353a31;transform:translateY(-2px)}
+.cart-count{min-width:23px;height:23px;padding:0 5px;display:grid;place-items:center;border-radius:50%;background:var(--butter);color:var(--ink);font-size:11px;font-weight:900}
+.cart-count.bump{animation:number-pop .32s var(--ease)}
+.scroll-progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none}
+.scroll-progress span{display:block;width:100%;height:100%;background:var(--tomato);transform:scaleX(0);transform-origin:left center}
+main{overflow:clip}
+.hero{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(30px,5.2vw,70px);align-items:center;padding-top:64px;padding-bottom:58px;min-height:590px}
+.hero-copy{position:relative;z-index:1;padding:10px 0 12px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--tomato);font-size:10px;font-weight:900;letter-spacing:.17em;text-transform:uppercase}
+.eyebrow-mark{width:22px;height:2px;background:currentColor}
+.hero h1{max-width:580px;margin:22px 0 18px;font-family:"DM Sans",sans-serif;font-size:clamp(58px,7.25vw,96px);line-height:.91;letter-spacing:-.085em;font-weight:900}
+.hero h1 em{color:var(--tomato);font-style:normal;white-space:nowrap}
+.hero-description{max-width:420px;margin:0;color:#696a60;font-size:15px;line-height:1.8}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:11px;margin-top:27px}
+.button-primary,.button-secondary{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 21px;border-radius:13px;font-size:11px;font-weight:900;letter-spacing:.035em;transition:transform .18s var(--ease),box-shadow .18s,background .18s,border-color .18s}
+.button-primary{border:1px solid var(--tomato);background:var(--tomato);color:white;box-shadow:0 10px 22px rgba(223,75,50,.22)}
+.button-primary:hover{background:var(--tomato-dark);border-color:var(--tomato-dark);box-shadow:0 13px 26px rgba(223,75,50,.27);transform:translateY(-2px)}
+.button-secondary{border:1px solid #d9d2c5;background:rgba(255,253,247,.65);color:var(--ink)}
+.button-secondary:hover{border-color:#bcb4a6;background:var(--surface);transform:translateY(-2px)}
+button:active{transform:scale(.97)}
+.hero-foot{display:flex;align-items:center;gap:12px;margin-top:31px}
+.hero-foot-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#f0e4d2;color:var(--tomato);font-size:19px}
+.hero-foot strong,.hero-foot small{display:block}
+.hero-foot strong{font-size:11px;font-weight:900;letter-spacing:.045em}
+.hero-foot small{margin-top:4px;color:var(--muted);font-size:10px}
+.hero-visual{height:490px;position:relative;isolation:isolate;overflow:hidden;border-radius:28px;background:#bc7b42;box-shadow:0 26px 65px rgba(39,28,17,.18)}
+.hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+.hero-visual:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(28,26,21,.24) 0%,transparent 34%,rgba(20,19,16,.06) 54%,rgba(20,19,16,.82) 100%)}
+.visual-topline{position:absolute;top:20px;left:22px;right:22px;display:flex;justify-content:space-between;gap:10px;color:#fff;font-size:9px;font-weight:900;letter-spacing:.16em}
+.visual-topline span:last-child{color:#ffe5ae}
+.visual-stamp{position:absolute;top:68px;right:22px;width:86px;height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;background:#fff8e8;color:var(--leaf);font-size:8px;font-weight:900;letter-spacing:.13em;text-align:center;transform:rotate(8deg);box-shadow:0 10px 28px rgba(20,18,14,.2)}
+.visual-stamp b{font-family:"Playfair Display",serif;font-size:26px;line-height:1.05;color:var(--tomato)}
+.visual-caption{position:absolute;left:26px;right:26px;bottom:26px;display:flex;align-items:end;justify-content:space-between;gap:14px;color:#fff}
+.visual-caption small{display:block;margin-bottom:9px;color:#ffe0a9;font-size:9px;font-weight:900;letter-spacing:.16em}
+.visual-caption strong{display:block;font-family:"Playfair Display",serif;font-size:clamp(29px,3.2vw,42px);line-height:1;letter-spacing:-.04em}
+.visual-price{flex:none;min-width:106px;padding:12px 14px;border-radius:13px;background:#fff8e8;color:var(--ink)}
+.visual-price small{margin:0 0 4px;color:#727267;font-size:8px;letter-spacing:.1em}
+.visual-price b{display:block;font-size:26px;line-height:1.05;letter-spacing:-1px}
+.visual-price span{display:block;margin-top:3px;color:#77776d;font-size:9px}
+.steam{position:absolute;top:36%;left:52%;display:flex;gap:12px;pointer-events:none;opacity:.78}
+.steam i{display:block;width:5px;height:44px;border-radius:50%;border-left:2px solid rgba(255,248,226,.8);filter:blur(.5px);animation:steam-rise 2.8s ease-in-out infinite}
+.steam i:nth-child(2){height:58px;animation-delay:.55s}
+.steam i:nth-child(3){height:36px;animation-delay:1.05s}
+.fresh-strip{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fresh-item{display:flex;align-items:center;gap:14px;padding:20px 22px}
 .fresh-item+.fresh-item{border-left:1px solid var(--line)}
-.fresh-number{font-family:'Playfair Display',serif;font-size:22px;color:#d65a3c}
+.fresh-number{font-family:"Playfair Display",serif;font-size:23px;color:var(--tomato)}
 .fresh-item b,.fresh-item small{display:block}
-.fresh-item b{font-size:12px;margin-bottom:4px}
-.fresh-item small{font-size:10px;color:var(--muted)}
-.menu-section{padding:66px 0 76px}
-.section-head{margin-bottom:28px}
-.section-head h2{font-size:clamp(34px,4.2vw,48px);line-height:1.05}
-.food-card{border-radius:18px;transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
-.food-card:hover{border-color:#e6c7b9;transform:translateY(-5px);box-shadow:0 18px 38px #17171413}
-.food-image{height:218px;background:#eee3d2}
-.food-image img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.food-body{padding:19px}
-.add-btn{padding:10px 15px}
-.why{padding:54px 0}
-.why-item{gap:16px}
-.why-icon{width:46px;height:46px}
-.footer{padding:34px 0}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #e34d3270;outline-offset:3px}
-@media(max-width:850px){
-  .hero{grid-template-columns:1fr;gap:28px;padding-top:42px;min-height:0}
-  .hero-copy{padding:8px 0 0}
-  .hero h1{font-size:clamp(58px,10vw,78px);max-width:640px}
-  .hero-visual{height:420px}
-  .fresh-strip{margin-top:6px}
-  .fresh-item{padding:17px 14px}
-}
-@media(max-width:560px){
-  .topbar{font-size:9px;letter-spacing:.06em;padding:9px 8px}
-  header{height:66px}
-  .brand{font-size:21px}
-  .brand-mark{width:33px;height:33px;font-size:18px}
-  .cart-btn{padding:10px 13px;font-size:12px}
-  .hero{padding:35px 0 26px;gap:22px}
-  .hero-kicker{font-size:9px;padding:7px 10px}
-  .hero h1{font-size:clamp(52px,13vw,66px);line-height:.98;letter-spacing:-.075em;margin:19px 0 15px}
-  .hero-copy>p{font-size:13px;line-height:1.7;max-width:340px}
-  .hero-actions{margin-top:21px;gap:8px}
-  .hero-primary,.hero-secondary{padding:14px 15px;font-size:11px;border-radius:11px}
-  .hero-signoff{margin-top:24px}
-  .hero-visual{height:340px;border-radius:22px}
-  .visual-topline{top:15px;left:15px;right:15px;font-size:7px}
-  .visual-stamp{top:52px;right:15px;width:68px;height:68px;font-size:8px}
-  .visual-stamp b{font-size:20px}
-  .visual-caption{left:17px;right:17px;bottom:17px;gap:10px}
-  .visual-caption small{font-size:7px;margin-bottom:7px}
-  .visual-caption strong{font-size:27px}
-  .visual-price{min-width:88px;padding:10px 11px;border-radius:11px}
-  .visual-price b{font-size:23px}
-  .visual-price span{font-size:9px}
-  .fresh-strip{grid-template-columns:1fr;margin-bottom:0}
-  .fresh-item{padding:13px 4px}
-  .fresh-item+.fresh-item{border-left:0;border-top:1px solid var(--line)}
-  .fresh-number{font-size:20px;width:28px}
-  .fresh-item b{font-size:11px}
-  .fresh-item small{font-size:9px}
-  .menu-section{padding:44px 0 52px}
-  .section-head h2{font-size:34px}
-  .food-image{height:140px}
-}
-@media(prefers-reduced-motion:reduce){
-  .hero-photo,.food-image img,.food-card,.cart-btn{transition:none!important}
-}
-
-/* Foodwood art direction: bold pizzeria poster, warm paper + tomato red + olive */
-:root{--paper:#f4eddf;--cream:#fffaf0;--ink:#20231a;--muted:#77776b;--line:#ded5c5;--red:#e33f26;--red-dark:#bd2d1c;--yellow:#f4c84f}
-body{background:var(--paper)}
-.topbar{background:var(--red);color:#fff9e9;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.topbar b{color:#ffe28a}
-header{background:rgba(244,237,223,.94);border-bottom:1px solid #d9cebb}
-.brand-mark{background:var(--red);border-radius:4px 15px 4px 15px;transform:rotate(-8deg)}
-.hero-poster{padding:42px 0 38px;grid-template-columns:.92fr 1.08fr;gap:clamp(24px,4vw,58px);min-height:600px;align-items:center}
-.poster-copy{padding:22px 0 22px 8px}
-.poster-copy .hero-kicker{background:#fff8e9;border:1px solid #e4d6c0;color:#b93825;border-radius:4px;padding:9px 12px;letter-spacing:.16em}
-.poster-copy h1{font-family:'DM Sans',sans-serif;font-size:clamp(66px,8.1vw,112px);font-weight:900;line-height:.79;letter-spacing:-.105em;margin:29px 0 26px;text-transform:uppercase;color:#20231a}
-.poster-copy h1 em{color:var(--red);font-style:normal}
-.hero-period{color:#20231a}
-.poster-copy>p{max-width:385px;color:#65665b;font-size:15px;line-height:1.8}
-.poster-copy .hero-actions{margin-top:25px;gap:9px}
-.poster-copy .hero-primary{background:var(--red);border-radius:5px;box-shadow:5px 5px 0 #20231a;padding:16px 19px;font-size:11px;letter-spacing:.055em}
-.poster-copy .hero-primary:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 #20231a}
-.poster-copy .hero-secondary{background:transparent;border:1px solid #bfb5a4;border-radius:5px;padding:15px 17px;font-size:11px;letter-spacing:.05em}
-.poster-foot{display:flex;align-items:center;gap:12px;margin-top:37px}
-.poster-star{display:grid;place-items:center;width:38px;height:38px;background:#f2c94e;color:#22251c;font-size:20px;border-radius:50%}
-.poster-foot strong,.poster-foot small{display:block}
-.poster-foot strong{font-size:10px;letter-spacing:.11em}
-.poster-foot small{font-size:11px;color:#77776b;margin-top:4px}
-.poster-visual{height:535px;min-height:0;border-radius:5px;background:#d79b57;box-shadow:12px 12px 0 #20231a;overflow:hidden}
-.poster-visual .hero-photo{inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2;transform:none;filter:saturate(1.13) contrast(1.04)}
-.poster-visual:hover .hero-photo{transform:scale(1.035)}
-.poster-grain{position:absolute;inset:0;background:linear-gradient(180deg,#14170e5c 0%,transparent 34%,transparent 55%,#14170eb8 100%);pointer-events:none}
-.poster-topline{position:absolute;left:22px;right:22px;top:20px;display:flex;justify-content:space-between;color:#fff8e9;font-size:9px;font-weight:800;letter-spacing:.16em}
-.poster-orbit{position:absolute;right:24px;top:70px;width:105px;height:105px;border-radius:50%;background:#f4c84f;color:#22251c;display:flex;align-items:center;justify-content:center;flex-direction:column;transform:rotate(11deg);box-shadow:5px 5px 0 #20231a}
-.poster-orbit span{font-size:10px;font-weight:900;letter-spacing:.16em}
-.poster-orbit b{font-size:26px;line-height:1.1}
-.poster-bottom{position:absolute;left:24px;bottom:25px;right:24px;display:flex;justify-content:space-between;align-items:end;color:white}
-.poster-bottom>span{font-weight:900;font-size:clamp(32px,4vw,54px);line-height:.82;letter-spacing:-.07em}
-.poster-bottom>b{font-size:clamp(48px,6vw,76px);line-height:.8;letter-spacing:-.08em}
-.poster-bottom>b span{font-size:.45em;vertical-align:top;color:#f4c84f}
-.poster-side-note{position:absolute;left:24px;top:44%;writing-mode:vertical-rl;transform:rotate(180deg);color:#fff8e9;font-size:9px;letter-spacing:.2em;font-weight:900}
-.poster-strip{border-top:2px solid #20231a;border-bottom:2px solid #20231a;margin-bottom:18px}
-.poster-strip .fresh-item{padding:18px 22px}
-.poster-strip .fresh-number{font-family:'DM Sans',sans-serif;font-weight:900;color:var(--red);font-size:19px}
-.poster-strip .fresh-item b{font-size:12px;letter-spacing:-.02em}
-.menu-section{padding:62px 0 78px}
-.section-head h2{font-family:'DM Sans',sans-serif;font-weight:900;letter-spacing:-.065em}
-.eyebrow{color:var(--red)}
-.filter{border-radius:5px}
-.filter.active{background:var(--red);border-color:var(--red)}
-.search{border-radius:5px}
-.food-card{border-radius:5px;background:var(--cream);border-color:#e1d7c7}
-.food-card:hover{border-color:var(--red)}
-.food-image{background:#e9ddc9}
-.tag{border-radius:3px;background:#f4c84f;color:#20231a}
-.add-btn{border-radius:4px;background:#f5e5d2;color:#b93825}
-.add-btn:hover{background:var(--red)}
-.why{background:#20231a}
-.admin{background:#eee5d5}
-.primary,.cart-btn{border-radius:5px}
-.cart-btn{background:#20231a}
-.drawer,.checkout-panel{border-radius:8px}
-@media(max-width:850px){
- .hero-poster{grid-template-columns:1fr;gap:24px;padding-top:36px;min-height:0}
- .poster-copy{padding:8px 0}
- .poster-copy h1{font-size:clamp(76px,13vw,108px)}
- .poster-visual{height:440px}
-}
-@media(max-width:560px){
- .topbar{font-size:8px;letter-spacing:.08em;padding:9px 7px}
- .hero-poster{padding:32px 0 27px;gap:22px}
- .poster-copy h1{font-size:clamp(66px,18vw,88px);margin:23px 0 20px}
- .poster-copy>p{font-size:13px;line-height:1.7}
- .poster-copy .hero-primary{padding:14px 13px;font-size:9px}
- .poster-copy .hero-secondary{padding:13px 12px;font-size:9px}
- .poster-foot{margin-top:25px}
- .poster-visual{height:355px;box-shadow:7px 7px 0 #20231a}
- .poster-topline{left:14px;right:14px;top:14px;font-size:7px}
- .poster-orbit{width:77px;height:77px;right:14px;top:57px}
- .poster-orbit span{font-size:8px}
- .poster-orbit b{font-size:19px}
- .poster-side-note{left:14px;font-size:7px}
- .poster-bottom{left:16px;right:16px;bottom:18px}
- .poster-bottom>span{font-size:37px}
- .poster-bottom>b{font-size:54px}
- .poster-strip{grid-template-columns:1fr;margin-bottom:5px}
- .poster-strip .fresh-item{padding:12px 4px}
- .poster-strip .fresh-item+.fresh-item{border-left:0;border-top:1px solid #d5cbbb}
- .menu-section{padding:43px 0 52px}
-}
-@media(prefers-reduced-motion:reduce){.poster-visual .hero-photo{transition:none!important}}
-
-
-/* Scroll-led menu: each food mood owns its own colour, rhythm and atmosphere */
-:root{--page-mood:#f5eee1;--mood-ink:#24231e}
-body{background:var(--page-mood);transition:background-color .75s ease,color .5s ease}
-main{transition:background-color .75s ease}
-.hero-poster .poster-visual,.hero-visual{perspective:900px}
-.hero-poster .hero-photo,.hero-visual .hero-photo{animation:pizzaFloat 7s ease-in-out infinite;transform-origin:50% 55%;will-change:transform}
-.hero-poster .poster-orbit,.hero-visual .visual-stamp{animation:stickerSpin 18s linear infinite}
-.hero-poster .poster-copy h1,.hero-copy h1{animation:heroRise .85s cubic-bezier(.2,.75,.25,1) both}
-.hero-poster .poster-copy>p,.hero-copy>p{animation:heroRise .85s .12s cubic-bezier(.2,.75,.25,1) both}
-.hero-poster .hero-actions,.hero-actions{animation:heroRise .85s .22s cubic-bezier(.2,.75,.25,1) both}
-@keyframes pizzaFloat{0%,100%{transform:translate3d(0,0,0) rotate(-1deg) scale(1.02)}50%{transform:translate3d(0,-12px,0) rotate(1deg) scale(1.045)}}
-@keyframes stickerSpin{0%{transform:rotate(-12deg)}50%{transform:rotate(8deg)}100%{transform:rotate(-12deg)}}
-@keyframes heroRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-.menu-section{padding:54px 0 70px;background:transparent}
-.menu-section .section-head{margin-bottom:25px}
+.fresh-item b{margin-bottom:4px;font-size:11px;font-weight:900}
+.fresh-item small{color:var(--muted);font-size:10px}
+.menu-section{padding:76px 0 88px}
+.section-intro{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}
+.section-intro h2{margin:9px 0 0;font-family:"Playfair Display",serif;font-size:clamp(36px,4.4vw,52px);line-height:1.03;letter-spacing:-.045em}
+.section-intro>p{max-width:260px;margin:0;color:var(--muted);font-size:12px;line-height:1.7;text-align:right}
+.menu-tools{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:25px}
+.filters{display:flex;align-items:center;gap:7px;min-width:0;overflow-x:auto;scrollbar-width:none;padding:3px 1px}
+.filters::-webkit-scrollbar{display:none}
+.filter{flex:none;min-height:38px;padding:0 15px;border:1px solid #dfd8cb;border-radius:999px;background:transparent;color:#65665d;font-size:10px;font-weight:900;white-space:nowrap;transition:background .18s,border-color .18s,color .18s,transform .18s}
+.filter:hover{border-color:#b8b1a4;color:var(--ink)}
+.filter.active{border-color:var(--ink);background:var(--ink);color:white}
+.search-wrap{position:relative;flex:none;width:min(260px,29%)}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#8b887e;font-size:16px;pointer-events:none}
+.search{width:100%;height:40px;padding:0 14px 0 38px;border:1px solid #ded8cb;border-radius:12px;background:rgba(255,253,247,.8);color:var(--ink);font-size:11px;outline:none;transition:border-color .18s,box-shadow .18s}
+.search::placeholder{color:#9a968c}
+.search:focus,.field input:focus,.field textarea:focus{border-color:var(--tomato);box-shadow:0 0 0 3px rgba(223,75,50,.13);outline:none}
 .menu-sections{display:grid;gap:22px}
-.menu-mood{--mood-bg:#f7e7d6;--mood-accent:#d9472e;position:relative;isolation:isolate;overflow:hidden;border-radius:26px;padding:30px;background:var(--mood-bg);transition:background-color .65s ease,color .65s ease;scroll-margin-top:100px}
-.menu-mood:before{content:attr(data-number);position:absolute;right:20px;top:-45px;font-size:clamp(120px,22vw,260px);font-weight:900;letter-spacing:-.12em;line-height:1;color:var(--mood-accent);opacity:.075;z-index:-1;pointer-events:none}
-.mood-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:22px}
-.mood-kicker{font-size:10px;letter-spacing:.18em;font-weight:900;color:var(--mood-accent);text-transform:uppercase;margin-bottom:9px}
-.mood-head h3{font-size:clamp(31px,4vw,48px);line-height:.95;letter-spacing:-.07em;margin:0;font-weight:900}
-.mood-head p{max-width:260px;font-size:12px;line-height:1.6;opacity:.7;margin:0;text-align:right}
-.mood-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.menu-mood .food-card{background:#fffdf8;border:1px solid #201d171c;border-radius:18px;box-shadow:0 8px 25px #1b170d0b}
-.menu-mood .food-card:hover{transform:translateY(-7px) rotate(-.3deg);box-shadow:0 20px 38px #1b170d20}
-.menu-mood .food-image{height:205px}
-.menu-mood .food-image img{transition:transform .7s cubic-bezier(.2,.75,.25,1)}
-.menu-mood .food-card:hover .food-image img{transform:scale(1.08) rotate(1deg)}
-.menu-mood .add-btn{background:var(--mood-accent);color:white;border-radius:8px}
-.menu-mood .tag{background:var(--mood-bg);color:#29251e}
-.menu-mood[data-mood="classic"]{--mood-bg:#f3d7b6;--mood-accent:#d7472d}
-.menu-mood[data-mood="veggie"]{--mood-bg:#dce5c9;--mood-accent:#496b3e}
-.menu-mood[data-mood="sides"]{--mood-bg:#f5df9e;--mood-accent:#a85c24}
-.menu-mood[data-mood="drinks"]{--mood-bg:#d7e5e9;--mood-accent:#347c8b}
-.menu-mood.is-active{box-shadow:inset 0 0 0 2px var(--mood-accent)}
-.menu-mood[hidden]{display:none}
-body[data-mood="classic"]{--page-mood:#f5e6d5}
-body[data-mood="veggie"]{--page-mood:#e9eedf}
-body[data-mood="sides"]{--page-mood:#f8edcb}
-body[data-mood="drinks"]{--page-mood:#e7eff0}
-.filters .filter.active{background:var(--red);border-color:var(--red)}
-.filter{transition:background .2s,border-color .2s,color .2s,transform .2s}
-.filter:active{transform:scale(.96)}
-.menu-mood .food-card{opacity:0;transform:translateY(22px)}
-.menu-mood.in-view .food-card{animation:cardEnter .65s cubic-bezier(.2,.75,.25,1) forwards}
-.menu-mood.in-view .food-card:nth-child(2){animation-delay:.08s}
-.menu-mood.in-view .food-card:nth-child(3){animation-delay:.16s}
-@keyframes cardEnter{to{opacity:1;transform:translateY(0)}}
-@media(max-width:850px){.mood-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.menu-mood{padding:23px}}
-@media(max-width:560px){.menu-section{padding:38px 0 48px}.menu-sections{gap:14px}.menu-mood{padding:17px;border-radius:20px;scroll-margin-top:78px}.mood-head{align-items:start;flex-direction:column;margin-bottom:16px;gap:8px}.mood-head h3{font-size:34px}.mood-head p{text-align:left;font-size:11px}.mood-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.menu-mood .food-image{height:128px}.menu-mood .food-body{padding:11px}.menu-mood .food-desc{min-height:42px}.menu-mood:before{right:5px;top:-12px;font-size:145px}}
-@media(prefers-reduced-motion:reduce){.hero-poster .hero-photo,.hero-visual .hero-photo,.hero-poster .poster-orbit,.hero-visual .visual-stamp{animation:none!important}.menu-mood .food-card{opacity:1;transform:none}.menu-mood.in-view .food-card{animation:none}}
-
-
-/* PIXELFORGE 2.1: scroll-led art direction + accessible motion */
-.hero-poster .poster-copy h1,.hero-poster .poster-copy>p,.hero-poster .hero-actions{animation:none!important}
-.poster-visual .hero-photo{transition:none!important}
-.scroll-progress{position:fixed;top:78px;left:0;right:0;height:3px;z-index:35;pointer-events:none;background:#20231a12}
-.scroll-progress span{display:block;width:100%;height:100%;background:var(--red);transform:scaleX(0);transform-origin:left center;will-change:transform}
-.poster-visual .hero-photo{animation:none!important;will-change:transform}
-.poster-orbit{animation:none!important;will-change:transform}
-body[data-mood] header{background:color-mix(in srgb,var(--page-mood) 92%,white 8%);transition:background-color .65s ease}
-body[data-mood] .topbar,body[data-mood] .brand-mark,body[data-mood] .poster-copy .hero-primary,body[data-mood] .scroll-progress span{transition:background-color .55s ease}
-body[data-mood="veggie"]{--page-mood:#e9eedf}
-body[data-mood="veggie"] .topbar,body[data-mood="veggie"] .brand-mark,body[data-mood="veggie"] .poster-copy .hero-primary,body[data-mood="veggie"] .scroll-progress span{background:#496b3e}
-body[data-mood="veggie"] .poster-copy .hero-primary{box-shadow:5px 5px 0 #243423}
-body[data-mood="sides"]{--page-mood:#f8edcb}
-body[data-mood="sides"] .topbar,body[data-mood="sides"] .brand-mark,body[data-mood="sides"] .poster-copy .hero-primary,body[data-mood="sides"] .scroll-progress span{background:#a85c24}
-body[data-mood="drinks"]{--page-mood:#e7eff0}
-body[data-mood="drinks"] .topbar,body[data-mood="drinks"] .brand-mark,body[data-mood="drinks"] .poster-copy .hero-primary,body[data-mood="drinks"] .scroll-progress span{background:#347c8b}
-body[data-mood="drinks"] .poster-copy .hero-primary{box-shadow:5px 5px 0 #244d55}
-body[data-mood="classic"]{--page-mood:#f5e6d5}
-body[data-mood="classic"] .topbar,body[data-mood="classic"] .brand-mark,body[data-mood="classic"] .poster-copy .hero-primary,body[data-mood="classic"] .scroll-progress span{background:#d7472d}
-.menu-mood .food-card{opacity:1;transform:none;animation:none!important}
-.menu-mood .food-card:hover{transform:translateY(-7px) rotate(-.3deg)}
-@media(max-width:850px){.scroll-progress{top:66px}}
-@media(max-width:560px){.scroll-progress{top:66px}}
-@media(prefers-reduced-motion:reduce){
-  .scroll-progress span{transition:none}
-  .poster-visual .hero-photo,.poster-orbit{animation:none!important}
+.menu-mood{position:relative;isolation:isolate;overflow:visible;padding:30px;border:1px solid transparent;border-radius:26px}
+.menu-mood:after{content:attr(data-number);position:absolute;z-index:-1;top:-9px;right:22px;color:rgba(29,33,27,.055);font-size:clamp(100px,17vw,190px);font-weight:900;line-height:1;letter-spacing:-.1em;pointer-events:none}
+.menu-mood[data-mood="classic"]{background:#f3dfcc;border-color:#eed2b9}
+.menu-mood[data-mood="veggie"]{background:#e5eddf;border-color:#d0dfc9}
+.menu-mood[data-mood="sides"]{background:#f1ebd6;border-color:#e6ddbb}
+.menu-mood[data-mood="drinks"]{background:#e2e9e8;border-color:#cfdcda}
+.mood-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:23px}
+.mood-kicker{margin-bottom:9px;color:var(--leaf);font-size:9px;font-weight:900;letter-spacing:.19em}
+.menu-mood[data-mood="classic"] .mood-kicker{color:var(--tomato-dark)}
+.menu-mood[data-mood="sides"] .mood-kicker{color:#836b2b}
+.menu-mood[data-mood="drinks"] .mood-kicker{color:#42656b}
+.mood-head h3{margin:0;font-size:clamp(29px,4vw,43px);font-weight:900;line-height:.98;letter-spacing:-.075em}
+.mood-head p{max-width:290px;margin:0 0 2px;color:#65685e;font-size:11px;line-height:1.65}
+.mood-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.food-card{min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(39,39,30,.08);border-radius:17px;background:var(--surface);box-shadow:0 7px 18px rgba(48,41,29,.045);transition:transform .22s var(--ease),box-shadow .22s,border-color .22s}
+.food-card:hover{transform:translateY(-4px);border-color:rgba(223,75,50,.22);box-shadow:0 15px 30px rgba(48,41,29,.11)}
+.food-image{position:relative;aspect-ratio:1.45/1;overflow:hidden;background:#e9dfcf}
+.food-image img{width:100%;height:100%;object-fit:cover;transition:transform .55s var(--ease)}
+.food-card:hover .food-image img{transform:scale(1.045)}
+.tag{position:absolute;top:11px;left:11px;max-width:calc(100% - 22px);padding:7px 9px;border-radius:7px;background:rgba(255,250,237,.94);color:var(--ink);font-size:8px;font-weight:900;letter-spacing:.055em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.food-body{display:flex;flex:1;flex-direction:column;padding:15px}
+.food-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.food-title h4{min-width:0;margin:0;font-size:14px;font-weight:900;letter-spacing:-.035em}
+.price{flex:none;font-size:14px;font-weight:900;letter-spacing:-.04em}
+.food-desc{flex:1;min-height:38px;margin:8px 0 13px;color:#77776d;font-size:10px;line-height:1.55}
+.food-foot{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.rating{color:#8b887d;font-size:9px;white-space:nowrap}
+.rating b{color:#c48a24;font-size:12px}
+.add-btn{flex:none;min-height:34px;padding:0 12px;border:0;border-radius:9px;background:#f7e7dc;color:var(--tomato-dark);font-size:10px;font-weight:900;transition:background .18s,color .18s,transform .18s}
+.add-btn:hover{background:var(--tomato);color:#fff}
+.add-btn.is-added{background:var(--leaf);color:#fff;animation:success-pop .25s var(--ease)}
+.empty-search{padding:28px;border:1px dashed #d8cfbf;border-radius:16px;color:var(--muted);text-align:center;font-size:13px}
+.why{position:relative;overflow:hidden;padding:58px 0;background:var(--ink);color:#f8f4e9}
+.why:after{content:"FW";position:absolute;right:3%;top:-55px;color:rgba(255,255,255,.035);font-size:230px;font-weight:900;letter-spacing:-.12em;pointer-events:none}
+.why-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.why-item{display:flex;align-items:flex-start;gap:15px}
+.why-icon{width:43px;height:43px;flex:none;display:grid;place-items:center;border:1px solid rgba(255,255,255,.12);border-radius:13px;background:rgba(255,255,255,.07);font-size:18px}
+.why-item h3{margin:2px 0 7px;font-size:13px;font-weight:900}
+.why-item p{max-width:250px;margin:0;color:#b9bbaf;font-size:11px;line-height:1.7}
+.order-desk{padding:52px 0;background:#eee9dc}
+.admin-top{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.admin-top h2{margin:7px 0 5px;font-family:"Playfair Display",serif;font-size:31px;letter-spacing:-.04em}
+.admin-top p{margin:0;color:var(--muted);font-size:11px;line-height:1.6}
+.demo-label{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:6px 9px;border-radius:999px;background:#e1ddcf;color:#747267;font-size:9px;font-weight:800}
+.demo-label:before{content:"";width:6px;height:6px;border-radius:50%;background:#c18c30}
+.admin-toggle{min-height:42px;padding:0 15px;border:1px solid #d3ccbe;border-radius:11px;background:transparent;color:var(--ink);font-size:10px;font-weight:900;white-space:nowrap;transition:background .18s,border-color .18s}
+.admin-toggle:hover{border-color:var(--ink);background:rgba(255,255,255,.35)}
+.admin-content{display:none;margin-top:22px}
+.admin-content.show{display:block}
+.admin-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:13px}
+.stat{padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.stat small{color:var(--muted);font-size:10px}
+.stat b{display:block;margin-top:6px;font-size:22px}
+.orders{overflow:hidden;border:1px solid #e0dacc;border-radius:14px;background:var(--surface)}
+.orders-head,.order-row{display:grid;grid-template-columns:1.1fr 1.5fr .8fr 1fr;gap:12px;align-items:center;padding:12px 15px;font-size:10px}
+.orders-head{background:#f2eee4;color:var(--muted);font-weight:900}
+.order-row{border-top:1px solid var(--line);line-height:1.55}
+.order-row small{color:var(--muted)}
+.status{display:inline-block;padding:5px 8px;border-radius:999px;background:#e5f0e5;color:#426b4c;font-size:9px;font-style:normal;font-weight:900}
+.admin-empty{padding:26px;text-align:center;color:var(--muted);font-size:11px}
+.hint{margin:12px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
+.footer{padding:27px 0 32px;background:var(--paper)}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:10px}
+.footer-brand{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-size:16px;font-weight:900;letter-spacing:-.8px}
+.footer-brand .brand-mark{width:27px;height:27px;border-radius:9px 9px 9px 4px;font-size:16px}
+.mobile-cart-dock{position:fixed;z-index:35;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;min-height:64px;padding:9px 11px;border:1px solid rgba(255,255,255,.1);border-radius:17px;background:var(--ink);color:#fff;box-shadow:0 14px 38px rgba(18,20,16,.27);text-align:left}
+.mobile-cart-icon{width:39px;height:39px;display:grid;place-items:center;flex:none;border-radius:12px;background:#ffffff12;font-size:19px}
+.mobile-cart-copy{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}
+.mobile-cart-copy b{font-size:11px}
+.mobile-cart-copy small{color:#bfc1b5;font-size:9px}
+.mobile-cart-total{font-size:13px;font-weight:900}
+.mobile-cart-action{display:flex;align-items:center;gap:5px;min-height:40px;padding:0 12px;border-radius:11px;background:var(--tomato);font-size:9px;font-weight:900;white-space:nowrap}
+.drawer-backdrop{position:fixed;inset:0;z-index:50;background:rgba(15,17,14,.66);opacity:0;pointer-events:none;transition:opacity .22s}
+.drawer-backdrop.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:51;top:0;right:0;display:flex;flex-direction:column;width:min(460px,100%);height:100dvh;padding:24px;background:var(--surface);box-shadow:-22px 0 60px rgba(0,0,0,.2);transform:translateX(102%);transition:transform .3s var(--ease)}
+.drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:17px;border-bottom:1px solid var(--line)}
+.drawer-head h2{margin:0;font-family:"Playfair Display",serif;font-size:27px;letter-spacing:-.04em}
+.close{width:39px;height:39px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font-size:22px;line-height:1;transition:background .18s,transform .18s}
+.close:hover{background:#f4e9de}
+.cart-lines{flex:1;overflow:auto;padding:10px 0}
+.empty{text-align:center;margin:auto;padding:40px 15px;color:var(--muted);font-size:12px;line-height:1.7}
+.empty .big{margin-bottom:10px;font-size:43px}
+.cart-line{display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.cart-line img{width:62px;height:62px;border-radius:12px;object-fit:cover}
+.cart-line h4{margin:0 0 4px;font-size:12px}
+.cart-line small{color:var(--muted);font-size:10px}
+.qty{display:flex;align-items:center;gap:9px;margin-top:7px}
+.qty button{width:27px;height:27px;border:1px solid var(--line);border-radius:50%;background:white;color:var(--ink);font-weight:900}
+.line-total{font-size:12px;font-weight:900}
+.cart-bottom{padding-top:16px;border-top:1px solid var(--line)}
+.subtotal{display:flex;justify-content:space-between;margin-bottom:13px;font-size:13px;font-weight:900}
+.button-full{width:100%;border:0}
+.button-full:disabled{cursor:not-allowed;opacity:.45}
+.drawer-note{margin-top:11px;color:var(--muted);font-size:9px;line-height:1.6}
+.checkout{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(15,17,14,.72)}
+.checkout.open{display:flex}
+.checkout-panel{width:min(570px,100%);max-height:min(92dvh,850px);overflow:auto;padding:25px;border:1px solid rgba(255,255,255,.3);border-radius:22px;background:var(--surface);box-shadow:0 24px 90px rgba(0,0,0,.3);animation:panel-rise .25s ease-out}
+.checkout-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.checkout-head h2{margin:0;font-family:"Playfair Display",serif;font-size:29px;letter-spacing:-.04em}
+.checkout-panel>p{margin:8px 0 19px;color:var(--muted);font-size:11px;line-height:1.65}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.field.wide{grid-column:1/-1}
+.field label{font-size:9px;font-weight:900;letter-spacing:.08em;color:#65665d}
+.field input,.field textarea{width:100%;min-height:43px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:12px}
+.field textarea{min-height:72px;resize:vertical}
+.payment-label{display:block;margin:3px 0 8px;font-size:9px;font-weight:900;letter-spacing:.08em}
+.pay-options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:15px}
+.pay-option{padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font-size:11px;font-weight:900;text-align:left}
+.pay-option.selected{border:2px solid var(--tomato);background:#fff6f1}
+.pay-option span{display:block;margin-top:4px;color:var(--muted);font-size:9px;font-weight:500}
+.checkout-total{display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line);font-size:13px;font-weight:900}
+.checkout-actions{display:flex;gap:9px}
+.checkout-actions button{flex:1}
+.checkout-hint{margin-top:12px;color:var(--muted);font-size:9px;line-height:1.6}
+.toast{position:fixed;z-index:100;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));max-width:calc(100% - 32px);padding:12px 17px;border-radius:999px;background:var(--ink);color:#fff;box-shadow:var(--shadow);font-size:11px;font-weight:700;opacity:0;pointer-events:none;transform:translate(-50%,15px);transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid rgba(223,75,50,.68);outline-offset:3px}
+@keyframes steam-rise{0%{opacity:0;transform:translateY(9px) scaleY(.7)}35%{opacity:.82}100%{opacity:0;transform:translateY(-27px) scaleY(1.15)}}
+@keyframes number-pop{0%{transform:scale(1)}45%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes success-pop{0%{transform:scale(.96)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes panel-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr 1fr;gap:25px;min-height:500px;padding-top:48px}
+  .hero h1{font-size:clamp(55px,7vw,76px)}
+  .hero-visual{height:420px}
+  .nav-links{gap:18px}
+  .mood-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .food-image{aspect-ratio:1.6/1}
 }
-
-
-
-/* PIXELFORGE interaction pass: clear feedback, touch-first ordering and restrained loops */
-button,.filter,.add-btn{ -webkit-tap-highlight-color:transparent }
-button:focus-visible,.filter:focus-visible,.add-btn:focus-visible,.mobile-cart-dock:focus-visible{outline:3px solid #e34d3270;outline-offset:3px}
-.filter{transition:background .2s,color .2s,border-color .2s,transform .2s}
-.filter:active,.add-btn:active,.secondary:active,.primary:active{transform:scale(.97)}
-.add-btn{min-width:76px;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
-.add-btn.is-added{background:var(--green);color:#fff;box-shadow:0 5px 14px #426b4c30;animation:add-confirm .28s ease-out}
-@keyframes add-confirm{0%{transform:scale(.92)}65%{transform:scale(1.07)}100%{transform:scale(1)}}
-.cart-count.bump{animation:cart-bump .34s cubic-bezier(.2,.8,.2,1)}
-@keyframes cart-bump{0%{transform:scale(1)}45%{transform:scale(1.3)}100%{transform:scale(1)}}
-.poster-orbit b{display:block;will-change:transform}
-.pizza-steam{position:absolute;z-index:2;left:51%;top:30%;width:76px;height:76px;pointer-events:none}
-.pizza-steam i{position:absolute;bottom:0;width:15px;height:40px;border-left:2px solid #fff9e8d9;border-radius:50%;filter:drop-shadow(0 1px 2px #17171470);animation:steam-rise 2.7s ease-in-out infinite}
-.pizza-steam i:nth-child(1){left:8px;animation-delay:0s}
-.pizza-steam i:nth-child(2){left:31px;height:48px;animation-delay:.65s}
-.pizza-steam i:nth-child(3){left:53px;height:35px;animation-delay:1.3s}
-@keyframes steam-rise{0%{opacity:0;transform:translate3d(0,12px,0) scale(.8) rotate(8deg)}35%{opacity:.9}100%{opacity:0;transform:translate3d(5px,-25px,0) scale(1.08) rotate(-8deg)}}
-.poster-visual.motion-paused .pizza-steam i{animation-play-state:paused}
-.mobile-cart-dock{display:none}
-.mobile-cart-dock[hidden]{display:none!important}
-@media(max-width:700px){
-  body.has-mobile-cart{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
-  .mobile-cart-dock{position:fixed;z-index:35;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;min-height:66px;padding:9px 12px;border:1px solid #ffffff24;border-radius:16px;background:#20231a;color:#fffdf7;box-shadow:0 12px 35px #17171438;text-align:left;animation:dock-enter .28s cubic-bezier(.2,.8,.2,1); }
-  .mobile-cart-icon{width:39px;height:39px;flex:none;display:grid;place-items:center;border-radius:12px;background:#ffffff16;font-size:20px}
-  .mobile-cart-copy{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
-  .mobile-cart-copy b{font-size:12px}
-  .mobile-cart-copy small{font-size:10px;color:#c5c4b8}
-  .mobile-cart-total{font-size:13px;font-weight:900;white-space:nowrap}
-  .mobile-cart-action{display:flex;align-items:center;gap:5px;background:var(--yellow);color:#20231a;padding:11px 12px;border-radius:10px;font-size:11px;font-weight:900;white-space:nowrap}
-  .mobile-cart-action b{font-size:15px}
+@media(max-width:650px){
+  .wrap{width:calc(100% - 32px)}
+  .announcement{height:29px;font-size:8px;letter-spacing:.1em}
+  .site-header{height:66px}
+  .brand{gap:9px;font-size:21px}
+  .brand-mark{width:34px;height:34px;font-size:19px}
+  .nav-links,.nav-note{display:none}
+  .cart-button{min-height:42px;padding:0 11px;border-radius:11px;font-size:10px}
+  .hero{grid-template-columns:1fr;gap:23px;min-height:0;padding-top:37px;padding-bottom:30px}
+  .hero-copy{padding:0}
+  .eyebrow{font-size:9px}
+  .hero h1{max-width:430px;margin:17px 0 13px;font-size:clamp(53px,13.4vw,70px);line-height:.93;letter-spacing:-.085em}
+  .hero-description{max-width:390px;font-size:13px;line-height:1.68}
+  .hero-actions{gap:8px;margin-top:20px}
+  .button-primary,.button-secondary{min-height:46px;padding:0 14px;border-radius:11px;font-size:9px}
+  .hero-foot{margin-top:19px}
+  .hero-foot-mark{width:33px;height:33px;border-radius:10px;font-size:16px}
+  .hero-foot strong{font-size:10px}
+  .hero-foot small{font-size:9px}
+  .hero-visual{height:clamp(270px,72vw,360px);border-radius:20px}
+  .visual-topline{top:15px;left:15px;right:15px;font-size:8px}
+  .visual-stamp{top:50px;right:14px;width:70px;height:70px;font-size:7px}
+  .visual-stamp b{font-size:22px}
+  .visual-caption{left:16px;right:16px;bottom:17px}
+  .visual-caption small{font-size:8px;margin-bottom:7px}
+  .visual-caption strong{font-size:29px}
+  .visual-price{min-width:90px;padding:10px 11px;border-radius:11px}
+  .visual-price b{font-size:23px}
+  .steam{top:31%;left:47%}
+  .fresh-strip{grid-template-columns:1fr;margin-bottom:7px}
+  .fresh-item{gap:12px;padding:12px 5px}
+  .fresh-item+.fresh-item{border-left:0;border-top:1px solid var(--line)}
+  .fresh-number{width:25px;font-size:19px}
+  .fresh-item b{font-size:10px}
+  .fresh-item small{font-size:9px}
+  .menu-section{padding:53px 0 58px}
+  .section-intro{align-items:start;flex-direction:column;gap:7px;margin-bottom:19px}
+  .section-intro h2{font-size:36px}
+  .section-intro>p{max-width:none;text-align:left;font-size:10px}
+  .menu-tools{display:block;margin-bottom:18px}
+  .filters{margin:0 -16px 11px;padding:4px 16px 8px}
+  .filter{min-height:35px;padding:0 13px;font-size:9px}
+  .search-wrap{width:100%}
+  .search{height:43px}
+  .menu-sections{gap:15px}
+  .menu-mood{padding:17px 13px 14px;border-radius:19px}
+  .menu-mood:after{top:0;right:13px;font-size:100px}
+  .mood-head{display:block;margin-bottom:15px}
+  .mood-kicker{margin-bottom:7px;font-size:8px}
+  .mood-head h3{font-size:30px}
+  .mood-head p{max-width:280px;margin-top:7px;font-size:10px;line-height:1.5}
+  .mood-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .food-card{border-radius:13px}
+  .food-image{aspect-ratio:1.12/1}
+  .tag{top:7px;left:7px;max-width:calc(100% - 14px);padding:6px 7px;font-size:7px}
+  .food-body{padding:10px 9px 9px}
+  .food-title{align-items:flex-start;flex-direction:column;gap:3px}
+  .food-title h4{font-size:12px}
+  .price{font-size:13px}
+  .food-desc{min-height:42px;margin:6px 0 9px;font-size:9px;line-height:1.5}
+  .food-foot{align-items:stretch;flex-direction:column;gap:7px}
+  .rating{font-size:8px}
+  .add-btn{width:100%;min-height:32px;border-radius:8px;font-size:9px}
+  .why{padding:37px 0}
+  .why-grid{grid-template-columns:1fr;gap:19px}
+  .why-item{align-items:center;gap:12px}
+  .why-icon{width:39px;height:39px;border-radius:11px}
+  .why-item h3{font-size:12px}
+  .why-item p{max-width:none;font-size:10px}
+  .order-desk{padding:38px 0}
+  .admin-top{align-items:flex-start}
+  .admin-top h2{font-size:26px}
+  .admin-top p{max-width:250px;font-size:10px}
+  .admin-toggle{min-height:39px;padding:0 10px;font-size:9px}
+  .admin-cards{gap:7px}
+  .stat{padding:11px 9px}
+  .stat small{font-size:8px}
+  .stat b{font-size:18px}
+  .orders-head,.order-row{grid-template-columns:1fr 1.2fr .8fr;gap:7px;padding:10px;font-size:9px}
+  .orders-head span:last-child,.order-row>span:last-child{display:none}
+  .footer{padding:22px 0 calc(95px + env(safe-area-inset-bottom))}
+  .footer-inner{justify-content:center;text-align:center}
+  .footer-inner>span:last-child{display:none}
+  .mobile-cart-dock{left:10px;right:10px;bottom:calc(9px + env(safe-area-inset-bottom));min-height:61px;gap:8px;padding:8px;border-radius:15px}
+  .mobile-cart-icon{width:35px;height:35px;border-radius:10px;font-size:17px}
+  .mobile-cart-copy b{font-size:10px}
+  .mobile-cart-copy small{font-size:8px}
+  .mobile-cart-total{font-size:12px}
+  .mobile-cart-action{min-height:38px;padding:0 10px;font-size:8px}
+  body.has-mobile-cart .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  .drawer{padding:19px}
+  .checkout{padding:10px}
+  .checkout-panel{padding:18px;border-radius:18px}
+  .checkout-head h2{font-size:25px}
 }
-@keyframes dock-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:370px){
+  .wrap{width:calc(100% - 24px)}
+  .hero h1{font-size:51px}
+  .mood-grid{grid-template-columns:1fr}
+  .food-image{aspect-ratio:1.7/1}
+  .food-title{align-items:baseline;flex-direction:row}
+  .food-desc{min-height:0}
+  .food-foot{align-items:center;flex-direction:row}
+  .add-btn{width:auto}
+  .filters{margin-inline:-12px;padding-inline:12px}
+  .visual-caption strong{font-size:25px}
+  .visual-price{min-width:82px}
+}
 @media(prefers-reduced-motion:reduce){
-  .pizza-steam i{animation:none!important;opacity:0}
-  .add-btn.is-added,.cart-count.bump,.mobile-cart-dock{animation:none!important}
-  .poster-orbit b{transform:none!important}
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .steam{display:none}
 }
 </style>
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css">
 </head>
 <body>
-<div class="topbar">GOOD FOOD, GOOD MOOD. <b>DELIVERY DETAILS CONFIRMED ON WHATSAPP</b> <span style="opacity:.6">· DEMO STORE</span></div>
-<header><div class="wrap nav"><a class="brand" href="#home" aria-label="Foodwood home"><span class="brand-mark">f.</span>foodwood</a><nav class="navlinks" aria-label="Main navigation"><a href="#menu">Menu</a><a href="#why">Why Foodwood</a><a href="#orders">Demo order desk</a></nav><div class="nav-actions"><button class="pill" onclick="scrollToSection('#menu')">Explore menu</button><button class="cart-btn" onclick="openCart()" aria-label="Open shopping cart">Your box <span class="cart-count" id="cartCount">0</span></button></div></div></header>
-<div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
-<main id="home"><section class="wrap hero hero-poster" aria-labelledby="hero-title">
-  <div class="hero-copy poster-copy">
-    <div class="hero-kicker"><span class="kicker-spark">✳</span> HOT OUT OF THE OVEN</div>
-    <h1 id="hero-title">THIS IS<br>YOUR <em>PIZZA</em><br>ERA<span class="hero-period">.</span></h1>
-    <p>Big flavour. Golden crust. Extra cheese energy. Your next favourite slice is only a few taps away.</p>
-    <div class="hero-actions">
-      <button class="primary hero-primary" onclick="scrollToSection('#menu')">ORDER YOUR FAVOURITE <span aria-hidden="true">↗</span></button>
-      <button class="secondary hero-secondary" onclick="openCart()">BUILD A BOX <span aria-hidden="true">＋</span></button>
+<div class="announcement"><span class="dot" aria-hidden="true"></span> GOOD FOOD, GOOD MOOD <span aria-hidden="true">·</span> <b>DEMO STORE</b> <span aria-hidden="true">·</span> ORDER ON WHATSAPP</div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="Foodwood home"><span class="brand-mark">f.</span><span>foodwood</span></a>
+    <nav class="nav-links" aria-label="Main navigation"><a href="#menu">The menu</a><a href="#why">Our promise</a><a href="#orders">Order desk</a></nav>
+    <div class="nav-actions"><span class="nav-note">Freshly made, always.</span><button class="cart-button" type="button" onclick="openCart()" aria-label="Open your food box">Your box <span class="cart-count" id="cartCount">0</span></button></div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+</header>
+<main id="home">
+  <section class="hero wrap hero-poster" aria-labelledby="hero-title">
+    <div class="hero-copy poster-copy">
+      <div class="eyebrow hero-kicker"><span class="eyebrow-mark"></span> HOT OUT OF THE OVEN</div>
+      <h1 id="hero-title">GOOD DAYS.<br>GREAT <em>PIZZA.</em></h1>
+      <p class="hero-description">Big flavour. Golden crust. Extra cheese energy. Find your next favourite slice and make today taste better.</p>
+      <div class="hero-actions">
+        <button class="button-primary" type="button" onclick="scrollToSection('#menu')">FIND YOUR SLICE <span aria-hidden="true">↗</span></button>
+        <button class="button-secondary" type="button" onclick="openCart()">BUILD YOUR BOX <span aria-hidden="true">＋</span></button>
+      </div>
+      <div class="hero-foot"><span class="hero-foot-mark" aria-hidden="true">✳</span><span><strong>GOOD FOOD. NO BORING BITES.</strong><small>Pizza nights, lunch breaks and random Tuesdays.</small></span></div>
     </div>
-    <div class="poster-foot"><span class="poster-star">✳</span><span><strong>GOOD FOOD. NO BORING BITES.</strong><small>Pizza nights, lunch breaks, random Tuesdays.</small></span></div>
-  </div>
-  <div class="hero-visual poster-visual">
-    <img class="hero-photo" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1400&q=88" alt="Freshly baked pizza with colourful toppings and melted cheese" fetchpriority="high">
-    <div class="poster-grain"></div>
-    <div class="pizza-steam" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="poster-topline"><span>FW / 001</span><span>FRESHLY MADE · ALWAYS</span></div>
-    <div class="poster-orbit"><span>HOT</span><b>✳</b><span>STUFF</span></div>
-    <div class="poster-bottom"><span>THE GOOD<br>STUFF</span><b>₹199<span>+</span></b></div>
-    <div class="poster-side-note">MADE FOR<br>SHARING<br>(OR NOT)</div>
-  </div>
-</section>
-<section class="fresh-strip wrap poster-strip" aria-label="Foodwood highlights">
-  <div class="fresh-item"><span class="fresh-number">01</span><span><b>Choose your craving</b><small>Classics, veggie favourites and more</small></span></div>
-  <div class="fresh-item"><span class="fresh-number">02</span><span><b>Make it a whole meal</b><small>Add sides and something cold</small></span></div>
-  <div class="fresh-item"><span class="fresh-number">03</span><span><b>Send it. Sorted.</b><small>Review your order on WhatsApp</small></span></div>
-</section>
-<section class="menu-section scroll-menu" id="menu">
-  <div class="wrap">
-    <div class="section-head"><div><div class="eyebrow">THE FOODWOOD MENU</div><h2>Follow your appetite.</h2></div><p>Keep scrolling. The mood changes with the menu.</p></div>
-    <div class="filters" id="filters"><button class="filter active" data-cat="All">Everything</button><button class="filter" data-cat="Classic">Classics</button><button class="filter" data-cat="Veggie">Veggie</button><button class="filter" data-cat="Sides">Sides</button><button class="filter" data-cat="Drinks">Drinks</button><input class="search" id="search" type="search" placeholder="Search the menu…" aria-label="Search menu"></div>
-    <div id="menuSections" class="menu-sections"></div>
-  </div>
-</section>
-<section class="why" id="why"><div class="wrap why-grid"><div class="why-item"><div class="why-icon">🍅</div><div><h3>Ingredients that matter</h3><p>Fresh toppings, flavourful sauces and a little attention to every detail.</p></div></div><div class="why-item"><div class="why-icon">🔥</div><div><h3>Made when you order</h3><p>No sad, forgotten slices. We make your food fresh for your order.</p></div></div><div class="why-item"><div class="why-icon">🛵</div><div><h3>To your doorstep</h3><p>Tell us where you are and we'll get your order details ready for the team.</p></div></div></div></section>
-<section class="admin" id="orders"><div class="wrap"><div class="admin-top"><div><div class="eyebrow">For the people behind the oven</div><h2>Order desk</h2><p>A local demo dashboard. Orders placed on this browser appear here.</p><span class="demo-label">Demo data stored on this device</span></div><button class="admin-toggle" onclick="toggleAdmin()" id="adminToggle">Open order desk +</button></div><div class="admin-content" id="adminContent"><div class="admin-cards"><div class="stat"><small>Orders received</small><b id="statOrders">0</b></div><div class="stat"><small>Order value</small><b id="statValue">₹0</b></div><div class="stat"><small>Awaiting action</small><b id="statPending">0</b></div></div><div class="orders"><div class="orders-head"><span>Order</span><span>Customer</span><span>Total</span><span>Status</span></div><div id="orderRows"><div class="admin-empty">No orders yet. Your first pizza order will show up here.</div></div></div><p class="hint">This dashboard uses this browser's local storage only. It is not a secure multi-device restaurant management system. Use WhatsApp to receive customer orders.</p></div></div></section>
+    <div class="hero-visual poster-visual">
+      <img class="hero-image" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1400&q=88" alt="Freshly baked pizza with colourful toppings and melted cheese" fetchpriority="high">
+      <div class="visual-topline"><span>FW / 001</span><span>FRESHLY MADE · ALWAYS</span></div>
+      <div class="visual-stamp">MADE WITH <b>♥</b> EXTRA JOY</div>
+      <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="visual-caption"><div><small>THE FOODWOOD FAVOURITE</small><strong>One more slice.</strong></div><div class="visual-price"><small>STARTING FROM</small><b>₹199</b><span>Good things begin here</span></div></div>
+    </div>
+  </section>
+  <section class="fresh-strip wrap poster-strip" aria-label="How Foodwood works">
+    <div class="fresh-item"><span class="fresh-number">01</span><span><b>Choose your craving</b><small>Classics, veggie favourites and more</small></span></div>
+    <div class="fresh-item"><span class="fresh-number">02</span><span><b>Make it a whole meal</b><small>Add sides and something cold</small></span></div>
+    <div class="fresh-item"><span class="fresh-number">03</span><span><b>Send it. Sorted.</b><small>Review your order on WhatsApp</small></span></div>
+  </section>
+  <section class="menu-section scroll-menu" id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="section-intro"><div><div class="eyebrow">THE FOODWOOD MENU</div><h2 id="menu-title">Follow your appetite.</h2></div><p>Pick a category or keep scrolling. There is no wrong answer here.</p></div>
+      <div class="menu-tools">
+        <div class="filters" id="filters" role="group" aria-label="Filter menu by category">
+          <button class="filter active" type="button" data-cat="All" aria-pressed="true">Everything</button><button class="filter" type="button" data-cat="Classic" aria-pressed="false">Classics</button><button class="filter" type="button" data-cat="Veggie" aria-pressed="false">Veggie</button><button class="filter" type="button" data-cat="Sides" aria-pressed="false">Sides</button><button class="filter" type="button" data-cat="Drinks" aria-pressed="false">Drinks</button>
+        </div>
+        <label class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input class="search" id="search" type="search" placeholder="Find your favourite…" aria-label="Search menu"></label>
+      </div>
+      <div id="menuSections" class="menu-sections" aria-live="polite"></div>
+    </div>
+  </section>
+  <section class="why" id="why" aria-label="The Foodwood promise">
+    <div class="wrap why-grid">
+      <div class="why-item"><div class="why-icon" aria-hidden="true">🍅</div><div><h3>Ingredients that matter</h3><p>Fresh toppings, flavourful sauces and a little attention to every detail.</p></div></div>
+      <div class="why-item"><div class="why-icon" aria-hidden="true">🔥</div><div><h3>Made when you order</h3><p>No sad, forgotten slices. We make your food fresh for your order.</p></div></div>
+      <div class="why-item"><div class="why-icon" aria-hidden="true">🛵</div><div><h3>To your doorstep</h3><p>Tell us where you are and we'll get your order details ready for the team.</p></div></div>
+    </div>
+  </section>
+  <section class="order-desk" id="orders">
+    <div class="wrap">
+      <div class="admin-top"><div><div class="eyebrow">FOR THE PEOPLE BEHIND THE OVEN</div><h2>Order desk</h2><p>A local demo dashboard. Orders placed on this browser appear here.</p><span class="demo-label">Demo data stored on this device</span></div><button class="admin-toggle" type="button" onclick="toggleAdmin()" id="adminToggle" aria-expanded="false" aria-controls="adminContent">Open order desk +</button></div>
+      <div class="admin-content" id="adminContent" hidden>
+        <div class="admin-cards"><div class="stat"><small>Orders received</small><b id="statOrders">0</b></div><div class="stat"><small>Order value</small><b id="statValue">₹0</b></div><div class="stat"><small>Awaiting action</small><b id="statPending">0</b></div></div>
+        <div class="orders"><div class="orders-head"><span>Order</span><span>Customer</span><span>Total</span><span>Status</span></div><div id="orderRows"><div class="admin-empty">No orders yet. Your first pizza order will show up here.</div></div></div>
+        <p class="hint">This dashboard uses this browser's local storage only. It is not a secure multi-device restaurant management system. Use WhatsApp to receive customer orders.</p>
+      </div>
+    </div>
+  </section>
 </main>
-<footer class="footer"><div class="wrap footer-inner"><span class="brand" style="font-size:17px"><span class="brand-mark" style="width:28px;height:28px;font-size:16px;border-radius:9px">f.</span>foodwood</span><span>© 2026 Foodwood · A demo ordering experience</span><span>Made for hungry humans. 🍕</span></div></footer>
-<button class="mobile-cart-dock" id="mobileCartDock" type="button" onclick="openCart()" hidden aria-hidden="true">
-  <span class="mobile-cart-icon" aria-hidden="true">🍕</span>
-  <span class="mobile-cart-copy"><b id="mobileCartCount">0 items</b><small>Ready when you are</small></span>
-  <span class="mobile-cart-total" id="mobileCartTotal">₹0</span>
-  <span class="mobile-cart-action">Review box <b aria-hidden="true">↗</b></span>
-</button>
-<div class="drawer-backdrop" id="backdrop" onclick="closeCart()"></div><aside class="drawer" id="drawer" role="dialog" aria-label="Your cart" aria-modal="true" aria-hidden="true" inert><div class="drawer-head"><h2>Your pizza box</h2><button class="close" onclick="closeCart()" aria-label="Close cart">×</button></div><div class="cart-lines" id="cartLines"><div class="empty"><div class="big">🍕</div>Your box is looking a little empty.<br>Add something delicious.</div></div><div class="cart-bottom"><div class="subtotal"><span>Subtotal</span><span id="subtotal">₹0</span></div><button class="primary full" id="checkoutBtn" onclick="openCheckout()" disabled style="opacity:.45">Continue to checkout →</button><div class="hint">Delivery availability and any applicable fee are confirmed by the restaurant on WhatsApp. The amount above is your food subtotal.</div></div></aside>
-<div class="checkout" id="checkout" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" aria-hidden="true"><div class="checkout-panel"><div class="checkout-head"><h2 id="checkoutTitle">Almost delicious.</h2><button class="close" onclick="closeCheckout()" aria-label="Close checkout">×</button></div><p>Where should we bring your order? Add your details and we'll prepare your WhatsApp order.</p><form id="orderForm"><div class="form-grid"><div class="field"><label for="customerName">YOUR NAME *</label><input id="customerName" name="name" autocomplete="name" required placeholder="e.g. Aanya Sharma"></div><div class="field"><label for="customerPhone">MOBILE NUMBER *</label><input id="customerPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+ -]{10,15}" required placeholder="10-digit number"></div><div class="field wide"><label for="customerAddress">DELIVERY ADDRESS *</label><textarea id="customerAddress" name="address" autocomplete="street-address" required placeholder="House, street, area, landmark"></textarea></div><div class="field wide"><label for="customerNote">ORDER NOTE (OPTIONAL)</label><input id="customerNote" name="note" placeholder="Less spicy, call on arrival…"></div></div><label class="field" style="font-size:11px;font-weight:800;margin-bottom:8px">PAYMENT METHOD</label><div class="pay-options"><button type="button" class="pay-option selected" data-pay="COD" onclick="selectPayment('COD')">💵 Cash on delivery<span>Pay when your order arrives</span></button><button type="button" class="pay-option" data-pay="UPI" onclick="selectPayment('UPI')">📱 UPI<span>Pay directly to the restaurant</span></button></div><div class="checkout-total"><span>Food subtotal</span><span id="checkoutTotal">₹0</span></div><div class="checkout-actions"><button type="button" class="secondary" onclick="closeCheckout()">Back</button><button type="submit" class="primary" id="placeOrder">Place order on WhatsApp ↗</button></div><div class="hint">UPI is selected as a payment preference only. This demo does not collect or verify payments. Confirm UPI details and payment directly with the restaurant.</div></form></div></div>
+<footer class="footer"><div class="wrap footer-inner"><span class="footer-brand"><span class="brand-mark">f.</span>foodwood</span><span>© 2026 Foodwood · A demo ordering experience</span><span>Made for hungry humans. 🍕</span></div></footer>
+<button class="mobile-cart-dock" id="mobileCartDock" type="button" onclick="openCart()" hidden aria-hidden="true"><span class="mobile-cart-icon" aria-hidden="true">🍕</span><span class="mobile-cart-copy"><b id="mobileCartCount">0 items</b><small>Ready when you are</small></span><span class="mobile-cart-total" id="mobileCartTotal">₹0</span><span class="mobile-cart-action">Review box <b aria-hidden="true">↗</b></span></button>
+<div class="drawer-backdrop" id="backdrop" onclick="closeCart()" aria-hidden="true"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-label="Your food box" aria-modal="true" aria-hidden="true" inert>
+  <div class="drawer-head"><h2>Your pizza box</h2><button class="close" type="button" onclick="closeCart()" aria-label="Close cart">×</button></div>
+  <div class="cart-lines" id="cartLines"><div class="empty"><div class="big">🍕</div>Your box is looking a little empty.<br>Add something delicious.</div></div>
+  <div class="cart-bottom"><div class="subtotal"><span>Food subtotal</span><span id="subtotal">₹0</span></div><button class="button-primary button-full" id="checkoutBtn" type="button" onclick="openCheckout()" disabled>Continue to checkout →</button><p class="drawer-note">Delivery availability and any applicable fee are confirmed by the restaurant on WhatsApp. The amount above is your food subtotal.</p></div>
+</aside>
+<div class="checkout" id="checkout" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" aria-hidden="true">
+  <div class="checkout-panel">
+    <div class="checkout-head"><h2 id="checkoutTitle">Almost delicious.</h2><button class="close" type="button" onclick="closeCheckout()" aria-label="Close checkout">×</button></div>
+    <p>Where should we bring your order? Add your details and we'll prepare your WhatsApp order.</p>
+    <form id="orderForm">
+      <div class="form-grid">
+        <div class="field"><label for="customerName">YOUR NAME *</label><input id="customerName" name="name" autocomplete="name" required placeholder="e.g. Aanya Sharma"></div>
+        <div class="field"><label for="customerPhone">MOBILE NUMBER *</label><input id="customerPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+ -]{10,15}" required placeholder="10-digit number"></div>
+        <div class="field wide"><label for="customerAddress">DELIVERY ADDRESS *</label><textarea id="customerAddress" name="address" autocomplete="street-address" required placeholder="House, street, area, landmark"></textarea></div>
+        <div class="field wide"><label for="customerNote">ORDER NOTE (OPTIONAL)</label><input id="customerNote" name="note" placeholder="Less spicy, call on arrival…"></div>
+      </div>
+      <span class="payment-label">PAYMENT METHOD</span>
+      <div class="pay-options"><button type="button" class="pay-option selected" data-pay="COD" onclick="selectPayment('COD')" aria-pressed="true">💵 Cash on delivery<span>Pay when your order arrives</span></button><button type="button" class="pay-option" data-pay="UPI" onclick="selectPayment('UPI')" aria-pressed="false">📱 UPI<span>Pay directly to the restaurant</span></button></div>
+      <div class="checkout-total"><span>Food subtotal</span><span id="checkoutTotal">₹0</span></div>
+      <div class="checkout-actions"><button type="button" class="button-secondary" onclick="closeCheckout()">Back</button><button type="submit" class="button-primary" id="placeOrder">Place order on WhatsApp ↗</button></div>
+      <p class="checkout-hint">UPI is selected as a payment preference only. This demo does not collect or verify payments. Confirm UPI details and payment directly with the restaurant.</p>
+    </form>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
@@ -392,143 +468,226 @@ const products=[
 {id:8,name:'Classic Fries',cat:'Sides',price:89,desc:'Crispy golden fries with a pinch of seasoning.',tag:'CRUNCH TIME',rating:'4.7',img:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=82'},
 {id:9,name:'Garden Fresh',cat:'Veggie',price:249,desc:'Tomato, olives, onion, capsicum and herbs.',tag:'FRESH PICK',rating:'4.8',img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=82'}
 ];
-let cart={};let category='All';let payment='COD';let lastFocus=null;
-const money=n=>'₹'+n.toLocaleString('en-IN');
-const menuMoodMeta={Classic:{id:'classic',number:'01',title:'THE ORIGINALS',subtitle:'The classics. The comfort zone. The first slice always wins.',label:'THE PIZZA CLUB'},Veggie:{id:'veggie',number:'02',title:'GARDEN PARTY',subtitle:'Fresh, colourful, full of crunch and big flavour.',label:'THE GREEN SIDE'},Sides:{id:'sides',number:'03',title:'LITTLE EXTRAS',subtitle:'The supporting cast that somehow steals the show.',label:'THE GOOD ADD-ONS'},Drinks:{id:'drinks',number:'04',title:'SIP & RESET',subtitle:'Something chilled for the ride between bites.',label:'THE COOL DOWN'}}; 
-function productCard(p){return `<article class="food-card"><div class="food-image"><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.opacity='.15'"><span class="tag">${p.tag}</span></div><div class="food-body"><div class="food-title"><h3>${p.name}</h3><span class="price">${money(p.price)}</span></div><p class="food-desc">${p.desc}</p><div class="food-foot"><span class="rating"><b>★</b> ${p.rating} · ${p.cat}</span><button class="add-btn" onclick="addToCart(${p.id},this)">+ Add</button></div></div></article>`}
-function renderMenu(){const q=document.getElementById('search').value.toLowerCase();const cats=['Classic','Veggie','Sides','Drinks'];document.getElementById('menuSections').innerHTML=cats.map(cat=>{const m=menuMoodMeta[cat],list=products.filter(p=>p.cat===cat&&(category==='All'||category===cat)&&(p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)));if(!list.length)return '';return `<section class="menu-mood" data-mood="${m.id}" data-number="${m.number}" id="mood-${cat.toLowerCase()}" aria-label="${cat} menu"><div class="mood-head"><div><div class="mood-kicker">${m.label} / ${m.number}</div><h3>${m.title}</h3></div><p>${m.subtitle}</p></div><div class="mood-grid">${list.map(productCard).join('')}</div></section>`}).join('')||'<div class="empty">No bites found. Try another search. 🍕</div>';observeMenuMoods();if(window.foodwoodRefreshMotion)window.foodwoodRefreshMotion();}
-document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;category=b.dataset.cat;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderMenu();if(category!=='All'){scrollToSection('#mood-'+category.toLowerCase())}});document.getElementById('search').addEventListener('input',renderMenu);
-let moodObserver=null;
-function observeMenuMoods(){if(moodObserver)moodObserver.disconnect();const sections=[...document.querySelectorAll('.menu-mood')];if(!('IntersectionObserver'in window)){sections.forEach(s=>s.classList.add('in-view'));return}moodObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){sections.forEach(s=>s.classList.toggle('is-active',s===entry.target));entry.target.classList.add('in-view');document.body.dataset.mood=entry.target.dataset.mood;const cat=entry.target.id.replace('mood-','');document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.cat.toLowerCase()===cat||b.dataset.cat==='All'&&cat==='classic'))}})},{rootMargin:'-28% 0px -48% 0px',threshold:0});sections.forEach(s=>moodObserver.observe(s))}
-function addToCart(id,button){cart[id]=(cart[id]||0)+1;renderCart();if(button){const label=button.dataset.label||'+ Add';button.dataset.label=label;button.textContent='✓ Added';button.classList.add('is-added');clearTimeout(button._resetTimer);button._resetTimer=setTimeout(()=>{if(button.isConnected){button.textContent=label;button.classList.remove('is-added')}},950)}toast(products.find(p=>p.id===id).name+' added to your box')}
-function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderCart()}
-function total(){return Object.entries(cart).reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0)}
-function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
-function renderCart(){const itemCount=count(),subtotal=total(),countEl=document.getElementById('cartCount'),dock=document.getElementById('mobileCartDock');countEl.textContent=itemCount;countEl.classList.remove('bump');void countEl.offsetWidth;countEl.classList.add('bump');document.getElementById('subtotal').textContent=money(subtotal);document.getElementById('checkoutTotal').textContent=money(subtotal);document.getElementById('checkoutBtn').disabled=!itemCount;document.getElementById('checkoutBtn').style.opacity=itemCount?1:.45;if(dock){dock.hidden=!itemCount;dock.setAttribute('aria-hidden',itemCount?'false':'true');document.getElementById('mobileCartCount').textContent=itemCount+' '+(itemCount===1?'item':'items');document.getElementById('mobileCartTotal').textContent=money(subtotal);dock.setAttribute('aria-label','Review your box, '+itemCount+' '+(itemCount===1?'item':'items')+', food subtotal '+money(subtotal));document.body.classList.toggle('has-mobile-cart',itemCount>0)}const lines=Object.entries(cart);document.getElementById('cartLines').innerHTML=lines.length?lines.map(([id,q])=>{const p=products.find(x=>x.id==id);return `<div class="cart-line"><img src="${p.img}" alt=""><div><h4>${p.name}</h4><small>${money(p.price)} each</small><div class="qty"><button aria-label="Remove one ${p.name}" onclick="changeQty(${id},-1)">−</button><b>${q}</b><button aria-label="Add one ${p.name}" onclick="changeQty(${id},1)">+</button></div></div><span class="line-total">${money(p.price*q)}</span></div>`}).join(''):'<div class="empty"><div class="big">🍕</div>Your box is looking a little empty.<br>Add something delicious.</div>'}
-function openCart(){lastFocus=document.activeElement;pausePageScroll();const drawer=document.getElementById('drawer');drawer.removeAttribute('inert');drawer.setAttribute('aria-hidden','false');drawer.classList.add('open');document.getElementById('backdrop').classList.add('open');document.body.style.overflow='hidden';document.querySelector('#drawer .close').focus()}
-function closeCart(){const drawer=document.getElementById('drawer');drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');drawer.setAttribute('inert','');document.getElementById('backdrop').classList.remove('open');document.body.style.overflow='';resumePageScroll();if(lastFocus&&lastFocus.isConnected)lastFocus.focus()}
-function openCheckout(){if(!count())return;closeCart();pausePageScroll();const checkout=document.getElementById('checkout');checkout.setAttribute('aria-hidden','false');checkout.classList.add('open');document.body.style.overflow='hidden';document.getElementById('customerName').focus()}
-function closeCheckout(){const checkout=document.getElementById('checkout');checkout.classList.remove('open');checkout.setAttribute('aria-hidden','true');document.body.style.overflow='';resumePageScroll();if(lastFocus&&lastFocus.isConnected)lastFocus.focus()}
-function selectPayment(p){payment=p;document.querySelectorAll('.pay-option').forEach(b=>b.classList.toggle('selected',b.dataset.pay===p))}
-function getOrders(){try{return JSON.parse(localStorage.getItem('foodwood_orders')||'[]')}catch(e){return []}}
-function saveOrder(order){const orders=getOrders();orders.unshift(order);try{localStorage.setItem('foodwood_orders',JSON.stringify(orders.slice(0,100)))}catch(e){toast('Could not save locally. WhatsApp order can still continue.')}}
-function renderOrders(){const orders=getOrders();document.getElementById('statOrders').textContent=orders.length;document.getElementById('statValue').textContent=money(orders.reduce((s,o)=>s+o.total,0));document.getElementById('statPending').textContent=orders.length;document.getElementById('orderRows').innerHTML=orders.length?orders.map(o=>`<div class="order-row"><span><b>${o.id}</b><br><small>${o.date}</small></span><span>${escapeHtml(o.name)}<br><small>${escapeHtml(o.phone)}</small></span><span><b>${money(o.total)}</b><br><small>${o.payment}</small></span><span><i class="status">Prepared in demo</i></span></div>`).join(''):'<div class="admin-empty">No orders yet. Your first pizza order will show up here.</div>'}
-function toggleAdmin(){const el=document.getElementById('adminContent');el.classList.toggle('show');document.getElementById('adminToggle').textContent=el.classList.contains('show')?'Close order desk −':'Open order desk +';renderOrders()}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.getElementById('orderForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  if(!count())return;
-  const name=document.getElementById('customerName').value.trim();
-  const phone=document.getElementById('customerPhone').value.trim();
-  const address=document.getElementById('customerAddress').value.trim();
-  const note=document.getElementById('customerNote').value.trim();
-  if(!name||!phone||!address){toast('Please complete the required details');return}
-  const items=Object.entries(cart).map(([id,q])=>({product:products.find(p=>p.id==id).name,qty:q,price:products.find(p=>p.id==id).price}));
-  const order={id:'FW'+Date.now().toString().slice(-6),date:new Date().toLocaleString('en-IN'),name,phone,address,note,payment,items,total:total()};
-  const lines=items.map(i=>'• '+i.product+' x'+i.qty+' = '+money(i.price*i.qty)).join('\n');
-  const message=['🍕 *NEW FOODWOOD ORDER*','','*Order:* '+order.id,'*Customer:* '+name,'*Mobile:* '+phone,'*Delivery address:* '+address,'','*Items*',lines,'','*Food subtotal: '+money(order.total)+'*','*Delivery fee:* To be confirmed by restaurant','*Payment:* '+(payment==='COD'?'Cash on delivery':'UPI (confirm directly)'),note?'*Note:* '+note:'','Please confirm this order.'].filter(Boolean).join('\n');
-  const url='https://wa.me/'+OWNER_WHATSAPP+'?text='+encodeURIComponent(message);
-  saveOrder(order);
-  // Open inside the submit gesture to avoid the delayed-popup blocker issue.
-  const waWindow=window.open(url,'_blank');
-  if(waWindow)waWindow.opener=null;else window.location.assign(url);
-  cart={};renderCart();closeCheckout();document.getElementById('orderForm').reset();selectPayment('COD');renderOrders();
-  toast('Order prepared. Opening WhatsApp…');
+let cart={};let category='All';let payment='COD';let lastFocus=null;let moodObserver=null;let toastTimer=null;
+const money=n=>'₹'+Number(n).toLocaleString('en-IN');
+const menuMoodMeta={
+ Classic:{id:'classic',number:'01',title:'THE ORIGINALS',subtitle:'The classics. The comfort zone. The first slice always wins.',label:'THE PIZZA CLUB'},
+ Veggie:{id:'veggie',number:'02',title:'GARDEN PARTY',subtitle:'Fresh, colourful, full of crunch and big flavour.',label:'THE GREEN SIDE'},
+ Sides:{id:'sides',number:'03',title:'LITTLE EXTRAS',subtitle:'The supporting cast that somehow steals the show.',label:'THE GOOD ADD-ONS'},
+ Drinks:{id:'drinks',number:'04',title:'SIP & RESET',subtitle:'Something chilled for the ride between bites.',label:'THE COOL DOWN'}
+};
+function productCard(p){
+ return '<article class="food-card"><div class="food-image"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy" onerror="this.style.opacity=\'.12\'"><span class="tag">'+p.tag+'</span></div><div class="food-body"><div class="food-title"><h4>'+p.name+'</h4><span class="price">'+money(p.price)+'</span></div><p class="food-desc">'+p.desc+'</p><div class="food-foot"><span class="rating"><b>★</b> '+p.rating+' · '+p.cat+'</span><button class="add-btn" type="button" onclick="addToCart('+p.id+',this)">+ Add</button></div></div></article>';
+}
+function renderMenu(){
+ const search=document.getElementById('search');const q=search.value.trim().toLowerCase();const cats=['Classic','Veggie','Sides','Drinks'];
+ const sections=cats.map(cat=>{
+  const meta=menuMoodMeta[cat];
+  const list=products.filter(p=>p.cat===cat&&(category==='All'||category===cat)&&(p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)));
+  if(!list.length)return '';
+  return '<section class="menu-mood" data-mood="'+meta.id+'" data-number="'+meta.number+'" id="mood-'+cat.toLowerCase()+'" aria-label="'+cat+' menu"><div class="mood-head"><div><div class="mood-kicker">'+meta.label+' / '+meta.number+'</div><h3>'+meta.title+'</h3></div><p>'+meta.subtitle+'</p></div><div class="mood-grid">'+list.map(productCard).join('')+'</div></section>';
+ }).join('');
+ document.getElementById('menuSections').innerHTML=sections||'<div class="empty-search">No bites found. Try another search. 🍕</div>';
+ observeMenuMoods();
+ if(window.foodwoodRefreshMotion)window.foodwoodRefreshMotion();
+}
+document.getElementById('filters').addEventListener('click',function(e){
+ const button=e.target.closest('[data-cat]');if(!button)return;
+ category=button.dataset.cat;
+ document.querySelectorAll('.filter').forEach(function(item){const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',active?'true':'false')});
+ renderMenu();
+ if(category!=='All')scrollToSection('#mood-'+category.toLowerCase());
 });
-function toast(s){const el=document.getElementById('toast');el.textContent=s;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
-document.addEventListener('keydown',e=>{
-  const checkoutOpen=document.getElementById('checkout').classList.contains('open');
-  const drawerOpen=document.getElementById('drawer').classList.contains('open');
-  const dialog=checkoutOpen?document.querySelector('#checkout .checkout-panel'):drawerOpen?document.getElementById('drawer'):null;
-  if(e.key==='Escape'){if(checkoutOpen)closeCheckout();else if(drawerOpen)closeCart();return}
-  if(e.key!=='Tab'||!dialog)return;
-  const focusable=[...dialog.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>!el.hasAttribute('hidden')&&el.getAttribute('aria-hidden')!=='true');
-  if(!focusable.length){e.preventDefault();return}
-  const first=focusable[0],last=focusable[focusable.length-1];
-  if(e.shiftKey&&(document.activeElement===first||!dialog.contains(document.activeElement))){e.preventDefault();last.focus()}
-  else if(!e.shiftKey&&(document.activeElement===last||!dialog.contains(document.activeElement))){e.preventDefault();first.focus()}
+document.getElementById('search').addEventListener('input',renderMenu);
+function observeMenuMoods(){
+ if(moodObserver)moodObserver.disconnect();
+ const sections=Array.from(document.querySelectorAll('.menu-mood'));
+ if(!('IntersectionObserver'in window)){sections.forEach(s=>s.classList.add('in-view'));return}
+ moodObserver=new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+   if(!entry.isIntersecting)return;
+   sections.forEach(s=>s.classList.toggle('is-active',s===entry.target));
+   entry.target.classList.add('in-view');
+   document.body.dataset.mood=entry.target.dataset.mood;
+   const activeCat=entry.target.id.replace('mood-','');
+   document.querySelectorAll('.filter').forEach(function(button){
+    const active=button.dataset.cat.toLowerCase()===activeCat||(button.dataset.cat==='All'&&activeCat==='classic');
+    button.classList.toggle('active',active);button.setAttribute('aria-pressed',active?'true':'false');
+   });
+  });
+ },{rootMargin:'-25% 0px -55% 0px',threshold:0});
+ sections.forEach(s=>moodObserver.observe(s));
+}
+function addToCart(id,button){
+ cart[id]=(cart[id]||0)+1;renderCart();
+ if(button){
+  const label=button.dataset.label||'+ Add';button.dataset.label=label;button.textContent='✓ Added';button.classList.add('is-added');
+  clearTimeout(button._resetTimer);
+  button._resetTimer=setTimeout(function(){if(button.isConnected){button.textContent=label;button.classList.remove('is-added')}},950);
+ }
+ const product=products.find(p=>p.id===id);toast(product.name+' added to your box');
+}
+function changeQty(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];renderCart()}
+function total(){return Object.entries(cart).reduce((sum,item)=>sum+products.find(p=>p.id===Number(item[0])).price*item[1],0)}
+function count(){return Object.values(cart).reduce((sum,quantity)=>sum+quantity,0)}
+function renderCart(){
+ const itemCount=count();const subtotal=total();const countEl=document.getElementById('cartCount');const dock=document.getElementById('mobileCartDock');
+ countEl.textContent=itemCount;countEl.classList.remove('bump');void countEl.offsetWidth;countEl.classList.add('bump');
+ document.getElementById('subtotal').textContent=money(subtotal);
+ document.getElementById('checkoutTotal').textContent=money(subtotal);
+ document.getElementById('checkoutBtn').disabled=!itemCount;
+ if(dock){
+  dock.hidden=!itemCount;dock.setAttribute('aria-hidden',itemCount?'false':'true');
+  document.getElementById('mobileCartCount').textContent=itemCount+' '+(itemCount===1?'item':'items');
+  document.getElementById('mobileCartTotal').textContent=money(subtotal);
+  dock.setAttribute('aria-label','Review your box, '+itemCount+' '+(itemCount===1?'item':'items')+', food subtotal '+money(subtotal));
+  document.body.classList.toggle('has-mobile-cart',itemCount>0);
+ }
+ const lines=Object.entries(cart);
+ document.getElementById('cartLines').innerHTML=lines.length?lines.map(function(item){
+  const id=Number(item[0]);const quantity=item[1];const product=products.find(p=>p.id===id);
+  return '<div class="cart-line"><img src="'+product.img+'" alt=""><div><h4>'+product.name+'</h4><small>'+money(product.price)+' each</small><div class="qty"><button type="button" aria-label="Remove one '+product.name+'" onclick="changeQty('+id+',-1)">−</button><b>'+quantity+'</b><button type="button" aria-label="Add one '+product.name+'" onclick="changeQty('+id+',1)">+</button></div></div><span class="line-total">'+money(product.price*quantity)+'</span></div>';
+ }).join(''):'<div class="empty"><div class="big">🍕</div>Your box is looking a little empty.<br>Add something delicious.</div>';
+}
+function openCart(){
+ if(document.getElementById('drawer').classList.contains('open'))return;
+ lastFocus=document.activeElement;pausePageScroll();
+ const drawer=document.getElementById('drawer');drawer.removeAttribute('inert');drawer.setAttribute('aria-hidden','false');drawer.classList.add('open');
+ document.getElementById('backdrop').classList.add('open');document.getElementById('backdrop').setAttribute('aria-hidden','false');
+ document.body.classList.add('locked');document.querySelector('#drawer .close').focus();
+}
+function closeCart(){
+ const drawer=document.getElementById('drawer');if(!drawer.classList.contains('open'))return;
+ drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');drawer.setAttribute('inert','');
+ document.getElementById('backdrop').classList.remove('open');document.getElementById('backdrop').setAttribute('aria-hidden','true');
+ document.body.classList.remove('locked');resumePageScroll();
+ if(lastFocus&&lastFocus.isConnected)lastFocus.focus();
+}
+function openCheckout(){
+ if(!count())return;closeCart();pausePageScroll();
+ const checkout=document.getElementById('checkout');checkout.setAttribute('aria-hidden','false');checkout.classList.add('open');
+ document.body.classList.add('locked');document.getElementById('customerName').focus();
+}
+function closeCheckout(){
+ const checkout=document.getElementById('checkout');if(!checkout.classList.contains('open'))return;
+ checkout.classList.remove('open');checkout.setAttribute('aria-hidden','true');document.body.classList.remove('locked');resumePageScroll();
+ if(lastFocus&&lastFocus.isConnected)lastFocus.focus();
+}
+function selectPayment(method){
+ payment=method;
+ document.querySelectorAll('.pay-option').forEach(function(button){const selected=button.dataset.pay===method;button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',selected?'true':'false')});
+}
+function getOrders(){try{return JSON.parse(localStorage.getItem('foodwood_orders')||'[]')}catch(error){return []}}
+function saveOrder(order){
+ const orders=getOrders();orders.unshift(order);
+ try{localStorage.setItem('foodwood_orders',JSON.stringify(orders.slice(0,100)))}
+ catch(error){toast('Could not save locally. WhatsApp order can still continue.')}
+}
+function escapeHtml(value){
+ return String(value).replace(/[&<>"']/g,function(char){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]});
+}
+function renderOrders(){
+ const orders=getOrders();
+ document.getElementById('statOrders').textContent=orders.length;
+ document.getElementById('statValue').textContent=money(orders.reduce((sum,order)=>sum+Number(order.total||0),0));
+ document.getElementById('statPending').textContent=orders.length;
+ document.getElementById('orderRows').innerHTML=orders.length?orders.map(function(order){
+  return '<div class="order-row"><span><b>'+escapeHtml(order.id)+'</b><br><small>'+escapeHtml(order.date)+'</small></span><span>'+escapeHtml(order.name)+'<br><small>'+escapeHtml(order.phone)+'</small></span><span><b>'+money(order.total)+'</b><br><small>'+escapeHtml(order.payment)+'</small></span><span><i class="status">Prepared in demo</i></span></div>';
+ }).join(''):'<div class="admin-empty">No orders yet. Your first pizza order will show up here.</div>';
+}
+function toggleAdmin(){
+ const panel=document.getElementById('adminContent');const button=document.getElementById('adminToggle');const opening=panel.hidden;
+ panel.hidden=!opening;panel.classList.toggle('show',opening);
+ button.setAttribute('aria-expanded',opening?'true':'false');
+ button.textContent=opening?'Close order desk −':'Open order desk +';
+ if(opening)renderOrders();
+}
+document.getElementById('orderForm').addEventListener('submit',function(event){
+ event.preventDefault();if(!count())return;
+ const name=document.getElementById('customerName').value.trim();
+ const phone=document.getElementById('customerPhone').value.trim();
+ const address=document.getElementById('customerAddress').value.trim();
+ const note=document.getElementById('customerNote').value.trim();
+ if(!name||!phone||!address){toast('Please complete the required details');return}
+ const items=Object.entries(cart).map(function(item){const product=products.find(p=>p.id===Number(item[0]));return {product:product.name,qty:item[1],price:product.price}});
+ const order={id:'FW'+Date.now().toString().slice(-6),date:new Date().toLocaleString('en-IN'),name:name,phone:phone,address:address,note:note,payment:payment,items:items,total:total()};
+ const lines=items.map(function(item){return '• '+item.product+' x'+item.qty+' = '+money(item.price*item.qty)}).join('\n');
+ const message=['🍕 *NEW FOODWOOD ORDER*','','*Order:* '+order.id,'*Customer:* '+name,'*Mobile:* '+phone,'*Delivery address:* '+address,'','*Items*',lines,'','*Food subtotal: '+money(order.total)+'*','*Delivery fee:* To be confirmed by restaurant','*Payment:* '+(payment==='COD'?'Cash on delivery':'UPI (confirm directly)'),note?'*Note:* '+note:'','Please confirm this order.'].filter(Boolean).join('\n');
+ const url='https://wa.me/'+OWNER_WHATSAPP+'?text='+encodeURIComponent(message);
+ saveOrder(order);
+ const whatsappWindow=window.open(url,'_blank');
+ if(whatsappWindow)whatsappWindow.opener=null;else window.location.assign(url);
+ cart={};renderCart();closeCheckout();document.getElementById('orderForm').reset();selectPayment('COD');renderOrders();
+ toast('Order prepared. Opening WhatsApp…');
+});
+function toast(message){
+ const element=document.getElementById('toast');element.textContent=message;element.classList.add('show');
+ clearTimeout(toastTimer);toastTimer=setTimeout(function(){element.classList.remove('show')},2400);
+}
+document.addEventListener('keydown',function(event){
+ const checkoutOpen=document.getElementById('checkout').classList.contains('open');
+ const drawerOpen=document.getElementById('drawer').classList.contains('open');
+ const dialog=checkoutOpen?document.querySelector('#checkout .checkout-panel'):drawerOpen?document.getElementById('drawer'):null;
+ if(event.key==='Escape'){if(checkoutOpen)closeCheckout();else if(drawerOpen)closeCart();return}
+ if(event.key!=='Tab'||!dialog)return;
+ const focusable=Array.from(dialog.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(function(el){return !el.hasAttribute('hidden')&&el.getAttribute('aria-hidden')!=='true'});
+ if(!focusable.length){event.preventDefault();return}
+ const first=focusable[0];const last=focusable[focusable.length-1];
+ if(event.shiftKey&&(document.activeElement===first||!dialog.contains(document.activeElement))){event.preventDefault();last.focus()}
+ else if(!event.shiftKey&&(document.activeElement===last||!dialog.contains(document.activeElement))){event.preventDefault();first.focus()}
 });
 renderMenu();renderCart();renderOrders();
-
 function scrollToSection(target){
-  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(window.foodwoodLenis&&!reduceMotion) window.foodwoodLenis.scrollTo(target,{offset:-82,duration:1.05});
-  else document.querySelector(target)?.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});
+ const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(window.foodwoodLenis&&!reduceMotion)window.foodwoodLenis.scrollTo(target,{offset:-78,duration:.85});
+ else document.querySelector(target)?.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});
 }
 function pausePageScroll(){if(window.foodwoodLenis)window.foodwoodLenis.stop()}
 function resumePageScroll(){if(window.foodwoodLenis)window.foodwoodLenis.start()}
-
 function initFoodwoodMotion(){
-  if(!window.gsap || !window.ScrollTrigger) return;
-  gsap.registerPlugin(ScrollTrigger);
-  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if(window.Lenis&&!reduceMotion){
-    const lenis=new Lenis({autoRaf:false,anchors:true,smoothWheel:true,syncTouch:false,lerp:.09});
-    lenis.on('scroll',({progress})=>{
-      ScrollTrigger.update();
-      const bar=document.getElementById('scrollProgressBar');
-      if(bar)bar.style.transform='scaleX('+progress+')';
-    });
-    gsap.ticker.add((time)=>lenis.raf(time*1000));
-    gsap.ticker.lagSmoothing(0);
-    window.foodwoodLenis=lenis;
-  }
-
-  if(!reduceMotion){
-    const intro=gsap.timeline({defaults:{ease:'power3.out'}});
-    intro
-      .from('.poster-copy .hero-kicker',{y:16,autoAlpha:0,duration:.5})
-      .from('.poster-copy h1',{y:48,autoAlpha:0,duration:.78},'-=.2')
-      .from('.poster-copy > p',{y:20,autoAlpha:0,duration:.55},'-=.38')
-      .from('.poster-copy .hero-actions',{y:16,autoAlpha:0,duration:.5},'-=.32')
-      .from('.poster-visual',{y:28,rotate:1.5,autoAlpha:0,duration:.9},'-=.72')
-      .from('.poster-foot',{y:12,autoAlpha:0,duration:.45},'-=.3');
-
-    window.foodwoodOrbitTween=gsap.to('.poster-orbit',{rotation:360,duration:22,ease:'none',repeat:-1});
-    gsap.to('.poster-orbit b',{scale:1.18,duration:1.1,ease:'sine.inOut',yoyo:true,repeat:-1,transformOrigin:'50% 50%'});
-    const heroVisual=document.querySelector('.poster-visual');
-    if(heroVisual&&'IntersectionObserver'in window){
-      const heroMotionObserver=new IntersectionObserver(entries=>{
-        const visible=entries[0].isIntersecting;
-        heroVisual.classList.toggle('motion-paused',!visible);
-        if(window.foodwoodOrbitTween){if(visible)window.foodwoodOrbitTween.play();else window.foodwoodOrbitTween.pause()}
-      },{threshold:.05});
-      heroMotionObserver.observe(heroVisual);
-    }
-    gsap.to('.poster-visual .hero-photo',{
-      yPercent:-5,scale:1.09,ease:'none',
-      scrollTrigger:{trigger:'.hero-poster',start:'top top',end:'bottom top',scrub:1}
-    });
-
-    gsap.utils.toArray('.why-item').forEach((item,index)=>{
-      gsap.from(item,{y:22,autoAlpha:0,duration:.55,delay:index*.07,ease:'power2.out',scrollTrigger:{trigger:item,start:'top 88%',once:true}});
-    });
-    gsap.from('.poster-strip .fresh-item',{y:16,autoAlpha:0,stagger:.1,duration:.5,scrollTrigger:{trigger:'.poster-strip',start:'top 90%',once:true}});
-  }
-
-  window.foodwoodMenuMotionTweens=window.foodwoodMenuMotionTweens||[];
-  window.foodwoodRefreshMotion=()=>{
-    window.foodwoodMenuMotionTweens.forEach(tween=>{
-      if(tween.scrollTrigger)tween.scrollTrigger.kill();
-      tween.kill();
-    });
-    window.foodwoodMenuMotionTweens=[];
-    if(!reduceMotion){
-      gsap.utils.toArray('.menu-mood').forEach(section=>{
-        const heading=section.querySelector('.mood-head');
-        const cards=section.querySelectorAll('.food-card');
-        if(heading)window.foodwoodMenuMotionTweens.push(gsap.from(heading,{y:28,autoAlpha:0,duration:.62,ease:'power3.out',scrollTrigger:{trigger:section,start:'top 82%',once:true}}));
-        if(cards.length)window.foodwoodMenuMotionTweens.push(gsap.from(cards,{y:30,autoAlpha:0,stagger:.09,duration:.62,ease:'power3.out',scrollTrigger:{trigger:section,start:'top 76%',once:true}}));
-      });
-    }
-    ScrollTrigger.refresh();
-  };
-  window.foodwoodRefreshMotion();
+ const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!window.gsap||!window.ScrollTrigger){
+  window.addEventListener('scroll',function(){const bar=document.getElementById('scrollProgressBar');if(bar){const max=document.documentElement.scrollHeight-window.innerHeight;bar.style.transform='scaleX('+(max>0?window.scrollY/max:0)+')'}},{passive:true});
+  return;
+ }
+ gsap.registerPlugin(ScrollTrigger);
+ if(window.Lenis&&!reduceMotion){
+  const lenis=new Lenis({autoRaf:false,anchors:true,smoothWheel:true,syncTouch:false,lerp:.09});
+  lenis.on('scroll',function(data){
+   ScrollTrigger.update();
+   const bar=document.getElementById('scrollProgressBar');if(bar)bar.style.transform='scaleX('+data.progress+')';
+  });
+  gsap.ticker.add(function(time){lenis.raf(time*1000)});
+  gsap.ticker.lagSmoothing(0);window.foodwoodLenis=lenis;
+ }else{
+  window.addEventListener('scroll',function(){const bar=document.getElementById('scrollProgressBar');if(bar){const max=document.documentElement.scrollHeight-window.innerHeight;bar.style.transform='scaleX('+(max>0?window.scrollY/max:0)+')'}},{passive:true});
+ }
+ if(reduceMotion)return;
+ const intro=gsap.timeline({defaults:{ease:'power3.out'}});
+ intro.from('.hero-kicker',{y:14,autoAlpha:0,duration:.45})
+  .from('#hero-title',{y:34,autoAlpha:0,duration:.65},'-.14')
+  .from('.hero-description',{y:15,autoAlpha:0,duration:.45},'-.32')
+  .from('.hero-actions',{y:13,autoAlpha:0,duration:.42},'-.27')
+  .from('.poster-visual',{y:22,autoAlpha:0,duration:.7},'-.55');
+ window.foodwoodHeroParallax=gsap.to('.hero-image',{yPercent:-4,ease:'none',scrollTrigger:{trigger:'.hero-poster',start:'top top',end:'bottom top',scrub:1}});
+ gsap.from('.fresh-item',{y:14,autoAlpha:0,stagger:.08,duration:.45,ease:'power2.out',scrollTrigger:{trigger:'.poster-strip',start:'top 90%',once:true}});
+ gsap.utils.toArray('.why-item').forEach(function(item,index){
+  gsap.from(item,{y:18,autoAlpha:0,duration:.48,delay:index*.06,ease:'power2.out',scrollTrigger:{trigger:item,start:'top 88%',once:true}});
+ });
+ window.foodwoodMenuMotionTweens=[];
+ window.foodwoodRefreshMotion=function(){
+  window.foodwoodMenuMotionTweens.forEach(function(tween){if(tween.scrollTrigger)tween.scrollTrigger.kill();tween.kill()});
+  window.foodwoodMenuMotionTweens=[];
+  gsap.utils.toArray('.menu-mood').forEach(function(section){
+   const heading=section.querySelector('.mood-head');const cards=section.querySelectorAll('.food-card');
+   if(heading)window.foodwoodMenuMotionTweens.push(gsap.from(heading,{y:20,autoAlpha:0,duration:.5,ease:'power2.out',scrollTrigger:{trigger:section,start:'top 86%',once:true}}));
+   if(cards.length)window.foodwoodMenuMotionTweens.push(gsap.from(cards,{y:20,autoAlpha:0,stagger:.07,duration:.48,ease:'power2.out',scrollTrigger:{trigger:section,start:'top 80%',once:true}}));
+  });
   ScrollTrigger.refresh();
+ };
+ window.foodwoodRefreshMotion();ScrollTrigger.refresh();
 }
-
-if(document.readyState==='complete')initFoodwoodMotion();
-else window.addEventListener('load',initFoodwoodMotion,{once:true});
+if(document.readyState==='complete')initFoodwoodMotion();else window.addEventListener('load',initFoodwoodMotion,{once:true});
 </script>
-</body></html>
+</body>
+</html>
