@@ -202,6 +202,59 @@ header{background:rgba(244,237,223,.94);border-bottom:1px solid #d9cebb}
 }
 @media(prefers-reduced-motion:reduce){.poster-visual .hero-photo{transition:none!important}}
 
+
+/* Scroll-led menu: each food mood owns its own colour, rhythm and atmosphere */
+:root{--page-mood:#f5eee1;--mood-ink:#24231e}
+body{background:var(--page-mood);transition:background-color .75s ease,color .5s ease}
+main{transition:background-color .75s ease}
+.hero-poster .poster-visual,.hero-visual{perspective:900px}
+.hero-poster .hero-photo,.hero-visual .hero-photo{animation:pizzaFloat 7s ease-in-out infinite;transform-origin:50% 55%;will-change:transform}
+.hero-poster .poster-orbit,.hero-visual .visual-stamp{animation:stickerSpin 18s linear infinite}
+.hero-poster .poster-copy h1,.hero-copy h1{animation:heroRise .85s cubic-bezier(.2,.75,.25,1) both}
+.hero-poster .poster-copy>p,.hero-copy>p{animation:heroRise .85s .12s cubic-bezier(.2,.75,.25,1) both}
+.hero-poster .hero-actions,.hero-actions{animation:heroRise .85s .22s cubic-bezier(.2,.75,.25,1) both}
+@keyframes pizzaFloat{0%,100%{transform:translate3d(0,0,0) rotate(-1deg) scale(1.02)}50%{transform:translate3d(0,-12px,0) rotate(1deg) scale(1.045)}}
+@keyframes stickerSpin{0%{transform:rotate(-12deg)}50%{transform:rotate(8deg)}100%{transform:rotate(-12deg)}}
+@keyframes heroRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.menu-section{padding:54px 0 70px;background:transparent}
+.menu-section .section-head{margin-bottom:25px}
+.menu-sections{display:grid;gap:22px}
+.menu-mood{--mood-bg:#f7e7d6;--mood-accent:#d9472e;position:relative;isolation:isolate;overflow:hidden;border-radius:26px;padding:30px;background:var(--mood-bg);transition:background-color .65s ease,color .65s ease;scroll-margin-top:100px}
+.menu-mood:before{content:attr(data-number);position:absolute;right:20px;top:-45px;font-size:clamp(120px,22vw,260px);font-weight:900;letter-spacing:-.12em;line-height:1;color:var(--mood-accent);opacity:.075;z-index:-1;pointer-events:none}
+.mood-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:22px}
+.mood-kicker{font-size:10px;letter-spacing:.18em;font-weight:900;color:var(--mood-accent);text-transform:uppercase;margin-bottom:9px}
+.mood-head h3{font-size:clamp(31px,4vw,48px);line-height:.95;letter-spacing:-.07em;margin:0;font-weight:900}
+.mood-head p{max-width:260px;font-size:12px;line-height:1.6;opacity:.7;margin:0;text-align:right}
+.mood-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.menu-mood .food-card{background:#fffdf8;border:1px solid #201d171c;border-radius:18px;box-shadow:0 8px 25px #1b170d0b}
+.menu-mood .food-card:hover{transform:translateY(-7px) rotate(-.3deg);box-shadow:0 20px 38px #1b170d20}
+.menu-mood .food-image{height:205px}
+.menu-mood .food-image img{transition:transform .7s cubic-bezier(.2,.75,.25,1)}
+.menu-mood .food-card:hover .food-image img{transform:scale(1.08) rotate(1deg)}
+.menu-mood .add-btn{background:var(--mood-accent);color:white;border-radius:8px}
+.menu-mood .tag{background:var(--mood-bg);color:#29251e}
+.menu-mood[data-mood="classic"]{--mood-bg:#f3d7b6;--mood-accent:#d7472d}
+.menu-mood[data-mood="veggie"]{--mood-bg:#dce5c9;--mood-accent:#496b3e}
+.menu-mood[data-mood="sides"]{--mood-bg:#f5df9e;--mood-accent:#a85c24}
+.menu-mood[data-mood="drinks"]{--mood-bg:#d7e5e9;--mood-accent:#347c8b}
+.menu-mood.is-active{box-shadow:inset 0 0 0 2px var(--mood-accent)}
+.menu-mood[hidden]{display:none}
+body[data-mood="classic"]{--page-mood:#f5e6d5}
+body[data-mood="veggie"]{--page-mood:#e9eedf}
+body[data-mood="sides"]{--page-mood:#f8edcb}
+body[data-mood="drinks"]{--page-mood:#e7eff0}
+.filters .filter.active{background:var(--red);border-color:var(--red)}
+.filter{transition:background .2s,border-color .2s,color .2s,transform .2s}
+.filter:active{transform:scale(.96)}
+.menu-mood .food-card{opacity:0;transform:translateY(22px)}
+.menu-mood.in-view .food-card{animation:cardEnter .65s cubic-bezier(.2,.75,.25,1) forwards}
+.menu-mood.in-view .food-card:nth-child(2){animation-delay:.08s}
+.menu-mood.in-view .food-card:nth-child(3){animation-delay:.16s}
+@keyframes cardEnter{to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.mood-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.menu-mood{padding:23px}}
+@media(max-width:560px){.menu-section{padding:38px 0 48px}.menu-sections{gap:14px}.menu-mood{padding:17px;border-radius:20px;scroll-margin-top:78px}.mood-head{align-items:start;flex-direction:column;margin-bottom:16px;gap:8px}.mood-head h3{font-size:34px}.mood-head p{text-align:left;font-size:11px}.mood-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.menu-mood .food-image{height:128px}.menu-mood .food-body{padding:11px}.menu-mood .food-desc{min-height:42px}.menu-mood:before{right:5px;top:-12px;font-size:145px}}
+@media(prefers-reduced-motion:reduce){.hero-poster .hero-photo,.hero-visual .hero-photo,.hero-poster .poster-orbit,.hero-visual .visual-stamp{animation:none!important}.menu-mood .food-card{opacity:1;transform:none}.menu-mood.in-view .food-card{animation:none}}
+
 </style>
 </head>
 <body>
@@ -237,7 +290,13 @@ header{background:rgba(244,237,223,.94);border-bottom:1px solid #d9cebb}
   <div class="fresh-item"><span class="fresh-number">02</span><span><b>Build your box</b><small>Add sides and drinks in a few taps</small></span></div>
   <div class="fresh-item"><span class="fresh-number">03</span><span><b>Order on WhatsApp</b><small>Review your details before sending</small></span></div>
 </section>
-<section class="menu-section" id="menu"><div class="wrap"><div class="section-head"><div><div class="eyebrow">The good stuff</div><h2>Find your kind of delicious.</h2></div><p>Pick a favourite. Or don't. We're not judging.</p></div><div class="filters" id="filters"><button class="filter active" data-cat="All">Everything</button><button class="filter" data-cat="Classic">Classics</button><button class="filter" data-cat="Veggie">Veggie</button><button class="filter" data-cat="Sides">Sides</button><button class="filter" data-cat="Drinks">Drinks</button><input class="search" id="search" type="search" placeholder="Search the menu…" aria-label="Search menu"></div><div class="grid" id="menuGrid"></div></div></section>
+<section class="menu-section scroll-menu" id="menu">
+  <div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">THE FOODWOOD MENU</div><h2>Follow your appetite.</h2></div><p>Keep scrolling. The mood changes with the menu.</p></div>
+    <div class="filters" id="filters"><button class="filter active" data-cat="All">Everything</button><button class="filter" data-cat="Classic">Classics</button><button class="filter" data-cat="Veggie">Veggie</button><button class="filter" data-cat="Sides">Sides</button><button class="filter" data-cat="Drinks">Drinks</button><input class="search" id="search" type="search" placeholder="Search the menu…" aria-label="Search menu"></div>
+    <div id="menuSections" class="menu-sections"></div>
+  </div>
+</section>
 <section class="why" id="why"><div class="wrap why-grid"><div class="why-item"><div class="why-icon">🍅</div><div><h3>Ingredients that matter</h3><p>Fresh toppings, flavourful sauces and a little attention to every detail.</p></div></div><div class="why-item"><div class="why-icon">🔥</div><div><h3>Made when you order</h3><p>No sad, forgotten slices. We make your food fresh for your order.</p></div></div><div class="why-item"><div class="why-icon">🛵</div><div><h3>To your doorstep</h3><p>Tell us where you are and we'll get your order details ready for the team.</p></div></div></div></section>
 <section class="admin" id="orders"><div class="wrap"><div class="admin-top"><div><div class="eyebrow">For the people behind the oven</div><h2>Order desk</h2><p>A local demo dashboard. Orders placed on this browser appear here.</p><span class="demo-label">Demo data stored on this device</span></div><button class="admin-toggle" onclick="toggleAdmin()" id="adminToggle">Open order desk +</button></div><div class="admin-content" id="adminContent"><div class="admin-cards"><div class="stat"><small>Orders received</small><b id="statOrders">0</b></div><div class="stat"><small>Order value</small><b id="statValue">₹0</b></div><div class="stat"><small>Awaiting action</small><b id="statPending">0</b></div></div><div class="orders"><div class="orders-head"><span>Order</span><span>Customer</span><span>Total</span><span>Status</span></div><div id="orderRows"><div class="admin-empty">No orders yet. Your first pizza order will show up here.</div></div></div><p class="hint">This dashboard uses this browser's local storage only. It is not a secure multi-device restaurant management system. Use WhatsApp to receive customer orders.</p></div></div></section>
 </main>
@@ -260,8 +319,12 @@ const products=[
 ];
 let cart={};let category='All';let payment='COD';let lastFocus=null;
 const money=n=>'₹'+n.toLocaleString('en-IN');
-function renderMenu(){const q=document.getElementById('search').value.toLowerCase();const list=products.filter(p=>(category==='All'||p.cat===category)&&(p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)));document.getElementById('menuGrid').innerHTML=list.length?list.map(p=>`<article class="food-card"><div class="food-image"><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.opacity='.15'"><span class="tag">${p.tag}</span></div><div class="food-body"><div class="food-title"><h3>${p.name}</h3><span class="price">${money(p.price)}</span></div><p class="food-desc">${p.desc}</p><div class="food-foot"><span class="rating"><b>★</b> ${p.rating} · ${p.cat}</span><button class="add-btn" onclick="addToCart(${p.id})">+ Add</button></div></div></article>`).join(''):'<div class="empty" style="grid-column:1/-1">No bites found. Try another search. 🍕</div>'}
-document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;category=b.dataset.cat;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderMenu()});document.getElementById('search').addEventListener('input',renderMenu);
+const menuMoodMeta={Classic:{id:'classic',number:'01',title:'THE ORIGINALS',subtitle:'The classics. The comfort zone. The first slice always wins.',label:'THE PIZZA CLUB'},Veggie:{id:'veggie',number:'02',title:'GARDEN PARTY',subtitle:'Fresh, colourful, full of crunch and big flavour.',label:'THE GREEN SIDE'},Sides:{id:'sides',number:'03',title:'LITTLE EXTRAS',subtitle:'The supporting cast that somehow steals the show.',label:'THE GOOD ADD-ONS'},Drinks:{id:'drinks',number:'04',title:'SIP & RESET',subtitle:'Something chilled for the ride between bites.',label:'THE COOL DOWN'}}; 
+function productCard(p){return `<article class="food-card"><div class="food-image"><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.opacity='.15'"><span class="tag">${p.tag}</span></div><div class="food-body"><div class="food-title"><h3>${p.name}</h3><span class="price">${money(p.price)}</span></div><p class="food-desc">${p.desc}</p><div class="food-foot"><span class="rating"><b>★</b> ${p.rating} · ${p.cat}</span><button class="add-btn" onclick="addToCart(${p.id})">+ Add</button></div></div></article>`}
+function renderMenu(){const q=document.getElementById('search').value.toLowerCase();const cats=['Classic','Veggie','Sides','Drinks'];document.getElementById('menuSections').innerHTML=cats.map(cat=>{const m=menuMoodMeta[cat],list=products.filter(p=>p.cat===cat&&(category==='All'||category===cat)&&(p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)));if(!list.length)return '';return `<section class="menu-mood" data-mood="${m.id}" data-number="${m.number}" id="mood-${cat.toLowerCase()}" aria-label="${cat} menu"><div class="mood-head"><div><div class="mood-kicker">${m.label} / ${m.number}</div><h3>${m.title}</h3></div><p>${m.subtitle}</p></div><div class="mood-grid">${list.map(productCard).join('')}</div></section>`}).join('')||'<div class="empty">No bites found. Try another search. 🍕</div>';observeMenuMoods();}
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;category=b.dataset.cat;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderMenu();if(category!=='All'){document.getElementById('mood-'+category.toLowerCase())?.scrollIntoView({behavior:'smooth',block:'start'})}});document.getElementById('search').addEventListener('input',renderMenu);
+let moodObserver=null;
+function observeMenuMoods(){if(moodObserver)moodObserver.disconnect();const sections=[...document.querySelectorAll('.menu-mood')];if(!('IntersectionObserver'in window)){sections.forEach(s=>s.classList.add('in-view'));return}moodObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){sections.forEach(s=>s.classList.toggle('is-active',s===entry.target));entry.target.classList.add('in-view');document.body.dataset.mood=entry.target.dataset.mood;const cat=entry.target.id.replace('mood-','');document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.cat.toLowerCase()===cat||b.dataset.cat==='All'&&cat==='classic'))}})},{rootMargin:'-28% 0px -48% 0px',threshold:0});sections.forEach(s=>moodObserver.observe(s))}
 function addToCart(id){cart[id]=(cart[id]||0)+1;renderCart();toast(products.find(p=>p.id===id).name+' added to your box')}
 function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderCart()}
 function total(){return Object.entries(cart).reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0)}
