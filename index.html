@@ -90,16 +90,6 @@ button:active{transform:scale(.97)}
 .steam i{display:block;width:5px;height:44px;border-radius:50%;border-left:2px solid rgba(255,248,226,.8);filter:blur(.5px);animation:steam-rise 2.8s ease-in-out infinite}
 .steam i:nth-child(2){height:58px;animation-delay:.55s}
 .steam i:nth-child(3){height:36px;animation-delay:1.05s}
-.ingredient-loop{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
-.ingredient-float{position:absolute;display:grid;place-items:center;width:clamp(34px,4.5vw,54px);aspect-ratio:1;border:1px solid rgba(255,248,226,.5);border-radius:50%;background:rgba(255,248,226,.82);box-shadow:0 8px 22px rgba(30,24,15,.16);font-size:clamp(19px,2.5vw,29px);backdrop-filter:blur(5px);animation:ingredient-drift 7s ease-in-out infinite;will-change:transform}
-.ingredient-float:nth-child(1){left:8%;top:23%;animation-delay:-1.2s}
-.ingredient-float:nth-child(2){right:13%;top:30%;animation-delay:-3.6s;animation-duration:8.5s}
-.ingredient-float:nth-child(3){left:17%;top:62%;animation-delay:-2.4s;animation-duration:9s}
-.ingredient-float:nth-child(4){right:8%;top:67%;animation-delay:-5s;animation-duration:7.8s}
-.ingredient-float:nth-child(5){left:48%;top:13%;animation-delay:-4.2s;animation-duration:8.8s}
-.ingredient-float:nth-child(6){right:31%;top:53%;animation-delay:-.8s;animation-duration:7.4s}
-@keyframes ingredient-drift{0%,100%{transform:translate3d(0,0,0) rotate(-8deg)}25%{transform:translate3d(9px,-13px,0) rotate(5deg)}50%{transform:translate3d(-4px,-21px,0) rotate(11deg)}75%{transform:translate3d(-11px,-8px,0) rotate(-3deg)}}
-.poster-visual.motion-paused .ingredient-float{animation-play-state:paused}
 .fresh-strip{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .fresh-item{display:flex;align-items:center;gap:14px;padding:20px 22px}
 .fresh-item+.fresh-item{border-left:1px solid var(--line)}
@@ -364,7 +354,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .steam,.ingredient-loop{display:none}
+  .steam{display:none}
 }
 
 /* PIXELFORGE 2.2 — Foodwood visual rebuild */
@@ -536,6 +526,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
  .food-card,.food-image img,.button-primary,.button-secondary{transition:none!important}
 }
 
+
+/* PIXELFORGE: cinematic hero zoom, replacing the floating ingredient loop */
+.poster-visual .hero-image{
+  animation:foodwood-hero-zoom 24s ease-in-out infinite alternate;
+  transform-origin:center center;
+  will-change:transform;
+}
+@keyframes foodwood-hero-zoom{
+  from{transform:scale(1.015)}
+  to{transform:scale(1.075)}
+}
+@media(prefers-reduced-motion:reduce){
+  .poster-visual .hero-image{animation:none;transform:scale(1.025);will-change:auto}
+}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css">
 </head>
@@ -566,11 +570,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
       <div class="visual-topline"><span>FW / 001</span><span>FRESHLY MADE · ALWAYS</span></div>
       <div class="visual-stamp">MADE WITH <b>♥</b> EXTRA JOY</div>
       <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="ingredient-loop" aria-hidden="true">
-        <span class="ingredient-float">🍅</span><span class="ingredient-float">🌿</span>
-        <span class="ingredient-float">🫒</span><span class="ingredient-float">🧀</span>
-        <span class="ingredient-float">🍃</span><span class="ingredient-float">🍅</span>
-      </div>
       <div class="visual-caption"><div><small>THE ONE YOU CAME FOR</small><strong>Worth the first bite.</strong></div><div class="visual-price"><small>STARTING FROM</small><b>₹199</b><span>Good things begin here</span></div></div>
     </div>
   </section>
@@ -848,21 +847,12 @@ function initFoodwoodMotion(){
   window.addEventListener('scroll',function(){const bar=document.getElementById('scrollProgressBar');if(bar){const max=document.documentElement.scrollHeight-window.innerHeight;bar.style.transform='scaleX('+(max>0?window.scrollY/max:0)+')'}},{passive:true});
  }
  if(reduceMotion)return;
- const heroVisual=document.querySelector('.poster-visual');
- if(heroVisual&&'IntersectionObserver'in window){
-  const ingredientObserver=new IntersectionObserver(function(entries){
-   entries.forEach(function(entry){heroVisual.classList.toggle('motion-paused',!entry.isIntersecting)});
-  },{threshold:0});
-  ingredientObserver.observe(heroVisual);
-  document.addEventListener('visibilitychange',function(){heroVisual.classList.toggle('motion-paused',document.hidden||!heroVisual.getBoundingClientRect().bottom||heroVisual.getBoundingClientRect().bottom<0||heroVisual.getBoundingClientRect().top>window.innerHeight)});
- }
  const intro=gsap.timeline({defaults:{ease:'power3.out'}});
  intro.from('.hero-kicker',{y:14,autoAlpha:0,duration:.45})
   .from('#hero-title',{y:34,autoAlpha:0,duration:.65},'-.14')
   .from('.hero-description',{y:15,autoAlpha:0,duration:.45},'-.32')
   .from('.hero-actions',{y:13,autoAlpha:0,duration:.42},'-.27')
   .from('.poster-visual',{y:22,autoAlpha:0,duration:.7},'-.55');
- window.foodwoodHeroParallax=gsap.to('.hero-image',{yPercent:-4,ease:'none',scrollTrigger:{trigger:'.hero-poster',start:'top top',end:'bottom top',scrub:1}});
  gsap.from('.fresh-item',{y:14,autoAlpha:0,stagger:.08,duration:.45,ease:'power2.out',scrollTrigger:{trigger:'.poster-strip',start:'top 90%',once:true}});
  gsap.utils.toArray('.why-item').forEach(function(item,index){
   gsap.from(item,{y:18,autoAlpha:0,duration:.48,delay:index*.06,ease:'power2.out',scrollTrigger:{trigger:item,start:'top 88%',once:true}});
