@@ -258,6 +258,8 @@ body[data-mood="drinks"]{--page-mood:#e7eff0}
 
 
 /* PIXELFORGE 2.1: scroll-led art direction + accessible motion */
+.hero-poster .poster-copy h1,.hero-poster .poster-copy>p,.hero-poster .hero-actions{animation:none!important}
+.poster-visual .hero-photo{transition:none!important}
 .scroll-progress{position:fixed;top:78px;left:0;right:0;height:3px;z-index:35;pointer-events:none;background:#20231a12}
 .scroll-progress span{display:block;width:100%;height:100%;background:var(--red);transform:scaleX(0);transform-origin:left center;will-change:transform}
 .poster-visual .hero-photo{animation:none!important;will-change:transform}
@@ -407,7 +409,6 @@ function initFoodwoodMotion(){
       .from('.poster-foot',{y:12,autoAlpha:0,duration:.45},'-=.3');
 
     gsap.to('.poster-orbit',{rotation:360,duration:28,ease:'none',repeat:-1});
-    gsap.to('.poster-visual',{y:-7,duration:4.5,repeat:-1,yoyo:true,ease:'sine.inOut'});
     gsap.to('.poster-visual .hero-photo',{
       yPercent:-5,scale:1.09,ease:'none',
       scrollTrigger:{trigger:'.hero-poster',start:'top top',end:'bottom top',scrub:1}
