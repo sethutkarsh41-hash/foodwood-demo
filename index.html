@@ -451,14 +451,19 @@ function initFoodwoodMotion(){
     gsap.from('.poster-strip .fresh-item',{y:16,autoAlpha:0,stagger:.1,duration:.5,scrollTrigger:{trigger:'.poster-strip',start:'top 90%',once:true}});
   }
 
+  window.foodwoodMenuMotionTweens=window.foodwoodMenuMotionTweens||[];
   window.foodwoodRefreshMotion=()=>{
+    window.foodwoodMenuMotionTweens.forEach(tween=>{
+      if(tween.scrollTrigger)tween.scrollTrigger.kill();
+      tween.kill();
+    });
+    window.foodwoodMenuMotionTweens=[];
     if(!reduceMotion){
-      gsap.utils.toArray('.menu-mood:not([data-motion-ready])').forEach(section=>{
-        section.setAttribute('data-motion-ready','true');
+      gsap.utils.toArray('.menu-mood').forEach(section=>{
         const heading=section.querySelector('.mood-head');
         const cards=section.querySelectorAll('.food-card');
-        if(heading)gsap.from(heading,{y:28,autoAlpha:0,duration:.62,ease:'power3.out',scrollTrigger:{trigger:section,start:'top 82%',once:true}});
-        if(cards.length)gsap.from(cards,{y:30,autoAlpha:0,stagger:.09,duration:.62,ease:'power3.out',scrollTrigger:{trigger:section,start:'top 76%',once:true}});
+        if(heading)window.foodwoodMenuMotionTweens.push(gsap.from(heading,{y:28,autoAlpha:0,duration:.62,ease:'power3.out',scrollTrigger:{trigger:section,start:'top 82%',once:true}}));
+        if(cards.length)window.foodwoodMenuMotionTweens.push(gsap.from(cards,{y:30,autoAlpha:0,stagger:.09,duration:.62,ease:'power3.out',scrollTrigger:{trigger:section,start:'top 76%',once:true}}));
       });
     }
     ScrollTrigger.refresh();
