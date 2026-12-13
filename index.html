@@ -922,10 +922,14 @@ body.page-hidden .poster-visual .orbit-chip{animation-play-state:paused}
 .fresh-item b{font-size:12px}
 .fresh-item small{font-size:10px}
 .menu-section{padding:104px 0 100px;background:var(--mood-wash,#f7f3e9);transition:background-color .45s ease}
-body[data-mood="classic"]{--mood-wash:#f3e4d4;--mood-surface:#fffaf1}
-body[data-mood="veggie"]{--mood-wash:#e6eddf;--mood-surface:#fbfff6}
-body[data-mood="sides"]{--mood-wash:#f0ead7;--mood-surface:#fffdf5}
-body[data-mood="drinks"]{--mood-wash:#e2ecea;--mood-surface:#f8fffd}
+body[data-mood="classic"]{--mood-wash:#f3e4d4;--mood-panel:#ece5d9;--mood-surface:#fffaf1}
+body[data-mood="veggie"]{--mood-wash:#e6eddf;--mood-panel:#e1e9dc;--mood-surface:#fbfff6}
+body[data-mood="sides"]{--mood-wash:#f0ead7;--mood-panel:#ebe6d7;--mood-surface:#fffdf5}
+body[data-mood="drinks"]{--mood-wash:#e2ecea;--mood-panel:#dfe9e7;--mood-surface:#f8fffd}
+body[data-mood]{background-color:var(--mood-wash);transition:background-color .45s ease}
+body[data-mood] .site-header,body[data-mood] .footer{background-color:var(--mood-wash);transition:background-color .45s ease}
+body[data-mood] .fresh-strip{background-color:var(--mood-surface);transition:background-color .45s ease}
+body[data-mood] .prep-story,body[data-mood] .why,body[data-mood] .order-desk{background-color:var(--mood-panel);transition:background-color .45s ease}
 .section-intro{margin-bottom:32px}
 .section-intro h2{font-size:clamp(39px,4.5vw,58px);color:var(--leaf)}
 .section-intro>p{font-size:13px}
@@ -1016,6 +1020,11 @@ body[data-mood="drinks"]{--mood-wash:#e2ecea;--mood-surface:#f8fffd}
   outline:3px solid rgba(217,74,49,.45);outline-offset:3px
 }
 button:active{transform:scale(.97)}
+.hero-poster[data-enter] .poster-copy{animation:foodwood-copy-enter .8s cubic-bezier(.2,.75,.25,1) both}
+.hero-poster[data-enter] .poster-visual{animation:foodwood-visual-enter .9s cubic-bezier(.2,.75,.25,1) .08s both}
+@keyframes foodwood-copy-enter{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes foodwood-visual-enter{from{opacity:0;clip-path:inset(8% 0 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.food-card:nth-child(even):hover{transform:translateY(-2px)}
 @keyframes foodwood-hero-zoom{from{transform:scale(1.015)}to{transform:scale(1.075)}}
 @keyframes ribbon-flow{to{stroke-dashoffset:-400}}
 @keyframes ingredient-drift{
@@ -1207,7 +1216,7 @@ button:active{transform:scale(.97)}
   <span class="footer-brand"><span class="brand-mark">f.</span>foodwood</span>
   <span>© 2026 Foodwood · Demo ordering experience</span>
   <span>Made for hungry humans. 🍕</span>
-  <span class="photo-credits">Process photos: <a href="https://commons.wikimedia.org/wiki/File:Making_pizza_dough.jpg" target="_blank" rel="noreferrer">Jon Sullivan</a> and <a href="https://commons.wikimedia.org/wiki/File:Pizza_in_oven.jpg" target="_blank" rel="noreferrer">Dimitri Neyt</a>, public domain.</span>
+  <span class="photo-credits">Menu photo: <a href="https://commons.wikimedia.org/wiki/File:Vegetable_pizza_food.jpg" target="_blank" rel="noreferrer">Waran R Samay</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> (display crop). Process photos: <a href="https://commons.wikimedia.org/wiki/File:Making_pizza_dough.jpg" target="_blank" rel="noreferrer">Jon Sullivan</a> and <a href="https://commons.wikimedia.org/wiki/File:Pizza_in_oven.jpg" target="_blank" rel="noreferrer">Dimitri Neyt</a>, public domain.</span>
 </div></footer>
 <button class="mobile-cart-dock" id="mobileCartDock" type="button" onclick="openCart()" hidden aria-hidden="true"><span class="mobile-cart-icon" aria-hidden="true">🍕</span><span class="mobile-cart-copy"><b id="mobileCartCount">0 items</b><small>Ready when you are</small></span><span class="mobile-cart-total" id="mobileCartTotal">₹0</span><span class="mobile-cart-action">Review box <b aria-hidden="true">↗</b></span></button>
 <div class="drawer-backdrop" id="backdrop" onclick="closeCart()" aria-hidden="true"></div>
