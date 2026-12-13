@@ -1,6 +1,6 @@
 # Foodwood
 
-A fresh single-page restaurant website built from scratch with semantic HTML, CSS and vanilla JavaScript.
+A single-page Italian editorial restaurant experience built with semantic HTML, CSS and vanilla JavaScript.
 
 ## Run locally
 
@@ -8,6 +8,8 @@ Open `index.html` in a browser or serve the repository with any static file serv
 
 ## Website
 
+- Italian editorial direction inspired by the supplied Kairyu restaurant reference: parchment surfaces, tomato red, trattoria green, oversized serif typography and a photo-led hero.
+- A continuously orbiting pizza-slice illustration and moving food ticker, with reduced-motion fallbacks.
 - Photo-led hero and a clear menu-first path.
 - Visit/about section, nine menu items, a food story section and a final ordering call to action.
 - Responsive navigation, category filters and menu search.
@@ -15,7 +17,8 @@ Open `index.html` in a browser or serve the repository with any static file serv
 - Checkout prepares an order summary and opens WhatsApp for **+91 90052 65561**. The customer must press Send in WhatsApp.
 - Orders are stored in the current browser's local storage under `foodwood_orders`. This is local demo storage, not a shared production order database.
 - COD and UPI are recorded as payment preferences only. No payment is processed or verified.
-- Respects `prefers-reduced-motion`; no external animation library or paid service is required.
+- Uses Lenis for primary-page smooth scrolling and GSAP + ScrollTrigger for entrance and scroll-reveal motion. A continuous pizza-slice orbit and editorial ticker run in standard-motion mode; both become static when `prefers-reduced-motion` is enabled.
+- Motion libraries are loaded from jsDelivr CDN; if they fail to load, core content, navigation, menu, cart and checkout remain usable.
 
 ## Menu
 
