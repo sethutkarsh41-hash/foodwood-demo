@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f0e5">
-<title>Foodwood — Pizza worth slowing down for</title>
-<meta name="description" content="Good pizza, good people, no complicated plans. Explore Foodwood's pizzas, sides and drinks and order directly on WhatsApp.">
+<meta name="theme-color" content="#f2ead9">
+<title>Foodwood — La vita è bella. La pizza è meglio.</title>
+<meta name="description" content="Italian-inspired pizza, generous toppings and good company. Explore Foodwood's menu and order directly on WhatsApp.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
@@ -134,7 +135,7 @@ header{background:#f2ead9ed;border-color:#d6c7ae}
 <footer><div class="wrap"><div class="footer-top"><a href="#" class="footer-brand">foodwood ✳</a><nav class="footer-links"><a href="#visit">Our place</a><a href="#menu">Menu</a><a href="#story">Our story</a><a href="https://wa.me/919005265561" target="_blank" rel="noopener">WhatsApp</a></nav></div><div class="footer-bottom"><span>© Foodwood. Made for good moments.</span><span>Photography: Unsplash contributors. Replace stand-in imagery with approved Foodwood photographs before launch.</span></div></div></footer>
 <button class="mobile-cart" id="mobileCart" type="button"><span id="mobileCartLabel">Your order · 0 items · ₹0</span><span>VIEW ORDER ↗</span></button>
 <div class="backdrop" id="backdrop"></div><aside class="drawer" id="drawer" aria-labelledby="drawerTitle" aria-hidden="true"><div class="drawer-head"><h2 id="drawerTitle">Your order</h2><button class="close-cart" id="closeCart" type="button" aria-label="Close order">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-summary"><div class="total-line"><span>Subtotal</span><strong id="cartTotal">₹0</strong></div><button class="checkout-button" id="checkoutButton" type="button" disabled>Continue to details</button><form class="checkout-form" id="checkoutForm" hidden><label for="customerName">Your name</label><input id="customerName" name="name" autocomplete="name" required placeholder="Name"><label for="customerPhone">Phone number</label><input id="customerPhone" name="phone" inputmode="tel" autocomplete="tel" pattern="[0-9+\-\s]{10,16}" required placeholder="Mobile number"><label for="customerAddress">Delivery address / pickup note</label><textarea id="customerAddress" name="address" required placeholder="Where should the order go?"></textarea><label for="paymentMethod">Payment preference</label><select id="paymentMethod" name="payment"><option value="COD">Cash on delivery</option><option value="UPI">UPI</option></select><label for="customerNote">Anything else? (optional)</label><textarea id="customerNote" name="note" placeholder="Extra instructions"></textarea><button type="submit">Send order on WhatsApp ↗</button></form></div></aside><div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
 <script>
 const products=[
 {id:1,name:'Margherita',cat:'Classic',price:199,desc:'Classic tomato, mozzarella and fresh basil.',tag:'THE CLASSIC',rating:'4.9',img:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=700&q=82'},
