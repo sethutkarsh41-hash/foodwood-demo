@@ -1,37 +1,30 @@
-# Foodwood demo
+# Foodwood
 
-A responsive, single-page pizza restaurant ordering demo built with plain HTML, CSS and JavaScript. There is no build step, framework, paid service or runtime animation dependency.
+A fresh single-page restaurant website built from scratch with semantic HTML, CSS and vanilla JavaScript.
 
 ## Run locally
 
-Open `index.html` in a browser, or serve this folder with any static file server.
+Open `index.html` in a browser or serve the repository with any static file server. No build step or framework is required.
 
-## Experience and motion
+## Website
 
-The site uses a food-led hero, an animated ingredient orbit and flowing ribbon, a pinned desktop hero story, and a menu whose colour mood changes as visitors scroll through Classic, Veggie, Sides and Drinks.
+- Photo-led hero and a clear menu-first path.
+- Visit/about section, nine menu items, a food story section and a final ordering call to action.
+- Responsive navigation, category filters and menu search.
+- Cart quantity controls and checkout form.
+- Checkout prepares an order summary and opens WhatsApp for **+91 90052 65561**. The customer must press Send in WhatsApp.
+- Orders are stored in the current browser's local storage under `foodwood_orders`. This is local demo storage, not a shared production order database.
+- COD and UPI are recorded as payment preferences only. No payment is processed or verified.
+- Respects `prefers-reduced-motion`; no external animation library or paid service is required.
 
-- Native CSS animations and JavaScript handle the hero motion, section reveals, scroll progress, menu mood changes and interaction feedback.
-- The hero loop pauses when it is off-screen or the document is hidden.
-- `prefers-reduced-motion` disables the non-essential motion.
-- Mobile uses a normal, non-pinned hero and retains native scrolling.
-- Fonts and photographs load from external hosts, so those visual assets require an internet connection. The core menu, cart and checkout code is local HTML/CSS/JavaScript.
+## Menu
 
-## Menu and order flow
-
-The sample menu includes Margherita, Farmhouse, Paneer Tikka, Double Cheese, Garlic Bread, Choco Lava, Cold Coffee, Classic Fries and Garden Fresh.
-
-- Customers can browse by category, search, add/remove quantities and review a cart.
-- Checkout prepares a WhatsApp message for **+91 90052 65561**.
-- The customer must tap Send in WhatsApp. This is a WhatsApp handoff, not automatic WhatsApp Business API delivery.
-- The order desk stores orders in the current browser's local storage under `foodwood_orders`. It is not shared across devices and is not a production order-management backend.
-- COD and UPI are payment preferences only. No payment is collected or verified.
+Margherita ₹199, Farmhouse ₹279, Paneer Tikka ₹299, Double Cheese ₹259, Garlic Bread ₹119, Choco Lava ₹99, Cold Coffee ₹109, Classic Fries ₹89 and Garden Fresh ₹249.
 
 ## Photography
 
-Food photographs are illustrative stand-ins for the demo, not photographs of Foodwood's actual kitchen or dishes. Replace them with original, properly licensed restaurant and menu photography before commercial launch.
+The images are illustrative stand-ins, not verified photographs of Foodwood's actual dishes or kitchen. Replace them with the restaurant's own properly licensed photography before launch. Photography credits and source links are shown in the footer.
 
-The Garden Fresh image is by Waran R Samay under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The pizza dough photograph is by Jon Sullivan and the oven photograph by Dimitri Neyt; both are public domain. Full source links and credits are in the page footer.
+## Before production
 
-## Before using for a real restaurant
-
-Replace sample menu content, prices, branding, hours, location and photography with verified business information. Add a secure backend/database and owner authentication before treating the order desk as a live multi-device dashboard. Configure a payment provider for verified online payments and WhatsApp Business Platform for server-side notifications if automatic alerts are required.
+Verify all prices, descriptions, availability, location, opening hours and delivery coverage. Add a secure server-side order database, owner authentication, validated payment integration and appropriate WhatsApp Business integration before relying on this as a live ordering system.
