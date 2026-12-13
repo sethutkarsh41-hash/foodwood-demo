@@ -33,6 +33,38 @@ body.light{color-scheme:light;--bg:#f1f0e9;--panel:#fffefa;--panel2:#e8e8df;--in
 @media(max-width:900px){.hero{grid-template-columns:1fr .8fr;gap:18px}.stage{height:390px}.core{width:145px}.exp.w7,.exp.w5{grid-column:span 6}}
 @media(max-width:650px){:root{--gutter:20px}.topline{font-size:8px}.nav{height:62px}.nav-links{display:none}.small-btn{padding:9px;font-size:8px}.hero{display:flex;flex-direction:column;align-items:stretch;padding-block:65px 72px;gap:28px;min-height:0}.hero h1{font-size:clamp(64px,16vw,100px)}.hero-copy p{font-size:13px}.hero-foot{margin-top:36px;gap:16px}.stage{height:330px;margin-inline:-10px}.orbital{width:72%}.core{width:135px}.section{padding-block:78px}.section-head{display:block}.section-head p{margin-top:16px}.lab{gap:10px}.exp.w7,.exp.w5,.exp.w6{grid-column:1/-1}.exp{padding:20px;min-height:240px}.controls{grid-template-columns:1fr}.foot{align-items:flex-start;flex-direction:column}.progress{top:96px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.orbital,.core,.ticker-track{animation:none!important}.ticker-track{transform:none}}
+
+/* Shinkansen loop study */
+.train-section{padding:105px 0 90px;overflow:hidden}
+.train-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:30px}
+.train-heading h2{color:#ffad24;max-width:760px}
+.train-heading p{max-width:300px;color:var(--muted);font-size:12px;line-height:1.7}
+.train-scene{height:390px;position:relative;overflow:hidden;background:#242321;border:1px solid #49443a;isolation:isolate}
+.train-sky{position:absolute;inset:0 0 37%;background:linear-gradient(#cbd2dc 0 66%,#aeb7c2 66%);overflow:hidden}
+.train-sky:after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:#e6e9ee}
+.train-sign{position:absolute;z-index:2;top:13%;left:50%;transform:translateX(-50%);padding:8px 15px;background:#e7c52e;color:#17191b;border:4px solid #17191b;box-shadow:5px 5px 0 #ffffff66;font:700 13px var(--mono);white-space:nowrap}
+.train-sign small{display:block;font-size:8px;font-weight:400;margin-top:3px}
+.train-pole{position:absolute;z-index:4;left:19%;top:0;bottom:24%;width:13px;background:repeating-linear-gradient(0deg,#4a4654 0 18px,#777186 18px 23px);box-shadow:5px 0 #777186}
+.train-pole:after{content:"";position:absolute;top:20%;left:-15px;width:44px;height:9px;background:#716c7c;box-shadow:0 6px #c8c3d0}
+.train-barrier{position:absolute;z-index:5;left:0;right:0;bottom:22%;height:12px;background:repeating-linear-gradient(90deg,#ef7148 0 28px,#35333b 28px 55px);border-block:2px solid #85818a}
+.train-track{position:absolute;bottom:0;left:0;right:0;height:23%;background:#817b8c;border-top:8px solid #c3c0c7}
+.train-track:before{content:"";position:absolute;left:0;right:0;top:25px;height:10px;background:repeating-linear-gradient(90deg,#393640 0 46px,transparent 46px 82px)}
+.train-track:after{content:"";position:absolute;left:0;right:0;top:55px;height:7px;background:repeating-linear-gradient(90deg,#393640 0 46px,transparent 46px 82px)}
+.train-runner{position:absolute;z-index:3;left:0;right:0;bottom:22%;height:54%;width:max(900px,92vw);animation:shinkansen 13s linear infinite;will-change:transform}
+.train-car{position:absolute;inset:0;background:linear-gradient(#f0f1f2 0 57%,#1260b3 57% 73%,#f0f1f2 73% 78%,#d4d7dc 78%);border:5px solid #aeb4bd;border-bottom:0;border-radius:38px 54px 0 0;box-shadow:inset 0 8px #fff,0 10px 0 #62606c;clip-path:polygon(0 0,96% 0,100% 15%,100% 100%,0 100%)}
+.train-window{position:absolute;top:20%;width:13%;height:42%;background:linear-gradient(90deg,#293b42,#101d25 60%,#38434b);border:7px solid #b2b9c3;border-radius:18px 18px 24px 24px;box-shadow:inset 0 -9px #4d504d}
+.train-window:after{content:"";position:absolute;left:15%;bottom:0;width:35%;height:55%;background:linear-gradient(135deg,#1a2023,#a57b50 70%,#252b2d);clip-path:polygon(0 0,100% 20%,100% 100%,0 100%)}
+.train-window.w1{left:8%}.train-window.w2{left:29%}.train-window.w3{left:50%}.train-window.w4{left:71%}
+.train-window.w2:before{content:"";position:absolute;z-index:2;left:28%;bottom:4px;width:32px;height:43px;background:#d9c4aa;border-radius:40% 40% 0 0;box-shadow:0 -13px 0 -3px #202127}
+.train-door{position:absolute;right:4%;top:8%;height:83%;width:8%;border-inline:5px solid #adb5c0;background:#dce0e5}
+.train-nose{position:absolute;right:-4%;top:0;width:13%;height:100%;background:linear-gradient(120deg,#f0f1f2 0 55%,#d1d6dd 56%);clip-path:polygon(0 0,100% 28%,100% 100%,0 100%);border-bottom:8px solid #1260b3}
+.train-speed{position:absolute;z-index:6;right:24px;bottom:14px;color:#ffb52b;font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.train-caption{display:flex;justify-content:space-between;gap:15px;padding-top:13px;color:#ffb52b;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.train-caption span:last-child{color:var(--muted)}
+@keyframes shinkansen{from{transform:translateX(-110%)}to{transform:translateX(115vw)}}
+body.motion-off .train-runner{animation-play-state:paused!important}
+@media(max-width:650px){.train-section{padding:75px 0}.train-heading{display:block}.train-heading p{margin-top:15px}.train-scene{height:300px}.train-runner{width:900px;height:52%}.train-sign{font-size:10px;top:12%}.train-pole{left:16%}.train-caption{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.train-runner{animation:none!important;transform:translateX(0);left:0}}
 </style></head>
 <body><a class="skip" href="#experiments">Skip to experiments</a>
 <div class="topline"><span><i class="dot"></i>Independent interface experiments</span><span>Build 001 / Experimental playground</span></div>
@@ -42,7 +74,10 @@ body.light{color-scheme:light;--bg:#f1f0e9;--panel:#fffefa;--panel2:#e8e8df;--in
 <section class="wrap hero"><div class="hero-copy" data-reveal><div class="eyebrow">The interface playground · No. 001</div><h1>Make it<br><span class="outline">move</span><br><span class="green">different.</span></h1><p>A little lab for testing the details that make digital experiences feel alive. Play with motion, poke the components, break the rhythm. Nothing here is precious.</p><div class="actions"><a class="btn magnetic" href="#experiments">Enter the playground <span>↘</span></a><a class="btn secondary" href="#controls">Tune the system</a></div><div class="hero-foot"><span><strong>06</strong> live experiments</span><span><strong>01</strong> rule: play</span><span><strong>∞</strong> possibilities</span></div></div>
 <div class="stage" aria-label="Abstract animated motion sculpture"><div class="stage-grid"></div><div class="orbital" id="orbitA"></div><div class="orbital inner" id="orbitB"></div><div class="core" id="morphCore"></div><span class="stage-label" style="top:8%;left:8%">Motion study / A</span><span class="stage-label" style="bottom:8%;right:8%;text-align:right">Organic form<br>Loop 01: infinite</span></div></section>
 <div class="ticker"><div class="ticker-track"><span>Motion is a material <b>✳</b> Interfaces are playgrounds <b>✳</b> Make the small things feel good <b>✳</b> Try. Break. Repeat. <b>✳</b> Motion is a material <b>✳</b> Interfaces are playgrounds <b>✳</b> Make the small things feel good <b>✳</b> Try. Break. Repeat. <b>✳</b></span></div></div>
-<section class="section wrap" id="experiments"><div class="section-head"><div><div class="section-index">01 / Interaction experiments</div><h2>Touch something.<br>See what happens.</h2></div><p>These are not mockups. Every little control below has a job. Try them, change state, drag things around. That's the whole point.</p></div>
+
+<section class="wrap train-section" id="shinkansen"><div class="train-heading"><div><div class="section-index">LOOP STUDY / 07 · NIGHT SERVICE</div><h2>Goodnight,<br>Mt. Fuji.</h2></div><p>A little window-seat daydream. A pixel Shinkansen glides through the station on an endless loop. Stay for the ride.</p></div>
+<div class="train-scene" role="img" aria-label="Pixel-art Shinkansen train gliding through a Japanese station in a seamless animation"><div class="train-sky"></div><div class="train-sign">のぞみ 109 · 新大阪 <small>SHINKANSEN / N700S SERIES</small></div><div class="train-pole"></div><div class="train-runner"><div class="train-car"><i class="train-window w1"></i><i class="train-window w2"></i><i class="train-window w3"></i><i class="train-window w4"></i><i class="train-door"></i><i class="train-nose"></i></div></div><div class="train-barrier"></div><div class="train-track"></div><span class="train-speed">N700S · 300 KM/H</span></div><div class="train-caption"><span>のぞみ / NOZOMI</span><span>AN ENDLESS PLATFORM MOMENT ↗</span><span>TOKYO → OSAKA</span></div></section>
+\n<section class="section wrap" id="experiments"><div class="section-head"><div><div class="section-index">01 / Interaction experiments</div><h2>Touch something.<br>See what happens.</h2></div><p>These are not mockups. Every little control below has a job. Try them, change state, drag things around. That's the whole point.</p></div>
 <div class="lab">
 <article class="exp w7"><div class="meta"><span><b>EX / 01</b> · Magnetic response</span><span>Pointer interaction</span></div><h3>Come a little closer.</h3><p>The button leans toward your pointer. On touch devices it stays a normal, tappable button.</p><div class="demo"><button class="btn" id="magneticDemo">Pull me in ↗</button><span class="tiny muted">Move your cursor nearby</span></div></article>
 <article class="exp w5"><div class="meta"><span><b>EX / 02</b> · 3D tilt</span><span>Hover / pointer</span></div><h3>A card with depth.</h3><p>Move over the card and watch its perspective shift.</p><div class="demo"><div class="tilt-card" id="tiltCard" tabindex="0"><span>Perspective / 01</span><strong>Depth is a feeling.</strong><small>rotateX · rotateY · translateZ</small></div></div></article>
