@@ -1,33 +1,32 @@
-# Foodwood
+# MOTION/PLAY — Interactive Interface Lab
 
-A single-page Italian editorial restaurant experience built with semantic HTML, CSS and vanilla JavaScript.
+A standalone playground for experimenting with interface motion, transitions and hands-on UI patterns. This repository is intentionally a test site, not a restaurant or commerce demo.
+
+## Experiments
+
+- Magnetic pointer response (with touch-safe fallback)
+- 3D tilt card
+- Animated number counter
+- In-place animated tabs
+- Expand / collapse accordion
+- Drag-to-reorder chips, with keyboard arrow-key support
+- Live accent palette, motion intensity and light/dark controls
+- Reset control for the experiments
+
+## Motion system
+
+- GSAP 3.14.2 powers hero reveals, scroll-triggered section reveals, the progress indicator, counter, magnetic button, tilt card and continuous hero motion.
+- ScrollTrigger is synchronized with Lenis.
+- Lenis 1.3.30 manages page scrolling.
+- The orbital sculpture loops continuously in the hero; the editorial ticker has a separate continuous loop.
+- The hero loop pauses when it leaves the viewport and when the document is hidden.
+- The reduced-motion preference and the manual Motion toggle provide static / paused behavior.
+- A CSS motion fallback remains when the animation libraries fail to load.
 
 ## Run locally
 
-Open `index.html` in a browser or serve the repository with any static file server. No build step or framework is required.
+Open `index.html` in a browser or serve the repository with any static file server. No build step is required. GSAP and Lenis are loaded from jsDelivr; Google Fonts are loaded from Google Fonts.
 
-## Website
+## Notes
 
-- Italian editorial direction inspired by the supplied Kairyu restaurant reference: parchment surfaces, tomato red, trattoria green, oversized serif typography and a photo-led hero.
-- A continuously orbiting pizza-slice illustration and moving food ticker, with reduced-motion fallbacks.
-- Photo-led hero and a clear menu-first path.
-- Visit/about section, nine menu items, a food story section and a final ordering call to action.
-- Responsive navigation, category filters and menu search.
-- Cart quantity controls and checkout form.
-- Checkout prepares an order summary and opens WhatsApp for **+91 90052 65561**. The customer must press Send in WhatsApp.
-- Orders are stored in the current browser's local storage under `foodwood_orders`. This is local demo storage, not a shared production order database.
-- COD and UPI are recorded as payment preferences only. No payment is processed or verified.
-- Uses Lenis for primary-page smooth scrolling and GSAP + ScrollTrigger for entrance and scroll-reveal motion. A continuous pizza-slice orbit and editorial ticker run in standard-motion mode; both become static when `prefers-reduced-motion` is enabled.
-- Motion libraries are loaded from jsDelivr CDN; if they fail to load, core content, navigation, menu, cart and checkout remain usable.
-
-## Menu
-
-Margherita ₹199, Farmhouse ₹279, Paneer Tikka ₹299, Double Cheese ₹259, Garlic Bread ₹119, Choco Lava ₹99, Cold Coffee ₹109, Classic Fries ₹89 and Garden Fresh ₹249.
-
-## Photography
-
-The images are illustrative stand-ins, not verified photographs of Foodwood's actual dishes or kitchen. Replace them with the restaurant's own properly licensed photography before launch. Photography credits and source links are shown in the footer.
-
-## Before production
-
-Verify all prices, descriptions, availability, location, opening hours and delivery coverage. Add a secure server-side order database, owner authentication, validated payment integration and appropriate WhatsApp Business integration before relying on this as a live ordering system.
+This is an experimental playground. Controls are local to the current page session; there is no backend, analytics, account system, order flow or data persistence.
