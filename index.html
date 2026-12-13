@@ -733,8 +733,76 @@ body[data-mood] .site-header{border-bottom-color:rgba(41,26,25,.12)}
   .food-image:after{display:none}
 }
 
+
+/* PIXELFORGE 2.4 — approved Foodwood direction: playful pizzeria / pinned story / halftone */
+:root{--mood-wash:#f4ead9;--mood-surface:#fffaf0;--motion-spring:cubic-bezier(.18,.9,.25,1.22)}
+body:before{opacity:.16;background-image:radial-gradient(circle,rgba(44,39,28,.5) 1px,transparent 1.45px);background-size:7px 7px;mix-blend-mode:multiply}
+body:after{content:"";position:fixed;inset:0;z-index:79;pointer-events:none;opacity:.12;background:repeating-linear-gradient(135deg,transparent 0 19px,rgba(217,74,49,.13) 20px 21px,transparent 22px 42px);mask-image:linear-gradient(90deg,black,transparent 38%,transparent 68%,black)}
+.hero-story-stage{position:relative;min-height:165vh;padding-top:1px}
+.hero-poster{position:sticky;top:92px;min-height:min(690px,calc(100vh - 116px));height:min(690px,calc(100vh - 116px));padding-top:28px;padding-bottom:28px;transform-origin:center top;will-change:transform}
+.poster-copy{transition:transform .18s linear;will-change:transform}
+.poster-visual{position:relative;overflow:hidden;border:2px solid #fff7e9}
+.poster-visual:before{content:"";position:absolute;inset:12px;z-index:2;border:1px solid rgba(255,248,228,.45);border-radius:26px;pointer-events:none}
+.hero-ribbon{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.hero-ribbon svg{position:absolute;inset:-5%;width:110%;height:110%;overflow:visible}
+.hero-ribbon path{fill:none;stroke:#f3c95d;stroke-width:3;stroke-linecap:round;stroke-dasharray:18 22;opacity:.86;animation:ribbon-flow 13s linear infinite}
+.hero-ribbon path:nth-child(2){stroke:#fff4d9;stroke-width:1.7;stroke-dasharray:5 18;animation-duration:19s;animation-direction:reverse;opacity:.75}
+.hero-ribbon path:nth-child(3){stroke:#d94a31;stroke-width:2.2;stroke-dasharray:2 24;animation-duration:16s;opacity:.9}
+.orbit-chip{position:absolute;z-index:4;padding:8px 11px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(255,250,235,.9);color:#263e2d;font-size:8px;font-weight:900;letter-spacing:.13em;box-shadow:0 8px 20px rgba(22,18,12,.14);backdrop-filter:blur(8px);animation:ingredient-drift 5s ease-in-out infinite}
+.orbit-basil{top:29%;left:9%}
+.orbit-tomato{top:48%;right:8%;animation-delay:-1.7s}
+.orbit-cheese{top:68%;left:17%;animation-delay:-3.2s}
+.visual-stamp{animation:stamp-wiggle 7s ease-in-out infinite}
+.menu-section{background:var(--mood-wash)}
+body[data-mood="classic"]{--mood-wash:#f4e4d3;--mood-surface:#fff8ed}
+body[data-mood="veggie"]{--mood-wash:#e6eddd;--mood-surface:#fbfff5}
+body[data-mood="sides"]{--mood-wash:#f3ebd1;--mood-surface:#fffdf2}
+body[data-mood="drinks"]{--mood-wash:#dfeae8;--mood-surface:#f8fffd}
+body[data-mood] .menu-section{background:var(--mood-wash)}
+.menu-mood{border:0;border-radius:25px;background:rgba(255,255,255,.23);padding:28px 24px 34px}
+.menu-mood[data-mood="classic"]{background:rgba(223,75,50,.055)}
+.menu-mood[data-mood="veggie"]{background:rgba(49,93,59,.055)}
+.menu-mood[data-mood="sides"]{background:rgba(194,150,48,.075)}
+.menu-mood[data-mood="drinks"]{background:rgba(66,101,107,.065)}
+.food-card{transform-origin:center bottom;transition:transform .38s var(--motion-spring),box-shadow .32s,border-color .25s}
+.food-card:hover{transform:translateY(-9px) rotate(-.5deg);box-shadow:0 22px 44px rgba(45,37,24,.15)}
+.food-card:nth-child(even):hover{transform:translateY(-9px) rotate(.5deg)}
+.button-primary,.button-secondary,.cart-button,.filter,.add-btn,.admin-toggle,.mobile-cart-dock{transition-timing-function:var(--motion-spring)}
+.button-primary:hover,.button-secondary:hover,.cart-button:hover,.admin-toggle:hover{transform:translateY(-4px) scale(1.025)}
+.button-primary:active,.button-secondary:active,.cart-button:active,.filter:active,.add-btn:active{transform:scale(.94) rotate(-1deg)}
+.filter.active{box-shadow:0 7px 0 rgba(38,62,45,.12);transform:translateY(-2px)}
+.add-btn.is-added{animation:added-bounce .45s var(--motion-spring)}
+.cart-count.bump{animation:number-pop .42s var(--motion-spring)}
+.reveal-ready{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .7s ease,transform .8s var(--motion-spring)}
+.reveal-ready.is-visible{opacity:1;transform:none}
+@keyframes ribbon-flow{to{stroke-dashoffset:-400}}
+@keyframes ingredient-drift{0%,100%{transform:translate3d(0,0,0) rotate(-4deg)}50%{transform:translate3d(0,-13px,0) rotate(4deg)}}
+@keyframes stamp-wiggle{0%,100%{transform:rotate(8deg)}50%{transform:rotate(13deg) translateY(-4px)}}
+@keyframes added-bounce{0%{transform:scale(.9)}55%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media(max-width:900px){
+ .hero-story-stage{min-height:145vh}
+ .hero-poster{top:82px;height:auto;min-height:calc(100vh - 102px);padding-top:20px;padding-bottom:20px}
+ .poster-visual{height:clamp(360px,55vh,480px)}
+}
+@media(max-width:650px){
+ .hero-story-stage{min-height:0;padding:0}
+ .hero-poster{position:relative;top:auto;height:auto;min-height:0;padding-top:37px;padding-bottom:30px;will-change:auto}
+ .poster-visual{height:clamp(290px,78vw,390px)}
+ .hero-ribbon path{stroke-width:2}
+ .orbit-chip{font-size:7px;padding:7px 8px}
+ .orbit-basil{top:23%;left:5%}.orbit-tomato{top:45%;right:4%}.orbit-cheese{top:72%;left:9%}
+ .menu-mood{padding:20px 13px 18px}
+ body:after{opacity:.07}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-poster{position:relative;top:auto;height:auto;min-height:0;will-change:auto}
+ .hero-story-stage{min-height:0}
+ .hero-ribbon path,.orbit-chip,.visual-stamp{animation:none!important}
+ .reveal-ready{opacity:1;transform:none;transition:none}
+}
+
 </style>
-<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css">
+
 </head>
 <body>
 <div class="announcement"><span class="dot" aria-hidden="true"></span> GOOD FOOD, GOOD MOOD <span aria-hidden="true">·</span> <b>DEMO STORE</b> <span aria-hidden="true">·</span> ORDER ON WHATSAPP</div>
@@ -747,7 +815,7 @@ body[data-mood] .site-header{border-bottom-color:rgba(41,26,25,.12)}
   <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
 </header>
 <main id="home">
-  <section class="hero wrap hero-poster" aria-labelledby="hero-title">
+  <div class="hero-story-stage" id="heroStoryStage"><section class="hero wrap hero-poster" aria-labelledby="hero-title">
     <div class="hero-copy poster-copy">
       <div class="eyebrow hero-kicker"><span class="eyebrow-mark"></span> HOT OUT OF THE OVEN</div>
       <h1 id="hero-title">GOOD<br>MOOD.<br><em>GREAT PIZZA.</em></h1>
@@ -760,12 +828,13 @@ body[data-mood] .site-header{border-bottom-color:rgba(41,26,25,.12)}
     </div>
     <div class="hero-visual poster-visual">
       <img class="hero-image" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1400&q=88" alt="Freshly baked pizza with colourful toppings and melted cheese" fetchpriority="high">
+      <div class="hero-ribbon" aria-hidden="true"><svg viewBox="0 0 900 600" preserveAspectRatio="none"><path d="M-40 430 C150 250 250 570 440 360 S700 190 940 330"/><path d="M-50 475 C150 295 260 610 460 405 S710 235 950 375"/><path d="M-40 385 C160 205 245 525 420 315 S700 145 940 285"/></svg><span class="orbit-chip orbit-basil">BASIL / 01</span><span class="orbit-chip orbit-tomato">TOMATO / 02</span><span class="orbit-chip orbit-cheese">MOZZARELLA / 03</span></div>
       <div class="visual-topline"><span>FOODWOOD / PIZZA CLUB</span><span>FRESH FROM THE OVEN</span></div>
       <div class="visual-stamp">GOOD MOOD <b>♥</b> GOOD FOOD</div>
       <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="visual-caption"><div><small>THE MAIN EVENT</small><strong>One more slice.</strong></div><div class="visual-price"><small>STARTING FROM</small><b>₹199</b><span>Good things begin here</span></div></div>
     </div>
-  </section>
+  </section></div>
   <section class="fresh-strip wrap poster-strip" aria-label="How Foodwood works">
     <div class="fresh-item"><span class="fresh-number">01</span><span><b>Choose your craving</b><small>Classics, veggie favourites and more</small></span></div>
     <div class="fresh-item"><span class="fresh-number">02</span><span><b>Make it a whole meal</b><small>Add sides and something cold</small></span></div>
@@ -829,9 +898,6 @@ body[data-mood] .site-header{border-bottom-color:rgba(41,26,25,.12)}
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
 <script>
 const OWNER_WHATSAPP='919005265561';
 const products=[
@@ -1014,54 +1080,60 @@ document.addEventListener('keydown',function(event){
  else if(!event.shiftKey&&(document.activeElement===last||!dialog.contains(document.activeElement))){event.preventDefault();first.focus()}
 });
 renderMenu();renderCart();renderOrders();
+
 function scrollToSection(target){
  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(window.foodwoodLenis&&!reduceMotion)window.foodwoodLenis.scrollTo(target,{offset:-78,duration:.85});
- else document.querySelector(target)?.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});
+ document.querySelector(target)?.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});
 }
-function pausePageScroll(){if(window.foodwoodLenis)window.foodwoodLenis.stop()}
-function resumePageScroll(){if(window.foodwoodLenis)window.foodwoodLenis.start()}
+function pausePageScroll(){}
+function resumePageScroll(){}
 function initFoodwoodMotion(){
  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(!window.gsap||!window.ScrollTrigger){
-  window.addEventListener('scroll',function(){const bar=document.getElementById('scrollProgressBar');if(bar){const max=document.documentElement.scrollHeight-window.innerHeight;bar.style.transform='scaleX('+(max>0?window.scrollY/max:0)+')'}},{passive:true});
-  return;
+ const progress=document.getElementById('scrollProgressBar');
+ const stage=document.getElementById('heroStoryStage');
+ const hero=document.querySelector('.hero-poster');
+ const copy=document.querySelector('.poster-copy');
+ let ticking=false;
+ function updateScroll(){
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  if(progress)progress.style.transform='scaleX('+(max>0?window.scrollY/max:0)+')';
+  if(stage&&hero&&!reduceMotion&&window.innerWidth>650){
+   const rect=stage.getBoundingClientRect();
+   const span=Math.max(1,stage.offsetHeight-window.innerHeight);
+   const p=Math.max(0,Math.min(1,-rect.top/span));
+   hero.style.setProperty('--story-progress',p);
+   hero.style.transform='scale('+(1-.035*p)+') translateY('+(p*-10)+'px)';
+   if(copy)copy.style.transform='translate3d(0,'+(-18*p)+'px,0)';
+   hero.style.opacity=String(1-.08*p);
+  }
+  ticking=false;
  }
- gsap.registerPlugin(ScrollTrigger);
- if(window.Lenis&&!reduceMotion){
-  const lenis=new Lenis({autoRaf:false,anchors:true,smoothWheel:true,syncTouch:false,lerp:.09});
-  lenis.on('scroll',function(data){
-   ScrollTrigger.update();
-   const bar=document.getElementById('scrollProgressBar');if(bar)bar.style.transform='scaleX('+data.progress+')';
+ function onScroll(){if(!ticking){requestAnimationFrame(updateScroll);ticking=true}}
+ window.addEventListener('scroll',onScroll,{passive:true});
+ window.addEventListener('resize',updateScroll,{passive:true});
+ updateScroll();
+ if(!reduceMotion&&'IntersectionObserver'in window){
+  const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}
+  }),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+  document.querySelectorAll('.fresh-item,.why-item,.section-intro,.menu-tools,.admin-top').forEach(el=>{
+   el.classList.add('reveal-ready');revealObserver.observe(el);
   });
-  gsap.ticker.add(function(time){lenis.raf(time*1000)});
-  gsap.ticker.lagSmoothing(0);window.foodwoodLenis=lenis;
- }else{
-  window.addEventListener('scroll',function(){const bar=document.getElementById('scrollProgressBar');if(bar){const max=document.documentElement.scrollHeight-window.innerHeight;bar.style.transform='scaleX('+(max>0?window.scrollY/max:0)+')'}},{passive:true});
  }
- if(reduceMotion)return;
- const intro=gsap.timeline({defaults:{ease:'power3.out'}});
- intro.from('.hero-kicker',{y:14,autoAlpha:0,duration:.45})
-  .from('#hero-title',{y:34,autoAlpha:0,duration:.65},'-.14')
-  .from('.hero-description',{y:15,autoAlpha:0,duration:.45},'-.32')
-  .from('.hero-actions',{y:13,autoAlpha:0,duration:.42},'-.27')
-  .from('.poster-visual',{y:22,autoAlpha:0,duration:.7},'-.55');
- gsap.from('.fresh-item',{y:14,autoAlpha:0,stagger:.08,duration:.45,ease:'power2.out',scrollTrigger:{trigger:'.poster-strip',start:'top 90%',once:true}});
- gsap.utils.toArray('.why-item').forEach(function(item,index){
-  gsap.from(item,{y:18,autoAlpha:0,duration:.48,delay:index*.06,ease:'power2.out',scrollTrigger:{trigger:item,start:'top 88%',once:true}});
- });
- window.foodwoodMenuMotionTweens=[];
  window.foodwoodRefreshMotion=function(){
-  window.foodwoodMenuMotionTweens.forEach(function(tween){if(tween.scrollTrigger)tween.scrollTrigger.kill();tween.kill()});
-  window.foodwoodMenuMotionTweens=[];
-  gsap.utils.toArray('.menu-mood').forEach(function(section){
-   const heading=section.querySelector('.mood-head');const cards=section.querySelectorAll('.food-card');
-   if(heading)window.foodwoodMenuMotionTweens.push(gsap.from(heading,{y:20,autoAlpha:0,duration:.5,ease:'power2.out',scrollTrigger:{trigger:section,start:'top 86%',once:true}}));
-   if(cards.length)window.foodwoodMenuMotionTweens.push(gsap.from(cards,{y:20,autoAlpha:0,stagger:.07,duration:.48,ease:'power2.out',scrollTrigger:{trigger:section,start:'top 80%',once:true}}));
+  if(reduceMotion)return;
+  document.querySelectorAll('.menu-mood .mood-head,.menu-mood .food-card').forEach(el=>{
+   if(el.dataset.revealBound)return;
+   el.dataset.revealBound='true';el.classList.add('reveal-ready');
+   if('IntersectionObserver'in window){
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+     if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}
+    }),{threshold:.08});
+    observer.observe(el);
+   }else el.classList.add('is-visible');
   });
-  ScrollTrigger.refresh();
  };
- window.foodwoodRefreshMotion();ScrollTrigger.refresh();
+ window.foodwoodRefreshMotion();
 }
 if(document.readyState==='complete')initFoodwoodMotion();else window.addEventListener('load',initFoodwoodMotion,{once:true});
 
