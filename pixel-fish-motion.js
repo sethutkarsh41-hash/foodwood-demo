@@ -19,17 +19,17 @@
   // Authored, fixed-grid koi silhouettes. Each character is one square mosaic tile.
   // The head faces right; the tail is a connected, forked caudal fin.
   const SPRITE = [
-    "...............f........",
-    "............fffbb.......",
-    ".........fffbbbbbbb.....",
-    "....ffffbbbbbbbbbbbb....",
-    "..fffbbbbbbbbbbbbbbbbbb..",
-    "ttfbbbbbbbbbbbbbbbbbbbbbh",
-    "..fffbbbbbbbbbbbbbbbbbb..",
-    "....ffffbbbbbbbbbbbb....",
-    ".........fffbbbbbbb.....",
-    "............fffbb.......",
-    "...............f........"
+    "...............f.........",
+    "............fffbb........",
+    ".........fffbbbbbbb......",
+    ".....tttffbbbbbbbbbbbb....",
+    "tttttffbbbbbbbbbbbbbbbbbb.",
+    "...ttfbbbbbbbbbbbbbbbbbbbh",
+    "tttttffbbbbbbbbbbbbbbbbbb.",
+    ".....tttffbbbbbbbbbbbb....",
+    ".........fffbbbbbbb......",
+    "............fffbb........",
+    "...............f........."
   ];
   const SPRITE_CELLS = [];
   for (let y=0;y<SPRITE.length;y++) {
@@ -146,7 +146,8 @@
       // Small regular cells with a visible paper gap reproduce the reference mosaic.
       const cell=(this.width<650?3.05:3.8)*fish.scale;
       c.save();c.translate(Math.round(x),Math.round(y));c.rotate(angle);
-      const left=-(SPRITE[0].length-1)*cell/2;
+      const spriteWidth=Math.max(...SPRITE.map(row=>row.length));
+      const left=-(spriteWidth-1)*cell/2;
       const top=-(SPRITE.length-1)*cell/2;
       const tailWave=Math.sin(this.time*3.4+fish.phase)*cell*.75;
       SPRITE_CELLS.forEach((tile)=>{
