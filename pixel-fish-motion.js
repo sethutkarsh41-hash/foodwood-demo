@@ -16,35 +16,29 @@
     {body:["#e5e1d6","#c9cbc5","#9fa6a2"],shadow:["#606968","#818987"],dark:"#333a3a",coral:["#d46a53","#e18d70"],gold:"#b9914c",tail:"#c96751"}
   ];
 
-  function makeCells() {
-    const cells = [];
-    // Long, rounded koi body. The head points along positive X.
-    for (let x = -8; x <= 9; x++) {
-      const nx = (x - .25) / 9.2;
-      const radius = 4.05 * Math.sqrt(Math.max(0, 1 - nx * nx));
-      for (let y = -5; y <= 5; y++) {
-        if (Math.abs(y) <= radius) cells.push({x,y,part:"body"});
-      }
+  // Authored, fixed-grid koi silhouettes. Each character is one square mosaic tile.
+  // The head faces right; the tail is a connected, forked caudal fin.
+  const SPRITE = [
+    "...............f.........",
+    "............fffbb........",
+    ".........fffbbbbbbb......",
+    ".....tttffbbbbbbbbbbbb....",
+    "tttttffbbbbbbbbbbbbbbbbbb.",
+    "...ttfbbbbbbbbbbbbbbbbbbbh",
+    "tttttffbbbbbbbbbbbbbbbbbb.",
+    ".....tttffbbbbbbbbbbbb....",
+    ".........fffbbbbbbb......",
+    "............fffbb........",
+    "...............f........."
+  ];
+  const SPRITE_CELLS = [];
+  for (let y=0;y<SPRITE.length;y++) {
+    for (let x=0;x<SPRITE[y].length;x++) {
+      const kind=SPRITE[y][x];
+      if(kind!==".") SPRITE_CELLS.push({x,y,kind});
     }
-    // Split, tapered tail with two visible lobes.
-    for (let x = -14; x <= -8; x++) {
-      const radius = (-8 - x) * .52 + .25;
-      const notch = x < -11 ? 1.05 + (-11 - x) * .17 : .15;
-      for (let y = -4; y <= 4; y++) {
-        if (Math.abs(y) <= radius && Math.abs(y) >= notch) cells.push({x,y,part:"tail"});
-        if (x === -8 && y === 0) cells.push({x,y,part:"body"});
-      }
-    }
-    // Dorsal and lower fins.
-    for (let x = -2; x <= 2; x++) {
-      cells.push({x,y:-5,part:"fin"});
-      cells.push({x,y:5,part:"fin"});
-    }
-    // Paired pectoral fins.
-    [[1,-5],[2,-6],[3,-6],[1,5],[2,6],[3,6]].forEach(([x,y])=>cells.push({x,y,part:"fin"}));
-    return cells;
   }
-  const CELLS = makeCells();
+
 
   class PondScene {
     constructor(host) {
@@ -149,48 +143,58 @@
     }
     drawFish(fish,x,y,angle,index){
       const c=this.ctx,p=fish.palette;
-      const cell=(this.width<650?3.45:4.25)*fish.scale;
-      c.save();c.translate(x,y);c.rotate(angle);
-      const sway=Math.sin(this.time*4.5+fish.phase);
-      CELLS.forEach((pixel)=>{
-        const seed=hash(pixel.x,pixel.y,fish.seed);
-        let fill;
-        if(pixel.part==="tail")fill=p.tail;
-        else if(pixel.part==="fin")fill=seed>.45?p.dark:p.shadow[0];
+      // Small regular cells with a visible paper gap reproduce the reference mosaic.
+      const cell=(this.width<650?3.05:3.8)*fish.scale;
+      c.save();c.translate(Math.round(x),Math.round(y));c.rotate(angle);
+      const spriteWidth=Math.max(...SPRITE.map(row=>row.length));
+      const left=-(spriteWidth-1)*cell/2;
+      const top=-(SPRITE.length-1)*cell/2;
+      const tailWave=Math.sin(this.time*3.4+fish.phase)*cell*.75;
+      SPRITE_CELLS.forEach((tile)=>{
+        const seed=hash(tile.x,tile.y,fish.seed);
+        let color;
+        if(tile.kind==="f") color=seed>.5?p.dark:p.shadow[0];
+        else if(tile.kind==="t") color=p.tail;
+        else if(tile.kind==="h") color=p.body[0];
         else {
-          const patchA=pixel.x>=-4&&pixel.x<=-1&&Math.abs(pixel.y)<=2.5;
-          const patchB=pixel.x>=4&&pixel.x<=7&&pixel.y<=1&&pixel.y>=-3;
-          const patchC=pixel.x>=-1&&pixel.x<=2&&pixel.y>=-1&&pixel.y<=2&&seed>.58;
-          if((patchA&&seed>.22)||(patchB&&seed>.28)||(patchC&&seed>.78))fill=p.coral[Math.floor(seed*10)%p.coral.length];
-          else if(Math.abs(pixel.y)<=1&&seed>.86)fill=p.dark;
-          else if(seed>.78)fill=p.shadow[Math.floor(seed*10)%p.shadow.length];
-          else fill=p.body[Math.floor(seed*10)%p.body.length];
+          // Deliberate broken saddle patches, not random speckles.
+          const coralBand=(tile.x>=7&&tile.x<=10&&tile.y>=3&&tile.y<=7)
+            ||(tile.x>=15&&tile.x<=18&&tile.y>=4&&tile.y<=6);
+          const darkSaddle=(tile.x>=11&&tile.x<=14&&tile.y>=2&&tile.y<=3)
+            ||(tile.x>=12&&tile.x<=15&&tile.y>=7&&tile.y<=8);
+          const paleFlash=(tile.x>=18&&tile.x<=20&&tile.y>=3&&tile.y<=7);
+          if(coralBand && seed>.18) color=p.coral[Math.floor(seed*10)%p.coral.length];
+          else if(darkSaddle && seed>.24) color=p.shadow[Math.floor(seed*10)%p.shadow.length];
+          else if(paleFlash && seed>.25) color=p.body[0];
+          else if(seed>.86) color=p.shadow[0];
+          else color=p.body[Math.floor(seed*10)%p.body.length];
         }
-        const tailFactor=pixel.part==="tail"?1:pixel.part==="fin"?.42:.12;
-        const wave=Math.sin(this.time*4.1+pixel.x*.48+fish.phase)*cell*.12;
-        const tailMove=pixel.part==="tail"?sway*cell*.85*tailFactor:0;
-        const px=pixel.x*cell+(pixel.part==="tail"?Math.cos(sway)*cell*.08:0);
-        const py=pixel.y*cell+wave+tailMove;
-        const size=cell*.84;
-        c.globalAlpha=pixel.part==="body"?.94:.82;
-        c.fillStyle=fill;c.fillRect(Math.round(px),Math.round(py),Math.ceil(size),Math.ceil(size));
-        c.globalAlpha=.13;c.strokeStyle="#5b5b52";c.lineWidth=.35;c.strokeRect(Math.round(px)+.25,Math.round(py)+.25,size-.5,size-.5);
-        if(seed>.69&&cell>=3.3){
-          c.globalAlpha=.16;c.fillStyle=pixel.part==="tail"?"#fff":"#50534e";
-          c.font=Math.max(2.2,cell*.47)+'px monospace';c.textAlign="center";c.textBaseline="middle";
-          c.fillText(seed>.86?"×":"·",px+size*.52,py+size*.52);
+        const px=left+tile.x*cell;
+        const tailOffset=tile.x<5?tailWave*(1-tile.x/6):0;
+        const py=top+tile.y*cell+tailOffset;
+        const gap=cell*.16;
+        const size=cell-gap;
+        c.globalAlpha=tile.kind==="b"?.96:.9;
+        c.fillStyle=color;
+        c.fillRect(Math.round(px),Math.round(py),Math.ceil(size),Math.ceil(size));
+        // Fine inset edge gives each square the same crisp, tactile treatment.
+        c.globalAlpha=.16;
+        c.strokeStyle="#555850";
+        c.lineWidth=.35;
+        c.strokeRect(Math.round(px)+.2,Math.round(py)+.2,size-.4,size-.4);
+        // Tiny highlight on selected tiles, still aligned to the same grid.
+        if(seed>.72){
+          c.globalAlpha=.13;
+          c.fillStyle="#fff";
+          c.fillRect(px+.45,py+.45,Math.max(.6,cell*.18),Math.max(.6,cell*.18));
         }
       });
-      // Two tiny top-view eyes, set wide near the blunt head.
-      c.globalAlpha=.82;c.fillStyle=p.dark;
-      c.fillRect(7.1*cell,-1.8*cell,Math.max(1.7,cell*.48),Math.max(1.7,cell*.48));
-      c.fillRect(7.1*cell,1.15*cell,Math.max(1.7,cell*.48),Math.max(1.7,cell*.48));
-      // Fine tail whisker pixels and drifting fragments.
-      c.globalAlpha=.24;c.fillStyle=p.tail;
-      for(let j=0;j<3;j++){
-        const yy=Math.sin(this.time*1.7+fish.phase+j)*cell*1.7;
-        c.fillRect(-15*cell-j*cell*1.6,yy,cell*.48,cell*.48);
-      }
+      // Two understated gill marks and a single dark eye at the head.
+      c.globalAlpha=.36;c.fillStyle=p.dark;
+      c.fillRect(left+20*cell,top+4*cell,cell*.55,cell*.55);
+      c.fillRect(left+20*cell,top+6*cell,cell*.55,cell*.55);
+      c.globalAlpha=.88;
+      c.fillRect(left+22*cell,top+5*cell,Math.max(1.3,cell*.42),Math.max(1.3,cell*.42));
       c.restore();
     }
     drawWake(fish,x,y,angle,index){
