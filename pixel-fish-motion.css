@@ -13,11 +13,9 @@
   height: 100%;
   pointer-events: none;
 }
-.pixel-fish-host > :not(.pixel-fish-canvas) {
-  position: relative;
-  z-index: 1;
-}
-.pixel-fish-host .pixel-fish-content {
+.pixel-fish-host > .pixel-fish-content,
+.pixel-fish-host > .hero-copy,
+.pixel-fish-host > .stage {
   position: relative;
   z-index: 1;
 }
