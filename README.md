@@ -34,3 +34,8 @@ Open `index.html` in a browser or serve the repository with any static file serv
 ## Notes
 
 This is an experimental playground. Controls are local to the current page session; there is no backend, analytics, account system, order flow or data persistence.
+
+
+## Deployment
+
+The site is configured to deploy from the `main` branch to GitHub Pages using `.github/workflows/deploy-pages.yml`. The workflow enables Pages automatically before publishing the repository root.
