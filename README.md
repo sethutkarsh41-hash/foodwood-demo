@@ -13,6 +13,10 @@ A standalone playground for experimenting with interface motion, transitions and
 - Live accent palette, motion intensity and light/dark controls
 - Reset control for the experiments
 
+## Pixel fish motion study
+
+A standalone preview is available at `pixel-fish-preview.html`. The reusable canvas layer is in `pixel-fish-motion.js` and `pixel-fish-motion.css`; integration steps are in `PIXEL-FISH-INTEGRATION.md`.
+
 ## Motion system
 
 - GSAP 3.14.2 powers hero reveals, scroll-triggered section reveals, the progress indicator, counter, magnetic button, tilt card and continuous hero motion.
