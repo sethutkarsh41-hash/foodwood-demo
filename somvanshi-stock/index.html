@@ -1600,6 +1600,13 @@ body,button,input,select,textarea,
   .tabs button{gap:5px!important;padding:12px 2px!important}
   .tabs button .deva-tab{font-size:clamp(16px,4.5vw,20px)!important}
 }
+
+/* TYPE CONSISTENCY — match the English face used by the stat labels */
+:root{--english-face:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+html[lang="en"] body,
+html[lang="en"] body :where(h1,h2,h3,h4,p,span,strong,b,small,label,a,button,input,select,textarea,option,summary,li,dt,dd,th,td,figcaption){
+  font-family:var(--english-face)!important;
+}
 </style>
 </head>
 <body>
