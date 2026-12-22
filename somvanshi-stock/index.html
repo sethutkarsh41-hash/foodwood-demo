@@ -556,10 +556,24 @@ dialog{border:1px solid var(--line2);border-radius:2px;background:var(--panel);c
 @media(max-width:620px){.mobile-dock{position:relative;left:auto;bottom:auto;transform:none;width:100%;max-width:none;min-height:54px;margin:15px 0 12px;padding:3px;border-radius:2px}.mobile-dock a{min-height:44px;gap:6px;font-size:8px;letter-spacing:.07em;border-radius:1px}footer{padding-bottom:22px}}
 @media print{.mobile-dock{display:none!important}}
 
+
+/* SHELL-style in-page tab system */
+.tabs{position:relative;display:flex;gap:0;overflow:auto;padding:0;margin:0 0 18px;background:#191a1c;border:1px solid var(--line);border-radius:2px;width:max-content;max-width:100%;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs-indicator{position:absolute;z-index:0;top:3px;bottom:3px;left:3px;width:0;background:#f0f0ed;pointer-events:none}
+.tabs button{position:relative;z-index:1;flex:1 0 auto;border:0;border-right:1px solid var(--line);background:transparent;color:#a7a8a6;border-radius:0;padding:12px 19px;font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transition:background .22s ease,color .22s ease,border-color .22s ease}
+.tabs button:last-child{border-right:0}.tabs button:hover{color:#fff;background:#292a2c}
+.tabs button.active{background:transparent;color:#111;border-color:transparent;font-weight:800;box-shadow:none}
+.tab-icon{display:inline-block;margin-right:6px;transition:transform .3s}.tabs button.active .tab-icon{transform:rotate(180deg) scale(1.12)}
+.page{display:none}.page.active{display:block;animation:pageEnter .16s ease}
+@keyframes pageEnter{from{opacity:.55}to{opacity:1}}
+@media(max-width:760px){.tabs{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.tabs button{padding:11px 4px;font-size:8px;letter-spacing:.035em}}
+@media(prefers-reduced-motion:reduce){.tabs-indicator,.tab-icon{transition:none!important}.page.active{animation:none!important}}
+
 </style>
 </head>
 <body>
-<a class="skip-link" href="#workspace">Skip to stock desk</a>
+<a class="skip-link" href="#stockTabs">Skip to stock desk</a>
 <div class="wrap">
 <header><a class="brand" href="./" aria-label="Somvanshi Stock home"><img src="../assets/somvanshi-mark.jpg" alt="Somvanshi farmer logo"><span><span class="brand-name">SOMVANSHI STOCK</span><span class="brand-sub">FERTILISER · SEED · INVENTORY</span></span></a><div class="header-right"><span class="status">LOCAL · THIS DEVICE</span><button class="btn small" id="backupTop">BACKUP</button></div></header>
 <main>
@@ -614,14 +628,17 @@ dialog{border:1px solid var(--line2);border-radius:2px;background:var(--panel);c
 <div class="stat"><div class="stat-label">Units in stock</div><div class="stat-value" id="statUnits">0</div><div class="stat-foot">Across all products</div></div>
 <div class="stat"><div class="stat-label">Low stock</div><div class="stat-value" id="statLow">0</div><div class="stat-foot">At or below reorder level</div></div><div class="stat"><div class="stat-label">Retail stock value</div><div class="stat-value" id="statValue">₹0</div><div class="stat-foot">Current quantity × selling price</div></div>
 </section>
-<nav class="mobile-dock" aria-label="Quick navigation">
-  <a href="#productDesk" class="dock-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M8 8h2v2H8zM14 8h2v2h-2zM8 14h2v2H8zM14 14h2v2h-2z"/></svg><span>Scan</span></a>
-  <a href="#stockPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>Stock</span></a>
-  <a href="#historyTools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span>History</span></a>
+<nav class="tabs" id="stockTabs" aria-label="Main navigation">
+<span class="tabs-indicator" id="tabsIndicator" aria-hidden="true"></span>
+<button class="active" type="button" data-page="scan"><span class="tab-icon">↗</span>Scan</button>
+<button type="button" data-page="stock"><span class="tab-icon">▦</span>Stock</button>
+<button type="button" data-page="records"><span class="tab-icon">⌁</span>Records</button>
+<button type="button" data-page="tools"><span class="tab-icon">↶</span>Tools</button>
 </nav>
 
-<section class="workspace" id="workspace">
-<div class="panel" id="productDesk">
+
+
+<section class="page active" id="page-scan"><div class="panel" id="productDesk">
 <div class="panel-head"><div><div class="panel-title">Product desk</div><div class="panel-kicker">SCAN, REGISTER OR UPDATE A PRODUCT</div></div><span class="eyebrow">01 / LOOKUP</span></div>
 <div class="panel-body">
 <div class="scan-box"><div class="scan-top"><div><div class="scan-title">Find a saved product</div><div class="scan-hint">Use the camera, a handheld QR scanner, or type the code.</div></div><div class="scan-actions"><button class="btn primary" id="startScan"><span class="scan-pulse" aria-hidden="true"></span>Scan QR</button><button class="btn" id="stopScan" disabled>Stop</button></div></div><div id="reader" class="hidden"></div>
@@ -640,16 +657,13 @@ dialog{border:1px solid var(--line2);border-radius:2px;background:var(--panel);c
 <div class="field full"><label for="pCode">QR / product code</label><input id="pCode" type="text" autocomplete="off" placeholder="Scan a QR first, or leave blank to generate"></div>
 </div><div class="form-actions"><button class="btn primary" type="submit">Save product & QR</button><button class="btn" type="reset" id="resetForm">Clear form</button></div></form></div>
 </div>
-</div>
-<aside class="panel" id="stockPanel"><div class="panel-head"><div><div class="panel-title">Inventory register</div><div class="panel-kicker">ALL PRODUCTS · LIVE LOCAL REGISTER</div></div><span class="eyebrow">02 / STOCK</span></div><div class="panel-body">
+</div></section>
+<section class="page" id="page-stock"><aside class="panel" id="stockPanel"><div class="panel-head"><div><div class="panel-title">Inventory register</div><div class="panel-kicker">ALL PRODUCTS · LIVE LOCAL REGISTER</div></div><span class="eyebrow">02 / STOCK</span></div><div class="panel-body">
 <div class="searchbar"><input id="searchProducts" type="search" placeholder="Search product, QR code or category…"><select id="filterCategory" aria-label="Filter by category"><option value="">All categories</option><option>Fertiliser</option><option>Seed</option><option>Pesticide</option><option>Other</option></select><button class="btn" id="clearSearch" aria-label="Clear search">×</button></div>
 <div class="product-list" id="productList"><div class="empty"><b>Your register is empty.</b>Scan a product QR and save its details to start.</div></div>
-</div></aside>
-</section>
-<section class="lower" id="historyTools">
-<div class="panel"><div class="panel-head"><div><div class="panel-title">Recent lookups</div><div class="panel-kicker">LAST SCANNED PRODUCTS</div></div><span class="eyebrow">03 / HISTORY</span></div><div class="panel-body"><div class="recent-list" id="recentList"><p class="note">Scanned products will appear here.</p></div></div></div>
-<div class="panel"><div class="panel-head"><div><div class="panel-title">Data & backup</div><div class="panel-kicker">KEEP YOUR STOCK RECORD SAFE</div></div><span class="eyebrow">04 / TOOLS</span></div><div class="panel-body"><p class="note" style="margin-bottom:13px">Records are saved in this browser on this device. Export a backup regularly, especially before changing phones or clearing browser data.</p><div class="tools-row"><button class="btn primary" id="exportBackup">↓ Export backup</button><button class="btn" id="importBackup">↑ Import backup</button><input type="file" id="backupFile" accept="application/json,.json" class="hidden"></div><p class="note" style="margin-top:13px">For multiple employees or phones to share one live stock list, this local version will need a shared database and employee access.</p></div></div>
-</section>
+</div></aside></section>
+<section class="page" id="page-records"><div class="panel"><div class="panel-head"><div><div class="panel-title">Recent lookups</div><div class="panel-kicker">LAST SCANNED PRODUCTS</div></div><span class="eyebrow">03 / HISTORY</span></div><div class="panel-body"><div class="recent-list" id="recentList"><p class="note">Scanned products will appear here.</p></div></div></div></section>
+<section class="page" id="page-tools"><div class="panel"><div class="panel-head"><div><div class="panel-title">Data & backup</div><div class="panel-kicker">KEEP YOUR STOCK RECORD SAFE</div></div><span class="eyebrow">04 / TOOLS</span></div><div class="panel-body"><p class="note" style="margin-bottom:13px">Records are saved in this browser on this device. Export a backup regularly, especially before changing phones or clearing browser data.</p><div class="tools-row"><button class="btn primary" id="exportBackup">↓ Export backup</button><button class="btn" id="importBackup">↑ Import backup</button><input type="file" id="backupFile" accept="application/json,.json" class="hidden"></div><p class="note" style="margin-top:13px">For multiple employees or phones to share one live stock list, this local version will need a shared database and employee access.</p></div></div></section>
 </main>
 <footer><span>SOMVANSHI STOCK · SAIDPUR</span><span class="foot-right">BUILT FOR THE SHOP FLOOR · FERTILISER & SEED</span></footer>
 </div>
@@ -662,6 +676,29 @@ dialog{border:1px solid var(--line2);border-radius:2px;background:var(--panel);c
 (()=>{'use strict';
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(window.gsap&&!reducedMotion){gsap.fromTo('.hero-farm',{opacity:0,y:8,filter:'blur(3px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.24,ease:'power2.out',clearProps:'all'});}
+
+function setStockPage(name){
+ const buttons=Array.from(document.querySelectorAll('#stockTabs button[data-page]'));
+ const index=buttons.findIndex(b=>b.dataset.page===name);if(index<0)return;
+ buttons.forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));
+ moveStockTab();
+ const page=document.getElementById('page-'+name);
+ if(window.gsap&&!reducedMotion&&page){gsap.killTweensOf(page);gsap.fromTo(page,{x:index>=stockLastTab?12:-12,autoAlpha:0},{x:0,autoAlpha:1,duration:.22,ease:'power2.out',clearProps:'all'});}
+ stockLastTab=index;
+}
+const stockTabs=document.getElementById('stockTabs'),stockTabIndicator=document.getElementById('tabsIndicator');
+let stockLastTab=0;
+function moveStockTab(){
+ if(!stockTabs||!stockTabIndicator)return;
+ const active=stockTabs.querySelector('button.active');if(!active)return;
+ if(window.gsap&&!reducedMotion){gsap.to(stockTabIndicator,{x:active.offsetLeft,width:active.offsetWidth,duration:.32,ease:'power3.out',overwrite:true});}
+ else{stockTabIndicator.style.width=active.offsetWidth+'px';stockTabIndicator.style.transform='translateX('+active.offsetLeft+'px)';}
+}
+stockTabs?.addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)setStockPage(b.dataset.page)});
+window.addEventListener('resize',moveStockTab);
+requestAnimationFrame(moveStockTab);
+
 const farmScene=document.getElementById('farmScene');
 let farmLoop=null,farmVisible=false;
 if(farmScene&&window.gsap&&!reducedMotion){
@@ -744,7 +781,7 @@ function backup(){const blob=new Blob([JSON.stringify({app:'Somvanshi Stock',ver
 $('#exportBackup').addEventListener('click',backup);$('#backupTop').addEventListener('click',backup);$('#importBackup').addEventListener('click',()=>$('#backupFile').click());
 $('#backupFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(data.app!=='Somvanshi Stock'||!Array.isArray(data.products))throw Error('Invalid backup');if(!confirm('Import '+data.products.length+' products? This replaces the current product register on this device. Export a backup first if needed.'))return;products=data.products.filter(p=>p&&p.id&&p.name&&Number.isFinite(Number(p.price))&&Number.isFinite(Number(p.qty)));recent=Array.isArray(data.recent)?data.recent:[];persist();render();$('#lookupResult').classList.add('hidden');notify('Backup imported.');}catch(err){notify('Could not import this backup file.')}finally{e.target.value=''}});
 $('#resetForm').addEventListener('click',()=>setTimeout(()=>{$('#pLow').value=5},0));
-$('#heroScan').addEventListener('click',()=>$('#startScan').click());
+$('#heroScan').addEventListener('click',()=>{setStockPage('scan');$('#startScan').click()});
 window.addEventListener('pagehide',()=>{stopScan()});render();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 })();</script>
