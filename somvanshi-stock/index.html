@@ -2,13 +2,13 @@
 <html lang="en" data-type="software">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f7efe4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Somvanshi"><meta name="description" content="Somvanshi Stock — quick QR product lookup, pricing and stock control for fertiliser and seed inventory.">
+<meta name="theme-color" content="#1e3d32"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Somvanshi"><meta name="description" content="Somvanshi Stock — quick QR product lookup, pricing and stock control for fertiliser and seed inventory.">
 <meta name="site-kind" content="software"><meta name="page-type" content="software">
 <title>Somvanshi Stock · Product & Price Desk</title>
 <link rel="icon" href="../assets/somvanshi-mark.jpg" type="image/jpeg"><link rel="shortcut icon" href="../assets/somvanshi-mark.jpg" type="image/jpeg"><link rel="apple-touch-icon" sizes="128x128" href="../assets/somvanshi-mark.jpg">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://unpkg.com/lenis@1.3.32/dist/lenis.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light;
@@ -225,9 +225,116 @@ input,select{border:1px solid #e8dfd3!important;background:#fffefa!important;bor
 @media(max-width:620px){.wrap{width:calc(100% - 28px)}header{height:66px}.brand{gap:9px}.brand img{width:41px;height:41px}.brand-name{font-size:13px}.brand-sub{font-size:7px}.status{display:none}main{padding:15px 0 40px}.hero-farm{min-height:205px;padding:19px 16px;margin-bottom:12px;border-radius:15px}.farm-art{min-height:205px;width:155%;max-width:none;transform:translateX(-13%)}.farm-scene:after{background:linear-gradient(90deg,rgba(248,242,231,.98),rgba(248,242,231,.94) 42%,rgba(248,242,231,.64) 64%,rgba(248,242,231,.06))}.farm-copy{max-width:79%}.farm-copy h1{font-size:clamp(34px,9vw,43px);letter-spacing:-.075em;margin:11px 0 7px}.farm-copy p{font-size:11px;margin-bottom:13px}.farm-signature{right:10px;bottom:9px;font-size:6px;letter-spacing:.1em}.farm-motion-toggle{right:10px;top:10px;width:27px;height:27px}.quick-stats{gap:8px;margin-bottom:10px}.stat{min-height:94px;padding:13px;border-radius:12px}.stat-value{font-size:25px;margin-top:9px}.stat-label{font-size:9px}.stat-foot{font-size:9px}.panel{border-radius:14px}.panel-head{padding:15px 15px 12px}.panel-body{padding:14px 15px 16px}.panel-title{font-size:16px}.scan-box{padding:12px}.scan-top{align-items:flex-start;gap:10px;flex-direction:column}.scan-actions{width:100%}.scan-actions .btn{flex:1}.scan-manual{display:grid;grid-template-columns:minmax(0,1fr) auto}.searchbar{grid-template-columns:minmax(0,1fr) 105px 34px;gap:5px}.lower{grid-template-columns:1fr;gap:10px;margin-top:10px}.form-grid{gap:10px}.field label{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.farm-crop,.farm-cloud,.farm-sun-glow{animation:none!important;transform:none!important}.farm-motion-toggle{display:none}}
 
+
+/* SOMVANSHI FIELD SYSTEM · editorial dashboard */
+:root{color-scheme:light;--paper:#f1f0e8;--surface:#fffdf7;--surface-2:#e9eee5;--ink:#1d2a23;--brown:#234a3a;--brown-deep:#17372b;--clay:#a94f36;--muted:#718078;--line:#dfe4db;--line-strong:#cbd5c9;--green:#3d7451;--red:#a8493d;--amber:#99611f;--shadow:0 1px 2px rgba(21,44,33,.035),0 12px 32px rgba(21,44,33,.065);--shadow-hover:0 1px 2px rgba(21,44,33,.04),0 16px 38px rgba(21,44,33,.10);--sans:'Inter',ui-sans-serif,system-ui,sans-serif;--serif:'Manrope',ui-sans-serif,system-ui,sans-serif;--mono:'DM Mono',ui-monospace,monospace;--radius:21px}
+html{background:var(--paper);scroll-behavior:auto}
+body{color:var(--ink);font-family:var(--sans);font-size:14px;letter-spacing:-.012em;background:radial-gradient(ellipse at 100% 0%,rgba(128,155,115,.12),transparent 30%),radial-gradient(ellipse at 0% 75%,rgba(208,161,97,.09),transparent 34%),var(--paper)}
+.wrap{width:min(1420px,calc(100% - 64px))}
+header{height:78px;border-bottom:1px solid rgba(35,74,58,.14);gap:18px}
+.brand{gap:12px}.brand img{width:48px;height:48px;border-radius:15px;border:1px solid rgba(35,74,58,.12);box-shadow:0 3px 12px rgba(25,48,36,.10)}
+.brand-name{font:800 15px/1 var(--serif);letter-spacing:.055em;color:var(--ink)}.brand-sub{font:500 9px/1.45 var(--mono);letter-spacing:.105em;color:var(--muted);margin-top:5px}
+.header-right{gap:11px}.status{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:999px;background:#e5ede4;color:#315d43;font:500 9px var(--mono);letter-spacing:.08em}
+.status:before{width:7px;height:7px;background:#4d865d;box-shadow:none}
+.btn{min-height:42px;padding:0 15px;border-radius:11px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font:650 11px var(--sans);box-shadow:0 1px 2px rgba(25,48,36,.04);transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s cubic-bezier(.2,.8,.2,1),background .18s,border-color .18s,color .18s}
+.btn:hover:not(:disabled){transform:translateY(-1px);border-color:#9aac9b;box-shadow:0 6px 16px rgba(25,48,36,.10)}.btn:active:not(:disabled){transform:scale(.97)}
+.btn.primary{background:var(--brown);border-color:var(--brown);color:#fffdf7;box-shadow:0 4px 12px rgba(35,74,58,.18)}.btn.primary:hover:not(:disabled){background:var(--brown-deep);border-color:var(--brown-deep)}
+.btn.soft{background:#f1e6d0;border-color:#e6d7b8;color:#70512c}.btn.danger{background:#fbefeb;border-color:#ead2ca;color:var(--red)}.btn.small{min-height:34px;padding:0 11px;border-radius:9px;font-size:10px}
+main{padding:25px 0 55px}.eyebrow{font:600 9px var(--mono);letter-spacing:.15em;color:var(--clay);text-transform:uppercase}
+.hero-farm{min-height:320px;margin:0 0 17px;padding:34px 38px;border:0;border-radius:25px;background:#1e3d32;box-shadow:0 16px 42px rgba(20,50,36,.15)}
+.farm-scene{background:#244b3b}.farm-art{min-height:320px;image-rendering:pixelated}
+.farm-scene:after{background:linear-gradient(90deg,rgba(25,54,43,.99) 0%,rgba(25,54,43,.96) 31%,rgba(25,54,43,.72) 49%,rgba(25,54,43,.10) 77%,rgba(25,54,43,.02) 100%)}
+.farm-copy{max-width:620px}.farm-eyebrow{font:600 9px var(--mono);letter-spacing:.17em;color:#e4bd66}
+.farm-spark{width:7px;height:7px;background:#eab84d;box-shadow:0 0 0 4px rgba(234,184,77,.16);border-radius:1px}
+.farm-copy h1{max-width:600px;margin:17px 0 11px;color:#fff9ed;font:800 clamp(39px,5vw,65px)/.98 var(--serif);letter-spacing:-.075em}
+.farm-copy h1 span{color:#f1c66f}.farm-copy p{max-width:405px;margin:0 0 20px;color:#d7e0d6;font:450 13px/1.7 var(--sans);letter-spacing:0}
+.farm-cta{min-height:46px;padding:0 19px;border:0;border-radius:999px;background:#f0bd4d;color:#203b2f;font:750 11px var(--sans);box-shadow:0 5px 18px rgba(0,0,0,.13)}
+.farm-cta:hover:not(:disabled){background:#ffd16c;color:#203b2f}.farm-cta span{font-size:15px}
+.farm-signature{right:20px;bottom:16px;padding:8px 11px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(20,45,35,.45);color:#f5ead3;font:500 8px var(--mono);letter-spacing:.12em;text-shadow:none;backdrop-filter:blur(8px)}
+.farm-signature span{color:#f0c15c}
+.farm-motion-toggle{top:16px;right:16px;width:31px;height:31px;border:1px solid rgba(255,255,255,.24);border-radius:10px;background:rgba(21,46,36,.58);color:#fff8e9;backdrop-filter:blur(8px);font:600 11px var(--mono);transition:background .18s cubic-bezier(.2,.8,.2,1),transform .18s cubic-bezier(.2,.8,.2,1)}
+.farm-motion-toggle:hover{background:rgba(21,46,36,.85);transform:translateY(-1px)}
+.quick-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:0 0 15px}
+.stat{min-height:122px;padding:17px 18px 15px;border:1px solid rgba(40,66,49,.08);border-radius:18px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.stat:after{width:105px;height:105px;right:-34px;top:-39px;border-color:rgba(35,74,58,.10);box-shadow:0 0 0 12px rgba(35,74,58,.025),0 0 0 25px rgba(35,74,58,.018)}
+.stat:nth-child(1){background:#234a3a;border-color:#234a3a}.stat:nth-child(1) .stat-label,.stat:nth-child(1) .stat-foot{color:#c5d5c7}.stat:nth-child(1) .stat-value{color:#f2c76b}
+.stat:nth-child(2){background:#fffdf7}.stat:nth-child(2) .stat-value{color:#254a3a}
+.stat:nth-child(3){background:#f5eae1}.stat:nth-child(3) .stat-value{color:#a84c39}
+.stat:nth-child(4){background:#e5ece2}.stat:nth-child(4) .stat-value{color:#234a3a}
+.stat-label{font:550 9px var(--mono);letter-spacing:.12em;color:#78867c}.stat-value{font:800 clamp(25px,2.7vw,32px)/1.12 var(--serif);letter-spacing:-.065em;margin-top:12px;color:var(--ink)}.stat-foot{font:450 10px/1.45 var(--sans);color:#879289;margin-top:5px}
+.workspace{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:15px;align-items:start}.workspace>.panel:nth-child(2){order:-1}
+.panel{min-width:0;border:1px solid rgba(40,66,49,.10);border-radius:21px;background:rgba(255,253,247,.96);box-shadow:var(--shadow);transition:box-shadow .2s cubic-bezier(.2,.8,.2,1),border-color .2s}
+.panel:hover{box-shadow:var(--shadow-hover);border-color:rgba(40,90,62,.18)}
+.panel-head{padding:20px 21px 16px;border-bottom:1px solid var(--line);gap:14px}.panel-title{font:800 17px/1.2 var(--serif);letter-spacing:-.045em;color:var(--ink)}.panel-kicker{font:500 8px var(--mono);letter-spacing:.13em;color:#829087;margin-top:6px}.panel-head .eyebrow{color:#87948a;font-size:8px}
+.panel-body{padding:18px 21px 21px}
+.scan-box{padding:17px;border:0;border-radius:17px;background:radial-gradient(circle at 100% 0%,rgba(231,190,105,.12),transparent 38%),linear-gradient(145deg,#1f4536,#17352a);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.scan-title{font:750 14px var(--sans);color:#fffaf0}.scan-hint{font:450 11px/1.55 var(--sans);color:#c9d6ca;margin-top:5px}
+.scan-actions .btn{border-color:rgba(255,255,255,.23);background:rgba(255,255,255,.09);color:#f6f4e9}.scan-actions .btn.primary{background:#f0bd4d;border-color:#f0bd4d;color:#203b2f;box-shadow:none}.scan-actions .btn:disabled{color:rgba(255,255,255,.55)}
+.scan-pulse{width:7px;height:7px;background:#244a38;box-shadow:none}.scan-pulse:after{display:none!important;animation:none!important}
+#reader{margin-top:15px;border:1px solid rgba(255,255,255,.12);background:#101e18;border-radius:13px}#reader video{border-radius:13px}
+.scan-manual{gap:8px;margin-top:13px}.scan-manual input{background:#fffdf7!important}
+#registerPanel{margin-top:25px;padding-top:22px;border-top:1px solid var(--line)}#registerPanel>.eyebrow{color:#a15a3f}
+#registerPanel>div:nth-child(2){font:800 21px/1.15 var(--serif)!important;letter-spacing:-.05em;color:var(--ink)}#registerPanel .note{max-width:490px}
+.form-grid{gap:12px}.field{gap:7px}.field label{font:550 8px var(--mono);letter-spacing:.11em;color:#728077}
+.field input,.field select,.searchbar input,.searchbar select{min-height:44px!important;padding:0 13px!important;border:1px solid #dfe5db!important;border-radius:11px!important;background:#fffefa!important;color:#1d2a23!important;font:500 12px var(--sans)!important;box-shadow:inset 0 1px 2px rgba(22,48,32,.035)}
+.field input:focus,.field select:focus,.searchbar input:focus,.searchbar select:focus{border-color:#72937b!important;box-shadow:0 0 0 3px rgba(76,124,85,.14)!important;outline:0}
+input::placeholder{color:#a1aaa0}.form-actions{gap:9px;margin-top:17px}
+.searchbar{display:grid;grid-template-columns:minmax(0,1fr) 142px 38px;gap:8px;margin-bottom:14px}.product-list{gap:8px}
+.product-row{grid-template-columns:minmax(0,1fr) auto;gap:13px;padding:14px;border:1px solid #e5e8df;border-radius:14px;background:#fffefa;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s,border-color .18s}
+.product-row:hover{transform:translateY(-1px);border-color:#bacdbb;box-shadow:0 7px 18px rgba(24,50,35,.07)}
+.product-row strong{font:750 12px/1.35 var(--sans);letter-spacing:-.02em;color:#202c25}.product-row small{font:450 8px/1.6 var(--mono);color:#87938a;margin-top:6px}
+.row-price{font:800 15px var(--serif);letter-spacing:-.035em;color:#28523d}.row-actions{gap:5px;margin-top:7px}.row-actions .btn{min-height:30px;padding:0 8px;border-radius:8px;font-size:9px}
+.empty{padding:32px 17px;border:1px dashed #cbd8c9;border-radius:15px;background:#f2f5ed;color:#758279;font:450 11px/1.7 var(--sans)}.empty b{font:800 16px/1.25 var(--serif);color:#26382d;margin-bottom:6px}
+#lookupResult:not(.hidden){margin-top:14px}
+.result-card{padding:18px;border:1px solid #2e5d48;border-radius:17px;background:linear-gradient(145deg,#244d3c,#17372b);color:#fff9ed;box-shadow:0 10px 25px rgba(27,64,45,.14)}
+.result-name{font:800 19px/1.2 var(--serif);letter-spacing:-.045em;color:#fff9ed}.result-meta{font:450 9px/1.6 var(--mono);color:#c2d1c4;margin-top:6px}
+.price{font:800 26px var(--serif);letter-spacing:-.05em;color:#f4c96e}.price small{font:500 8px var(--mono);color:#c3d2c5}
+.result-details{border-color:rgba(255,255,255,.16)}.detail-label{font:500 8px var(--mono);letter-spacing:.1em;color:#c1d0c2}.detail-value{font:650 11px var(--sans);color:#fffaf1}
+.stock-controls{gap:7px}.stock-controls .btn{min-height:37px;border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.09);color:#fff9ef}.stock-controls .btn.primary{background:#f0bd4d;border-color:#f0bd4d;color:#203b2f}
+.lower{grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}.recent-item{padding:12px 0;border-color:#e5e9df;font-size:11px}.recent-item strong{font:800 14px var(--serif);color:#28523d}
+.note{font:450 11px/1.7 var(--sans);color:#77857b}.tools-row{gap:8px}
+footer{padding:23px 0 28px;border-top:1px solid rgba(35,74,58,.14);color:#829087;font:500 8px var(--mono);letter-spacing:.10em}
+.dialog-head{font:750 16px var(--serif);letter-spacing:-.03em}dialog{border:1px solid #dfe5db;border-radius:20px;background:#fffdf7;color:var(--ink);box-shadow:0 26px 80px rgba(20,43,31,.28)}
+dialog::backdrop{background:rgba(14,31,23,.58);backdrop-filter:blur(4px)}.qr-wrap{border-color:#e4e8df;border-radius:14px}.toast{border-radius:12px;background:#1b382c;color:#fff9ef;box-shadow:0 12px 30px rgba(16,39,27,.24);font:500 11px var(--sans)}
+.skip-link{position:fixed;z-index:150;top:10px;left:10px;padding:10px 14px;border-radius:10px;background:#fffdf7;color:#17372b;box-shadow:var(--shadow);transform:translateY(-160%);transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+.skip-link:focus{transform:translateY(0)}.mobile-dock{display:none}
+.mobile-dock svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:980px){.wrap{width:min(100% - 40px,780px)}.workspace{grid-template-columns:1fr}}
+@media(max-width:620px){
+  .wrap{width:calc(100% - 28px)}header{height:68px;gap:10px}.brand{gap:9px}.brand img{width:42px;height:42px;border-radius:13px}
+  .brand-name{font-size:13px}.brand-sub{font-size:7px;letter-spacing:.08em}.header-right{gap:7px}.header-right .btn{min-height:34px;padding:0 10px;font-size:9px}.status{display:none}
+  main{padding:14px 0 100px}.hero-farm{min-height:238px;margin-bottom:11px;padding:20px 17px;border-radius:19px}
+  .farm-art{width:160%;max-width:none;min-height:238px;transform:translateX(-15%)}
+  .farm-scene:after{background:linear-gradient(90deg,rgba(25,54,43,.99) 0%,rgba(25,54,43,.97) 42%,rgba(25,54,43,.67) 64%,rgba(25,54,43,.06) 100%)}
+  .farm-copy{max-width:82%}.farm-copy h1{font-size:clamp(34px,9.2vw,44px);line-height:.99;letter-spacing:-.075em;margin:13px 0 9px}
+  .farm-copy p{max-width:285px;font-size:10px;line-height:1.55;margin-bottom:14px}.farm-cta{min-height:41px;padding:0 15px;font-size:10px}
+  .farm-signature{right:9px;bottom:9px;padding:6px 8px;font-size:6px;letter-spacing:.07em}.farm-motion-toggle{right:10px;top:10px;width:27px;height:27px}
+  .quick-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+  .stat{min-height:99px;padding:13px;border-radius:14px}.stat-label{font-size:8px;letter-spacing:.10em}.stat-value{font-size:24px;margin-top:9px}.stat-foot{font-size:9px;margin-top:4px}
+  .workspace{gap:11px}.workspace>.panel:first-child{order:-2}.workspace>.panel:nth-child(2){order:-1}
+  .panel{border-radius:17px}.panel-head{padding:15px 15px 13px}.panel-title{font-size:16px}.panel-kicker{font-size:7px;letter-spacing:.1em}.panel-body{padding:13px 14px 16px}
+  .scan-box{padding:13px;border-radius:14px}.scan-top{align-items:flex-start;gap:10px;flex-direction:column}.scan-actions{width:100%;gap:7px}.scan-actions .btn{flex:1;min-height:40px}
+  .scan-title{font-size:13px}.scan-hint{font-size:10px}.scan-manual{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}.scan-manual input{min-width:0;font-size:10px}
+  #registerPanel{margin-top:22px;padding-top:19px}#registerPanel>div:nth-child(2){font-size:19px!important}
+  .form-grid{gap:10px}.field label{font-size:7px}.field input,.field select{min-height:42px!important;padding:0 10px!important;font-size:11px!important}.form-actions .btn{flex:1}
+  .searchbar{grid-template-columns:minmax(0,1fr) 102px 34px;gap:5px}.searchbar input,.searchbar select{min-height:41px!important;padding:0 9px!important;font-size:10px!important}
+  .product-row{grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:11px 10px}.product-row strong{font-size:11px}.product-row small{font-size:7px;max-width:175px;overflow-wrap:anywhere}
+  .row-price{font-size:13px}.row-actions{gap:4px}.row-actions .btn{padding:0 7px;min-height:29px;font-size:8px}
+  .empty{padding:25px 12px}.result-top{align-items:flex-start}.result-name{font-size:18px}.price{font-size:24px}.result-details{gap:7px}
+  .stock-controls{gap:6px}.stock-controls .btn{padding:7px 8px;font-size:9px}
+  .lower{grid-template-columns:1fr;gap:10px;margin-top:11px}.recent-item{font-size:10px}
+  footer{padding:19px 0 122px;font-size:7px}.foot-right{display:none}
+  .mobile-dock{position:fixed;z-index:90;left:50%;bottom:calc(9px + env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(440px,calc(100% - 28px));min-height:62px;padding:7px;border:1px solid rgba(255,255,255,.12);border-radius:19px;background:rgba(26,53,42,.96);box-shadow:0 14px 36px rgba(13,34,23,.28);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .mobile-dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;border-radius:13px;color:#e1e9df;text-decoration:none;font:600 9px var(--sans);letter-spacing:.015em;transition:background .18s cubic-bezier(.2,.8,.2,1),color .18s,transform .18s}
+  .mobile-dock a:active{transform:scale(.97)}.mobile-dock a.dock-primary{background:#f0bd4d;color:#203b2f}.mobile-dock a:focus-visible{outline:2px solid #f0bd4d;outline-offset:2px}
+}
+@media(max-width:370px){.wrap{width:calc(100% - 22px)}.brand-sub{letter-spacing:.045em}.hero-farm{padding-left:14px;padding-right:14px}.farm-copy{max-width:86%}.farm-copy h1{font-size:33px}.farm-copy p{max-width:240px}.searchbar{grid-template-columns:minmax(0,1fr) 90px 32px}.product-row small{max-width:145px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.farm-crop,.farm-cloud,.farm-sun-glow{animation:none!important;transform:none!important}.farm-motion-toggle{display:none}.mobile-dock a{transition:none!important}}
+@media print{.mobile-dock,.farm-motion-toggle,.header-right,.form-actions,.scan-actions{display:none!important}body{background:#fff}.wrap{width:100%}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#workspace">Skip to stock desk</a>
 <div class="wrap">
 <header><a class="brand" href="./" aria-label="Somvanshi Stock home"><img src="../assets/somvanshi-mark.jpg" alt="Somvanshi farmer logo"><span><span class="brand-name">SOMVANSHI STOCK</span><span class="brand-sub">FERTILISER · SEED · INVENTORY</span></span></a><div class="header-right"><span class="status">LOCAL · THIS DEVICE</span><button class="btn small" id="backupTop">BACKUP</button></div></header>
 <main>
@@ -271,19 +378,19 @@ input,select{border:1px solid #e8dfd3!important;background:#fffefa!important;bor
   </div>
   <div class="farm-copy">
     <div class="farm-eyebrow"><span class="farm-spark"></span> SOMVANSHI · SAIDPUR</div>
-    <h1>Every product.<br><span>One scan.</span></h1>
-    <p>Fertiliser & seed price desk</p>
+    <h1>Fertiliser &amp; seed<br><span>stock desk.</span></h1>
+    <p>Scan a QR for its price and available quantity. Register products and update stock from one local desk.</p>
     <button class="btn primary farm-cta" id="heroScan" type="button">Scan a product <span aria-hidden="true">↗</span></button>
   </div>
-  <div class="farm-signature" aria-hidden="true">GROW WITH CONFIDENCE <span>✳</span></div><button class="farm-motion-toggle" id="farmMotionToggle" type="button" aria-pressed="false" aria-label="Pause farm animation" title="Pause farm animation">Ⅱ</button>
+  <div class="farm-signature" aria-hidden="true">FERTILISER · SEED · INVENTORY <span>✳</span></div><button class="farm-motion-toggle" id="farmMotionToggle" type="button" aria-pressed="false" aria-label="Pause farm animation" title="Pause farm animation">Ⅱ</button>
 </section>
 <section class="quick-stats" aria-label="Inventory overview">
 <div class="stat"><div class="stat-label">Products registered</div><div class="stat-value" id="statProducts">0</div><div class="stat-foot">Unique QR records</div></div>
 <div class="stat"><div class="stat-label">Units in stock</div><div class="stat-value" id="statUnits">0</div><div class="stat-foot">Across all products</div></div>
 <div class="stat"><div class="stat-label">Low stock</div><div class="stat-value" id="statLow">0</div><div class="stat-foot">At or below reorder level</div></div><div class="stat"><div class="stat-label">Retail stock value</div><div class="stat-value" id="statValue">₹0</div><div class="stat-foot">Current quantity × selling price</div></div>
 </section>
-<section class="workspace">
-<div class="panel">
+<section class="workspace" id="workspace">
+<div class="panel" id="productDesk">
 <div class="panel-head"><div><div class="panel-title">Product desk</div><div class="panel-kicker">SCAN, REGISTER OR UPDATE A PRODUCT</div></div><span class="eyebrow">01 / LOOKUP</span></div>
 <div class="panel-body">
 <div class="scan-box"><div class="scan-top"><div><div class="scan-title">Find a saved product</div><div class="scan-hint">Use the camera, a handheld QR scanner, or type the code.</div></div><div class="scan-actions"><button class="btn primary" id="startScan"><span class="scan-pulse" aria-hidden="true"></span>Scan QR</button><button class="btn" id="stopScan" disabled>Stop</button></div></div><div id="reader" class="hidden"></div>
@@ -303,29 +410,31 @@ input,select{border:1px solid #e8dfd3!important;background:#fffefa!important;bor
 </div><div class="form-actions"><button class="btn primary" type="submit">Save product & QR</button><button class="btn" type="reset" id="resetForm">Clear form</button></div></form></div>
 </div>
 </div>
-<aside class="panel"><div class="panel-head"><div><div class="panel-title">Inventory register</div><div class="panel-kicker">ALL PRODUCTS · LIVE LOCAL REGISTER</div></div><span class="eyebrow">02 / STOCK</span></div><div class="panel-body">
+<aside class="panel" id="stockPanel"><div class="panel-head"><div><div class="panel-title">Inventory register</div><div class="panel-kicker">ALL PRODUCTS · LIVE LOCAL REGISTER</div></div><span class="eyebrow">02 / STOCK</span></div><div class="panel-body">
 <div class="searchbar"><input id="searchProducts" type="search" placeholder="Search product, QR code or category…"><select id="filterCategory" aria-label="Filter by category"><option value="">All categories</option><option>Fertiliser</option><option>Seed</option><option>Pesticide</option><option>Other</option></select><button class="btn" id="clearSearch" aria-label="Clear search">×</button></div>
 <div class="product-list" id="productList"><div class="empty"><b>Your register is empty.</b>Scan a product QR and save its details to start.</div></div>
 </div></aside>
 </section>
-<section class="lower">
+<section class="lower" id="historyTools">
 <div class="panel"><div class="panel-head"><div><div class="panel-title">Recent lookups</div><div class="panel-kicker">LAST SCANNED PRODUCTS</div></div><span class="eyebrow">03 / HISTORY</span></div><div class="panel-body"><div class="recent-list" id="recentList"><p class="note">Scanned products will appear here.</p></div></div></div>
 <div class="panel"><div class="panel-head"><div><div class="panel-title">Data & backup</div><div class="panel-kicker">KEEP YOUR STOCK RECORD SAFE</div></div><span class="eyebrow">04 / TOOLS</span></div><div class="panel-body"><p class="note" style="margin-bottom:13px">Records are saved in this browser on this device. Export a backup regularly, especially before changing phones or clearing browser data.</p><div class="tools-row"><button class="btn primary" id="exportBackup">↓ Export backup</button><button class="btn" id="importBackup">↑ Import backup</button><input type="file" id="backupFile" accept="application/json,.json" class="hidden"></div><p class="note" style="margin-top:13px">For multiple employees or phones to share one live stock list, this local version will need a shared database and employee access.</p></div></div>
 </section>
 </main>
 <footer><span>SOMVANSHI STOCK · SAIDPUR</span><span class="foot-right">BUILT FOR THE SHOP FLOOR · FERTILISER & SEED</span></footer>
 </div>
+<nav class="mobile-dock" aria-label="Quick navigation">
+  <a href="#productDesk" class="dock-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M8 8h2v2H8zM14 8h2v2h-2zM8 14h2v2H8zM14 14h2v2h-2z"/></svg><span>Scan</span></a>
+  <a href="#stockPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>Stock</span></a>
+  <a href="#historyTools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span>History</span></a>
+</nav>
 <dialog id="qrDialog"><div class="dialog-head"><div><strong id="qrTitle">Product QR</strong><div class="panel-kicker">PRINT THIS LABEL FOR THE PRODUCT</div></div><button class="btn small" id="closeQr">Close</button></div><div class="dialog-content"><div class="qr-wrap" id="qrCanvas"></div><div class="qr-caption" id="qrCodeCaption"></div><div class="tools-row" style="justify-content:center;margin-top:14px"><button class="btn primary" id="printQr">Print label</button><button class="btn" id="downloadQr">Download QR</button></div></div></dialog>
 <dialog id="editDialog"><div class="dialog-head"><strong>Edit product</strong><button class="btn small" id="closeEdit">Close</button></div><div class="dialog-content"><form id="editForm"><input type="hidden" id="editId"><div class="form-grid"><div class="field full"><label for="editName">Product name</label><input id="editName" required></div><div class="field"><label for="editCategory">Category</label><select id="editCategory"><option>Fertiliser</option><option>Seed</option><option>Pesticide</option><option>Other</option></select></div><div class="field"><label for="editUnit">Unit</label><select id="editUnit"><option>bag</option><option>kg</option><option>packet</option><option>bottle</option><option>litre</option><option>piece</option><option>quintal</option></select></div><div class="field"><label for="editPrice">Selling price ₹</label><input id="editPrice" type="number" min="0" step=".01" required></div><div class="field"><label for="editCost">Purchase price ₹</label><input id="editCost" type="number" min="0" step=".01"></div><div class="field"><label for="editLow">Low stock at</label><input id="editLow" type="number" min="0" step=".01"></div></div><div class="form-actions"><button class="btn primary" type="submit">Save changes</button><button class="btn danger" type="button" id="deleteProduct">Delete product</button></div></form></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="https://unpkg.com/lenis@1.3.32/dist/lenis.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script><script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script><script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 (()=>{'use strict';
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let lenis=null;
-if(!reducedMotion&&window.Lenis){try{lenis=new Lenis({duration:.72,easing:t=>1-Math.pow(1-t,3),smoothWheel:true,anchors:true,allowNestedScroll:true,syncTouch:false,autoRaf:!window.gsap});if(window.gsap){gsap.ticker.add(time=>lenis.raf(time*1000));gsap.ticker.lagSmoothing(0)}document.addEventListener('visibilitychange',()=>{if(document.hidden)lenis.stop();else lenis.start()})}catch(e){lenis=null}}
-if(window.gsap&&!reducedMotion){gsap.from('.hero',{opacity:0,y:16,duration:.62,ease:'power2.out',clearProps:'all'});gsap.from('.stat',{opacity:0,y:12,duration:.42,stagger:.07,delay:.08,ease:'power2.out',clearProps:'all'});gsap.from('.panel',{opacity:0,y:14,duration:.48,stagger:.08,delay:.18,ease:'power2.out',clearProps:'all'})}
-
+if(window.gsap&&!reducedMotion){gsap.fromTo('.hero-farm',{opacity:0,y:8,filter:'blur(3px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.24,ease:'power2.out',clearProps:'all'});}
 const farmScene=document.getElementById('farmScene');
 let farmLoop=null,farmVisible=false;
 if(farmScene&&window.gsap&&!reducedMotion){
@@ -384,10 +493,6 @@ const isLow=Number(p.qty)<=Number(p.low||0);
 return '<article class="product-row"><div><strong>'+esc(p.name)+'</strong><small>'+esc(p.category)+' · '+esc(p.qty)+' '+esc(p.unit)+' · '+esc(p.code||p.id)+'</small></div><div><div class="row-price">'+money(p.price)+'</div><div class="row-actions"><button class="btn small" data-action="lookup" data-id="'+esc(p.id)+'">Open</button><button class="btn small" data-action="qr" data-id="'+esc(p.id)+'">QR</button><button class="btn small" data-action="edit" data-id="'+esc(p.id)+'">Edit</button></div><small style="text-align:right;color:'+(isLow?'var(--red)':'var(--green)')+'">'+(isLow?'LOW STOCK':'IN STOCK')+'</small></div></article>';
 }).join(''):'<div class="empty"><b>'+(products.length?'No matching products.':'Your inventory is ready for its first product.')+'</b>'+(products.length?'Try another name, QR code or category.':'Scan a product QR and register its price and opening quantity to begin.')+'</div>';
 $('#recentList').innerHTML=recent.length?recent.slice(0,6).map(r=>'<div class="recent-item"><span>'+esc(r.name)+'</span><span><strong>'+money(r.price)+'</strong><br><small>'+new Date(r.at).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+'</small></span></div>').join(''):'<p class="note">Scanned products will appear here.</p>';
-if(window.gsap&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-const rows=Array.from(document.querySelectorAll('#productList .product-row')).slice(0,7);
-if(rows.length)gsap.fromTo(rows,{opacity:0,y:7},{opacity:1,y:0,duration:.22,stagger:.025,ease:'power2.out',clearProps:'all'});
-}
 }
 function recordLookup(p){recent.unshift({id:p.id,name:p.name,price:p.price,at:new Date().toISOString()});recent=recent.slice(0,20);persist()}
 function showProduct(p){if(!p){$('#lookupResult').classList.add('hidden');notify('No product saved with that QR yet. Register it below.');return}
@@ -413,7 +518,7 @@ $('#exportBackup').addEventListener('click',backup);$('#backupTop').addEventList
 $('#backupFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(data.app!=='Somvanshi Stock'||!Array.isArray(data.products))throw Error('Invalid backup');if(!confirm('Import '+data.products.length+' products? This replaces the current product register on this device. Export a backup first if needed.'))return;products=data.products.filter(p=>p&&p.id&&p.name&&Number.isFinite(Number(p.price))&&Number.isFinite(Number(p.qty)));recent=Array.isArray(data.recent)?data.recent:[];persist();render();$('#lookupResult').classList.add('hidden');notify('Backup imported.');}catch(err){notify('Could not import this backup file.')}finally{e.target.value=''}});
 $('#resetForm').addEventListener('click',()=>setTimeout(()=>{$('#pLow').value=5},0));
 $('#heroScan').addEventListener('click',()=>$('#startScan').click());
-window.addEventListener('pagehide',()=>{stopScan();if(lenis)lenis.destroy()});render();
+window.addEventListener('pagehide',()=>{stopScan()});render();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 })();</script>
 </body></html>
