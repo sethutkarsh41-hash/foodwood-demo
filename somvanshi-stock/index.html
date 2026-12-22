@@ -9,6 +9,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Yatra+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sarpanch:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light;
@@ -838,6 +839,51 @@ footer{border-top:1px solid #D8A27D;color:#805044}
  .page.active{animation:none!important}
 }
 
+
+/* Somvanshi Hindi display treatment — Sarpanch Devanagari */
+:root{--devanagari:"Sarpanch","Noto Sans Devanagari",sans-serif}
+.deva-display{
+ font-family:var(--devanagari);
+ font-weight:900;
+ font-style:normal;
+ font-synthesis:none;
+ letter-spacing:0;
+ line-height:1.02;
+ text-transform:none;
+ font-kerning:normal;
+ font-feature-settings:"kern","liga","clig";
+}
+.hero .deva-display{
+ color:var(--maroon-ink);
+ font-size:clamp(58px,9vw,104px);
+ line-height:.98;
+ letter-spacing:-.015em;
+ margin:15px 0 5px;
+ text-wrap:balance;
+}
+.hero .deva-display span{color:var(--cream)}
+.hero-english-label{
+ margin:0 0 13px 2px;
+ color:#4D160A;
+ font:500 9px/1.3 var(--mono);
+ letter-spacing:.17em;
+}
+.tabs .deva-tab{
+ font-family:var(--devanagari);
+ font-weight:900;
+ font-size:14px;
+ line-height:1;
+ letter-spacing:0;
+}
+.tabs button{display:flex;align-items:center;justify-content:center;gap:8px}
+.tabs .tab-icon{font-family:var(--mono);font-size:12px;margin:0}
+@media(max-width:760px){
+ .hero .deva-display{font-size:clamp(54px,15vw,86px);line-height:1}
+ .hero-english-label{margin-bottom:12px;font-size:8px}
+ .tabs .deva-tab{font-size:13px}
+ .tabs button{gap:5px}
+}
+
 </style>
 </head>
 <body>
@@ -885,7 +931,7 @@ footer{border-top:1px solid #D8A27D;color:#805044}
   </div>
   <div class="farm-copy">
     <div class="farm-eyebrow"><span class="farm-spark"></span> SOMVANSHI · SAIDPUR</div>
-    <h1>Stock &amp; price<br><span>desk.</span></h1>
+    <h1 class="deva-display" lang="hi">स्टॉक और<br><span>दाम।</span></h1><div class="hero-english-label">STOCK &amp; PRICE DESK</div>
     <p>Scan a product QR to check its price and quantity. Register new items and update stock here.</p>
     <button class="btn primary farm-cta" id="heroScan" type="button">Scan a product <span aria-hidden="true">↗</span></button>
   </div>
@@ -898,10 +944,10 @@ footer{border-top:1px solid #D8A27D;color:#805044}
 </section>
 <nav class="tabs" id="stockTabs" aria-label="Main navigation">
 <span class="tabs-indicator" id="tabsIndicator" aria-hidden="true"></span>
-<button class="active" type="button" data-page="scan"><span class="tab-icon">↗</span>Scan</button>
-<button type="button" data-page="stock"><span class="tab-icon">▦</span>Stock</button>
-<button type="button" data-page="records"><span class="tab-icon">⌁</span>Records</button>
-<button type="button" data-page="tools"><span class="tab-icon">↶</span>Tools</button>
+<button class="active" type="button" data-page="scan"><span class="tab-icon">↗</span><span class="deva-tab" lang="hi">स्कैन</span></button>
+<button type="button" data-page="stock"><span class="tab-icon">▦</span><span class="deva-tab" lang="hi">स्टॉक</span></button>
+<button type="button" data-page="records"><span class="tab-icon">⌁</span><span class="deva-tab" lang="hi">रिकॉर्ड</span></button>
+<button type="button" data-page="tools"><span class="tab-icon">↶</span><span class="deva-tab" lang="hi">टूल्स</span></button>
 </nav>
 
 
