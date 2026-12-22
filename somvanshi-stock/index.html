@@ -1483,6 +1483,56 @@ header .header-right{margin-left:auto!important}
  .tabs button{padding:10px 2px!important}
 }
 
+
+/* Match the compact reference tiles: two columns, two shallow rows */
+.quick-stats{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-rows:clamp(65px,22vw,88px)!important;
+  grid-auto-flow:row!important;
+  gap:2px!important;
+  padding:2px!important;
+  align-items:stretch!important;
+}
+.quick-stats .stat{
+  aspect-ratio:auto!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  padding:clamp(6px,2vw,9px)!important;
+  display:grid!important;
+  grid-template-rows:auto 1fr auto!important;
+  align-content:stretch!important;
+  justify-items:start!important;
+  box-sizing:border-box!important;
+  border-radius:0!important;
+}
+.quick-stats .stat-label{
+  font-size:clamp(6px,2vw,8px)!important;
+  line-height:1.15!important;
+  letter-spacing:.10em!important;
+}
+.quick-stats .stat-value{
+  align-self:center!important;
+  margin:0!important;
+  font-family:'Yatra One',Georgia,serif!important;
+  font-size:clamp(17px,5.8vw,24px)!important;
+  font-weight:400!important;
+  line-height:1!important;
+  letter-spacing:-.02em!important;
+  font-variant-numeric:lining-nums!important;
+}
+.quick-stats .stat-foot{
+  font-size:clamp(5px,1.7vw,7px)!important;
+  line-height:1.15!important;
+  margin:0!important;
+  letter-spacing:0!important;
+}
+@media(max-width:640px){
+  .quick-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:clamp(65px,22vw,88px)!important}
+  .quick-stats .stat{padding:clamp(6px,2vw,9px)!important}
+}
+
 </style>
 </head>
 <body>
