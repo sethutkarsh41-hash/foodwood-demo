@@ -5,8 +5,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f1f0e8",
-  "theme_color": "#1e3d32",
+  "background_color": "#111214",
+  "theme_color": "#111214",
   "icons": [
     {
       "src": "../assets/somvanshi-mark.jpg",
