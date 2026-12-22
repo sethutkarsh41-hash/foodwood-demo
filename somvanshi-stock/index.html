@@ -1543,6 +1543,25 @@ header .header-right{margin-left:auto!important}
   letter-spacing:-.045em!important;
 }
 
+
+/* Restore the larger Hindi navigation-label scale from the earlier layout */
+@media(max-width:760px){
+  .tabs button{
+    font-family:"MyHindiHero","Yatra One",serif!important;
+    font-size:clamp(14px,3.8vw,17px)!important;
+    line-height:1.2!important;
+    letter-spacing:0!important;
+    padding:12px 3px!important;
+  }
+}
+@media(min-width:761px){
+  .tabs button{
+    font-family:"MyHindiHero","Yatra One",serif!important;
+    font-size:16px!important;
+    letter-spacing:0!important;
+  }
+}
+
 </style>
 </head>
 <body>
