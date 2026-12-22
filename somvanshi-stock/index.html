@@ -909,6 +909,56 @@ footer{border-top:1px solid #D8A27D;color:#805044}
  .hero-farm .farm-scene{opacity:.07!important}
 }
 
+
+/* FINAL HERO FIX: remove the coloured hero layer; orange belongs to the lettering only. */
+.hero-farm{
+ background:transparent!important;
+ background-image:none!important;
+ border:0!important;
+ box-shadow:none!important;
+ overflow:visible!important;
+}
+.hero-farm:after,
+.hero-farm:before{
+ content:none!important;
+ display:none!important;
+ background:none!important;
+}
+.hero-farm .farm-scene,
+.hero-farm .farm-scene:after{
+ display:none!important;
+ opacity:0!important;
+ background:none!important;
+}
+.hero-farm .farm-motion-toggle{display:none!important}
+.hero-farm .deva-display,
+.hero-farm .deva-display span{
+ color:#E84E12!important;
+ opacity:1!important;
+ -webkit-text-fill-color:#E84E12!important;
+ text-shadow:none!important;
+ filter:none!important;
+}
+.hero-farm .farm-copy{
+ opacity:1!important;
+ filter:none!important;
+}
+.hero-farm .hero-english-label{color:#805044!important}
+.hero-farm .farm-eyebrow{color:#805044!important}
+.hero-farm .farm-spark{background:#E84E12!important;box-shadow:none!important}
+.hero-farm .farm-signature{
+ color:#805044!important;
+ border:0!important;
+ background:transparent!important;
+ padding:0!important;
+ backdrop-filter:none!important;
+}
+.hero-farm .farm-signature span{color:#E84E12!important}
+@media(max-width:760px){
+ .hero-farm{margin:20px 0 16px!important;padding:12px 0 15px!important;min-height:0!important}
+ .hero-farm .deva-display{font-size:clamp(54px,15vw,86px)!important;line-height:1!important}
+}
+
 </style>
 </head>
 <body>
