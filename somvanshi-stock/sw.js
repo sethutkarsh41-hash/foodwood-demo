@@ -1,4 +1,4 @@
-const CACHE='somvanshi-stock-v15';
+const CACHE='somvanshi-stock-v14';
 const CORE=['./','./index.html','./manifest.webmanifest','../assets/somvanshi-mark.jpg'];
 
 self.addEventListener('install',event=>{
