@@ -1562,6 +1562,28 @@ header .header-right{margin-left:auto!important}
   }
 }
 
+
+/* Typography and layout refinement: one editorial English family, original Devanagari display retained */
+:root{--sans:'Playfair Display',Georgia,serif;--serif:'Playfair Display',Georgia,serif}
+body,button,input,select,textarea,
+.brand-name,.hero-farm .farm-copy p,.hero-farm .hero-english-label,
+.panel-title,.panel-kicker,.stat-label,.stat-foot,.stat-value,
+.btn,.scan-title,.scan-hint,.field label,.field input,.field select,
+.searchbar input,.searchbar select,.product-row strong,.product-row small,
+.row-price,.result-name,.price,.detail-label,.detail-value,
+.note,.empty,.recent-item,.toast,footer,.eyebrow,.code-chip,
+.dialog-head,.dialog-content,.qr-caption{
+ font-family:'Playfair Display',Georgia,serif!important;
+}
+.hero-farm .deva-display,.tabs .deva-tab{font-family:'MyHindiHero','Yatra One',serif!important}
+.quick-stats .stat-value{
+ font-family:'Playfair Display',Georgia,serif!important;
+ font-style:italic!important;font-weight:700!important;
+ font-variant-numeric:oldstyle-nums!important;
+}
+.scan-arrow{display:inline-block;width:17px;height:17px;flex:0 0 17px;margin-left:3px;vertical-align:-3px}
+.farm-cta{gap:10px!important}
+
 </style>
 </head>
 <body>
@@ -1611,7 +1633,7 @@ header .header-right{margin-left:auto!important}
     <div class="farm-eyebrow"><span class="farm-spark"></span> SOMVANSHI · SAIDPUR</div>
     <h1 class="deva-display" lang="hi">स्टॉक और<br><span>दाम।</span></h1><div class="hero-english-label">STOCK &amp; PRICE DESK</div>
     <p>Scan a product QR to check its price and quantity. Register new items and update stock here.</p>
-    <button class="btn primary farm-cta" id="heroScan" type="button">Scan a product <span aria-hidden="true">↗</span></button>
+    <button class="btn primary farm-cta" id="heroScan" type="button">Scan a product <svg class="scan-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 16 16 4M6 4h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></svg></button>
   </div>
   <div class="farm-signature" aria-hidden="true">FERTILISER · SEED · INVENTORY <span>✳</span></div><button class="farm-motion-toggle" id="farmMotionToggle" type="button" aria-pressed="false" aria-label="Pause farm animation" title="Pause farm animation">Ⅱ</button>
 </section>
