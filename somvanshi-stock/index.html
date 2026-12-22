@@ -959,12 +959,101 @@ footer{border-top:1px solid #D8A27D;color:#805044}
  .hero-farm .deva-display{font-size:clamp(54px,15vw,86px)!important;line-height:1!important}
 }
 
-</style>
+
+/* PRODUCT DESK PALETTE REFINEMENT */
+:root{
+  --paper:#fff0d8;
+  --surface:#fff8eb;
+  --surface-2:#f8e4c9;
+  --ink:#4b160d;
+  --brown:#8f210d;
+  --brown-deep:#681407;
+  --clay:#c44b22;
+  --muted:#87634d;
+  --line:#e8c8a7;
+  --line-strong:#d49a70;
+  --green:#536b42;
+  --amber:#a76522;
+  --shadow:0 2px 8px rgba(87,34,13,.055),0 12px 28px rgba(87,34,13,.055);
+  --shadow-hover:0 4px 12px rgba(87,34,13,.07),0 16px 34px rgba(87,34,13,.09);
+}
+body{background:#fff0d8;color:var(--ink)}
+.brand-mark-only{gap:0;width:52px;min-width:52px}
+.brand-mark-only img{width:52px;height:52px;border:1px solid #b77b52;border-radius:2px;box-shadow:none}
+.brand-mark-only:focus-visible{outline-offset:5px}
+header{border-bottom:1px solid #d9b48f}
+.header-right{margin-left:auto}
+.status{color:#536b42}
+.status:before{background:#71884d;box-shadow:none}
+.panel{background:#fff8eb;border-color:#dfb992;box-shadow:0 2px 8px rgba(87,34,13,.055),0 12px 28px rgba(87,34,13,.055)}
+.panel:hover{border-color:#cb9166;box-shadow:var(--shadow-hover)}
+.panel-head{background:#f7e3c8;border-bottom:1px solid #dfb992}
+.panel-title{color:#76190b;font-family:'Yatra One','Manrope',sans-serif;letter-spacing:0}
+.panel-kicker{color:#946c50}
+.panel .eyebrow{color:#a9431e}
+.panel-body{background:#fff8eb}
+.scan-box{background:#f7e3c8;border:1px solid #dba77d;border-radius:10px}
+.scan-title{color:#72190b;font-family:'Manrope',sans-serif;font-size:14px}
+.scan-hint{color:#89664f}
+.scan-pulse{background:#c74b22;box-shadow:none}
+.scan-pulse:after{display:none}
+.scan-actions .btn.primary{background:#efb94c;border-color:#d99d2c;color:#4d210c;box-shadow:none}
+.scan-actions .btn.primary:hover{background:#e9aa31}
+.scan-actions .btn:not(.primary){background:#fff6e7;border-color:#d5a77f;color:#741b0b}
+.scan-manual input,.field input,.field select,.searchbar input,.searchbar select{
+ background:#fffdf7!important;border:1px solid #d8b18e!important;color:#4b160d!important;
+ box-shadow:inset 0 1px 2px rgba(87,34,13,.035)!important;border-radius:8px!important;
+}
+.field label{color:#946346!important}
+.field input:focus,.field select:focus,.searchbar input:focus,.searchbar select:focus{
+ border-color:#bb5a2d!important;box-shadow:0 0 0 3px rgba(196,75,34,.13)!important;
+}
+#registerPanel{border-top:1px solid #dfb992!important}
+#registerPanel>.eyebrow{color:#b34a22!important}
+#registerPanel>div:nth-child(2){color:#74190b!important}
+#registerPanel .note{color:#87634d!important}
+.code-chip{background:#f4dfc3;color:#7b210e}
+.btn{background:#fff8eb;border-color:#d8b18e;color:#681b0e;box-shadow:none}
+.btn:hover{background:#fffdf7;border-color:#bd7045;box-shadow:0 4px 12px rgba(87,34,13,.08)}
+.btn.primary{background:#781808;border-color:#781808;color:#fff3df;box-shadow:0 3px 9px rgba(104,20,7,.14)}
+.btn.primary:hover{background:#5e1105;border-color:#5e1105}
+.btn.soft{background:#f2d9b9;border-color:#d9ad84;color:#761b0b}
+.btn.danger{background:#fff1e9;border-color:#dfb19c;color:#a33220}
+.product-row{background:#fffdf7;border-color:#e7c9aa}
+.product-row:hover{border-color:#ca936d;box-shadow:0 5px 14px rgba(87,34,13,.07)}
+.product-row strong{color:#4b160d}
+.product-row small{color:#94745e}
+.result-card{background:#fffdf7;border-color:#dcb18d}
+.result-name,.price{color:#76190b}
+.result-meta,.detail-label{color:#89664f}
+.tabs{background:#701607;border-color:#701607}
+.tabs button{color:#f9e6cb}
+.tabs button.active,.tabs button[aria-selected="true"]{background:#e95a1b;color:#fff4df}
+.tabs-indicator{background:#e95a1b}
+.stat{background:#fff8eb;border-color:#dfb992;box-shadow:none}
+.stat:nth-child(1){background:#e95418;color:#fff2dc}
+.stat:nth-child(1) .stat-label,.stat:nth-child(1) .stat-foot{color:#6b190b}
+.stat:nth-child(2){background:#fff8eb}
+.stat:nth-child(3){background:#f3d8b9}
+.stat:nth-child(4){background:#741808;color:#fff0d8}
+.stat:nth-child(4) .stat-label,.stat:nth-child(4) .stat-foot{color:#f2c9a4}
+.stat-value{color:#741808}
+.stat:nth-child(1) .stat-value{color:#741808}
+.stat:nth-child(4) .stat-value{color:#fff0d8}
+@media(max-width:760px){
+ .brand-mark-only{width:46px;min-width:46px}
+ .brand-mark-only img{width:46px;height:46px}
+ .panel-head{padding:16px 15px 13px}
+ .panel-body{padding:15px}
+ .scan-box{padding:13px}
+ .form-grid{gap:10px}
+}
+\n</style>
 </head>
 <body>
 <a class="skip-link" href="#stockTabs">Skip to stock desk</a>
 <div class="wrap">
-<header><a class="brand" href="./" aria-label="Somvanshi Stock home"><img src="../assets/somvanshi-mark.jpg" alt="Somvanshi farmer logo"><span><span class="brand-name">SOMVANSHI STOCK</span><span class="brand-sub">FERTILISER · SEED · INVENTORY</span></span></a><div class="header-right"><span class="status">LOCAL · THIS DEVICE</span><button class="btn small" id="backupTop">BACKUP</button></div></header>
+<header><a class="brand brand-mark-only" href="./" aria-label="Home"><img src="../assets/somvanshi-mark.jpg" alt="Somvanshi farmer logo"></a><div class="header-right"><span class="status">LOCAL · THIS DEVICE</span><button class="btn small" id="backupTop">BACKUP</button></div></header>
 <main>
 <section class="hero hero-farm" id="farmHero" aria-label="Somvanshi living pixel farm">
   <div class="farm-scene is-paused" id="farmScene" aria-hidden="true">
