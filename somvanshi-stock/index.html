@@ -8,7 +8,7 @@
 <link rel="icon" href="../assets/somvanshi-mark.jpg" type="image/jpeg"><link rel="shortcut icon" href="../assets/somvanshi-mark.jpg" type="image/jpeg"><link rel="apple-touch-icon" sizes="128x128" href="../assets/somvanshi-mark.jpg">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Yatra+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Yatra+One&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Sarpanch:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -1531,6 +1531,16 @@ header .header-right{margin-left:auto!important}
 @media(max-width:640px){
   .quick-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:clamp(65px,22vw,88px)!important}
   .quick-stats .stat{padding:clamp(6px,2vw,9px)!important}
+}
+
+
+/* Reference-matched serif numerals for the four inventory tiles */
+.quick-stats .stat-value{
+  font-family:'Playfair Display',Georgia,serif!important;
+  font-style:italic!important;
+  font-weight:700!important;
+  font-variant-numeric:oldstyle-nums!important;
+  letter-spacing:-.045em!important;
 }
 
 </style>
