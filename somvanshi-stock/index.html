@@ -888,6 +888,27 @@ footer{border-top:1px solid #D8A27D;color:#805044}
  .tabs button{gap:5px}
 }
 
+
+/* Hero refinement: let the warm orange become the display ink, not a panel. */
+.hero-farm{
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+}
+.hero-farm .farm-scene{opacity:.10!important}
+.hero-farm .farm-scene:after{
+ background:linear-gradient(90deg,rgba(255,244,223,.92) 0%,rgba(255,244,223,.78) 45%,rgba(255,244,223,.18) 100%)!important;
+}
+.hero-farm .deva-display,
+.hero-farm .deva-display span{
+ color:#E84E12!important;
+}
+.hero-farm .farm-copy h1{ text-shadow:none!important }
+@media(max-width:760px){
+ .hero-farm{padding:12px 0 15px!important;margin:20px 0 16px!important;min-height:0!important}
+ .hero-farm .farm-scene{opacity:.07!important}
+}
+
 </style>
 </head>
 <body>
