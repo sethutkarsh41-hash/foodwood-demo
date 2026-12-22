@@ -1420,6 +1420,69 @@ header .header-right{margin-left:auto!important}
   .quick-stats .stat-value{font-size:clamp(34px,10vw,48px)!important}
 }
 
+
+/* Restore the inventory overview + four-way navigation to the approved reference */
+.quick-stats{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-auto-rows:clamp(132px,43vw,190px)!important;
+ gap:2px!important;
+ padding:2px!important;
+ background:#a95030!important;
+ border:1px solid #a95030!important;
+ margin:0 0 17px!important;
+}
+.quick-stats .stat{
+ width:100%!important;height:100%!important;min-height:0!important;
+ aspect-ratio:auto!important;box-sizing:border-box!important;
+ padding:13px!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;display:flex!important;flex-direction:column!important;
+ justify-content:space-between!important;overflow:hidden!important;
+}
+.quick-stats .stat:after{display:none!important}
+.quick-stats .stat:nth-child(1){background:#e94d12!important}
+.quick-stats .stat:nth-child(2){background:#fff1d8!important}
+.quick-stats .stat:nth-child(3){background:#f2d7b8!important}
+.quick-stats .stat:nth-child(4){background:#761600!important}
+.quick-stats .stat:nth-child(1) .stat-label,.quick-stats .stat:nth-child(1) .stat-foot,.quick-stats .stat:nth-child(1) .stat-value,
+.quick-stats .stat:nth-child(2) .stat-label,.quick-stats .stat:nth-child(2) .stat-foot,.quick-stats .stat:nth-child(2) .stat-value{color:#681300!important}
+.quick-stats .stat:nth-child(3) .stat-label,.quick-stats .stat:nth-child(3) .stat-foot,.quick-stats .stat:nth-child(3) .stat-value{color:#8b2a12!important}
+.quick-stats .stat:nth-child(4) .stat-label,.quick-stats .stat:nth-child(4) .stat-foot,.quick-stats .stat:nth-child(4) .stat-value{color:#fff0d5!important}
+.quick-stats .stat-label{font:9px var(--mono)!important;letter-spacing:.12em!important}
+.quick-stats .stat-value{
+ font:700 clamp(30px,8vw,43px)/1.08 var(--serif)!important;
+ margin:0!important;letter-spacing:-.025em!important;
+ font-variant-numeric:lining-nums!important;
+}
+.quick-stats .stat-foot{font:10px var(--mono)!important;line-height:1.4!important}
+.tabs{
+ width:100%!important;max-width:100%!important;display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:0!important;padding:3px!important;margin:0 0 18px!important;
+ background:#761600!important;border:1px solid #a95030!important;
+ border-radius:2px!important;overflow:hidden!important;
+}
+.tabs-indicator{display:none!important}
+.tabs button{
+ min-width:0!important;flex:initial!important;
+ padding:12px 3px!important;border:0!important;
+ border-right:1px solid rgba(255,240,213,.22)!important;
+ background:#761600!important;color:#fff0d5!important;
+ border-radius:0!important;box-shadow:none!important;
+ font:10px var(--mono)!important;letter-spacing:.04em!important;
+}
+.tabs button:last-child{border-right:0!important}
+.tabs button.active{background:#e94d12!important;color:#681300!important;font-weight:800!important}
+.tabs button:hover{background:#c63d0d!important;color:#fff0d5!important}
+.tabs .deva-tab{font-family:"MyHindiHero","Yatra One",serif!important;font-size:clamp(12px,3.3vw,17px)!important;letter-spacing:0!important}
+.tab-icon{margin-right:3px!important}
+@media(max-width:640px){
+ .quick-stats{grid-auto-rows:clamp(132px,42vw,168px)!important}
+ .quick-stats .stat{padding:12px!important}
+ .quick-stats .stat-value{font-size:clamp(29px,8vw,40px)!important}
+ .tabs button{padding:10px 2px!important}
+}
+
 </style>
 </head>
 <body>
