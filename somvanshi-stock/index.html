@@ -545,6 +545,17 @@ dialog{border:1px solid var(--line2);border-radius:2px;background:var(--panel);c
 @media(max-width:370px){.status{display:none}.result-details{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.farm-scene{opacity:.2}}
 
+
+/* SHELL-STYLE INLINE SECTION NAVIGATION */
+.mobile-dock{display:grid;position:relative;z-index:2;inset:auto;left:auto;bottom:auto;transform:none;width:100%;max-width:none;min-height:58px;margin:18px 0 14px;padding:4px;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;border:1px solid #414244;border-radius:2px;background:#191a1c;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.mobile-dock a{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:8px;color:#a4a6a3;border:1px solid transparent;border-radius:1px;text-decoration:none;font:500 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;transition:background .16s,color .16s,border-color .16s}
+.mobile-dock a:hover{background:#252628;color:#f1f1ef}
+.mobile-dock a.dock-primary{background:#eee;color:#111;border-color:#eee}
+.mobile-dock a.dock-primary:hover{background:var(--lime);border-color:var(--lime)}
+.mobile-dock svg{width:17px;height:17px;flex:none}
+@media(max-width:620px){.mobile-dock{position:relative;left:auto;bottom:auto;transform:none;width:100%;max-width:none;min-height:54px;margin:15px 0 12px;padding:3px;border-radius:2px}.mobile-dock a{min-height:44px;gap:6px;font-size:8px;letter-spacing:.07em;border-radius:1px}footer{padding-bottom:22px}}
+@media print{.mobile-dock{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -603,6 +614,12 @@ dialog{border:1px solid var(--line2);border-radius:2px;background:var(--panel);c
 <div class="stat"><div class="stat-label">Units in stock</div><div class="stat-value" id="statUnits">0</div><div class="stat-foot">Across all products</div></div>
 <div class="stat"><div class="stat-label">Low stock</div><div class="stat-value" id="statLow">0</div><div class="stat-foot">At or below reorder level</div></div><div class="stat"><div class="stat-label">Retail stock value</div><div class="stat-value" id="statValue">₹0</div><div class="stat-foot">Current quantity × selling price</div></div>
 </section>
+<nav class="mobile-dock" aria-label="Quick navigation">
+  <a href="#productDesk" class="dock-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M8 8h2v2H8zM14 8h2v2h-2zM8 14h2v2H8zM14 14h2v2h-2z"/></svg><span>Scan</span></a>
+  <a href="#stockPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>Stock</span></a>
+  <a href="#historyTools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span>History</span></a>
+</nav>
+
 <section class="workspace" id="workspace">
 <div class="panel" id="productDesk">
 <div class="panel-head"><div><div class="panel-title">Product desk</div><div class="panel-kicker">SCAN, REGISTER OR UPDATE A PRODUCT</div></div><span class="eyebrow">01 / LOOKUP</span></div>
@@ -636,11 +653,7 @@ dialog{border:1px solid var(--line2);border-radius:2px;background:var(--panel);c
 </main>
 <footer><span>SOMVANSHI STOCK · SAIDPUR</span><span class="foot-right">BUILT FOR THE SHOP FLOOR · FERTILISER & SEED</span></footer>
 </div>
-<nav class="mobile-dock" aria-label="Quick navigation">
-  <a href="#productDesk" class="dock-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M8 8h2v2H8zM14 8h2v2h-2zM8 14h2v2H8zM14 14h2v2h-2z"/></svg><span>Scan</span></a>
-  <a href="#stockPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>Stock</span></a>
-  <a href="#historyTools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span>History</span></a>
-</nav>
+
 <dialog id="qrDialog"><div class="dialog-head"><div><strong id="qrTitle">Product QR</strong><div class="panel-kicker">PRINT THIS LABEL FOR THE PRODUCT</div></div><button class="btn small" id="closeQr">Close</button></div><div class="dialog-content"><div class="qr-wrap" id="qrCanvas"></div><div class="qr-caption" id="qrCodeCaption"></div><div class="tools-row" style="justify-content:center;margin-top:14px"><button class="btn primary" id="printQr">Print label</button><button class="btn" id="downloadQr">Download QR</button></div></div></dialog>
 <dialog id="editDialog"><div class="dialog-head"><strong>Edit product</strong><button class="btn small" id="closeEdit">Close</button></div><div class="dialog-content"><form id="editForm"><input type="hidden" id="editId"><div class="form-grid"><div class="field full"><label for="editName">Product name</label><input id="editName" required></div><div class="field"><label for="editCategory">Category</label><select id="editCategory"><option>Fertiliser</option><option>Seed</option><option>Pesticide</option><option>Other</option></select></div><div class="field"><label for="editUnit">Unit</label><select id="editUnit"><option>bag</option><option>kg</option><option>packet</option><option>bottle</option><option>litre</option><option>piece</option><option>quintal</option></select></div><div class="field"><label for="editPrice">Selling price ₹</label><input id="editPrice" type="number" min="0" step=".01" required></div><div class="field"><label for="editCost">Purchase price ₹</label><input id="editCost" type="number" min="0" step=".01"></div><div class="field"><label for="editLow">Low stock at</label><input id="editLow" type="number" min="0" step=".01"></div></div><div class="form-actions"><button class="btn primary" type="submit">Save changes</button><button class="btn danger" type="button" id="deleteProduct">Delete product</button></div></form></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
