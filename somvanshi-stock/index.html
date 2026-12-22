@@ -1048,7 +1048,98 @@ header{border-bottom:1px solid #d9b48f}
  .scan-box{padding:13px}
  .form-grid{gap:10px}
 }
-\n</style>
+\n
+/* SOMVANSHI UI POLISH — warm vermilion / oxblood / parchment */
+:root{
+  --paper:#fff0d8;--paper-soft:#fff7e9;--surface:#fff8eb;--surface-2:#f6dfc2;
+  --ink:#3b1b12;--brown:#741b0b;--brown-deep:#581306;--clay:#df4b16;
+  --muted:#806653;--line:#e4c6a5;--line-strong:#c98d62;
+  --green:#46664a;--red:#a73522;--amber:#9b5a19;
+  --sans:'Manrope',sans-serif;--serif:'Manrope',sans-serif;--mono:'DM Mono',monospace;
+  --shadow:0 3px 12px rgba(75,35,15,.055);--shadow-hover:0 8px 22px rgba(75,35,15,.09);
+}
+html{background:var(--paper)}
+body{background:linear-gradient(145deg,#fff3df 0%,#fbe9d0 58%,#fff4e2 100%);color:var(--ink);font-family:'Manrope',sans-serif}
+.brand-name,.brand-sub{display:none!important}
+.brand-mark-only{width:52px;min-width:52px}
+.brand-mark-only img{border-radius:2px}
+.hero-farm .farm-copy p{font:500 13px/1.8 'Manrope',sans-serif;color:#563326;max-width:440px}
+.hero-farm .hero-english-label{font:700 10px/1.4 'DM Mono',monospace;letter-spacing:.18em;color:#6f2918!important}
+.hero-farm .farm-eyebrow,.hero-farm .farm-signature{font-family:'DM Mono',monospace;color:#805b45!important}
+.hero-farm .farm-cta{font-family:'Manrope',sans-serif;font-weight:800;letter-spacing:.01em}
+.hero-farm .deva-display{font-family:'MyHindiHero','Sarpanch',sans-serif!important}
+.panel,.panel:hover{background:#fff8eb;border-color:#dfbd98;box-shadow:var(--shadow);border-radius:12px}
+.panel-head{background:#f7e4ca;border-bottom:1px solid #dfbd98}
+.panel-title{font:800 20px/1.2 'Manrope',sans-serif!important;letter-spacing:-.035em;color:#741b0b!important}
+.panel-kicker{font:600 9px/1.5 'DM Mono',monospace;color:#8a6b55;letter-spacing:.11em}
+.panel-body{background:#fff8eb}
+#productDesk .panel-head{background:#f6dfc2}
+#productDesk .panel-body{background:#fff8eb}
+#registerPanel{border-top:1px solid #e1c19d!important;padding-top:18px;margin-top:18px}
+#registerPanel>.eyebrow{color:#b94a22!important}
+#registerPanel>div:nth-child(2){font:800 22px/1.2 'Manrope',sans-serif!important;letter-spacing:-.04em;color:#741b0b!important}
+#registerPanel .note{color:#806653!important;line-height:1.75}
+.scan-box{background:#f7e4ca;border:1px solid #dfb891;border-radius:10px}
+.scan-title{font:800 14px/1.35 'Manrope',sans-serif;color:#57190d}
+.scan-hint{font:500 11px/1.65 'Manrope',sans-serif;color:#806653}
+.scan-actions .btn.primary{background:#eebc4c;border-color:#d9a33c;color:#4c210e}
+.scan-actions .btn.primary:hover{background:#e6aa2d}
+.scan-manual input,.field input,.field select,.searchbar input,.searchbar select{
+ background:#fffdf8!important;border:1px solid #d9b894!important;color:#3b1b12!important;
+ border-radius:8px!important;font:600 12px 'Manrope',sans-serif!important;
+ box-shadow:inset 0 1px 2px rgba(70,35,15,.035)!important;
+}
+.scan-manual input::placeholder,.field input::placeholder,.searchbar input::placeholder{color:#a58b77!important;font-weight:500}
+.field label{font:700 9px 'DM Mono',monospace!important;letter-spacing:.09em;color:#87644d!important}
+.field input:focus,.field select:focus,.searchbar input:focus,.searchbar select:focus{
+ border-color:#d64c1c!important;box-shadow:0 0 0 3px rgba(223,75,22,.13)!important
+}
+.btn{background:#fff8eb;border:1px solid #d8b28e;color:#65190c;border-radius:8px;font:800 11px 'Manrope',sans-serif;box-shadow:none}
+.btn:hover{background:#fffdf7;border-color:#c47b4d;box-shadow:0 4px 12px rgba(87,34,13,.07)}
+.btn.primary{background:#741b0b;border-color:#741b0b;color:#fff3df}
+.btn.primary:hover{background:#581306;border-color:#581306}
+.btn.soft{background:#f3dfc4;border-color:#dfbd98;color:#741b0b}
+.btn.danger{background:#fff0e8;border-color:#e1b9a5;color:#a73522}
+.code-chip{background:#f4e2c9;color:#741b0b}
+.product-row{background:#fffdf8;border-color:#e5c9a9;border-radius:9px}
+.product-row strong{font:800 13px 'Manrope',sans-serif;color:#3b1b12}
+.product-row small{font:500 9px/1.6 'DM Mono',monospace;color:#876d58}
+.row-price,.result-name,.price{font-family:'Manrope',sans-serif;color:#741b0b;font-weight:800}
+.result-card{background:#fffdf8;border-color:#dfbd98;border-radius:10px}
+.result-meta,.detail-label{font-family:'DM Mono',monospace;color:#806653}
+.result-details{border-color:#ead5bc}
+.detail-value{font:800 12px 'Manrope',sans-serif;color:#3b1b12}
+.tabs{background:#651608;border-color:#651608;border-radius:9px}
+.tabs button{font-family:'Manrope',sans-serif;color:#ffecd2}
+.tabs button.active,.tabs button[aria-selected="true"]{background:#e64b14;color:#fff5e4}
+.tabs-indicator{background:#e64b14}
+.tabs .deva-tab{font-family:'MyHindiHero','Sarpanch',sans-serif!important;font-weight:800}
+.stat{border-color:#dfbd98;box-shadow:none;border-radius:9px}
+.stat:nth-child(1){background:#e64b14;color:#fff2dc}
+.stat:nth-child(1) .stat-label,.stat:nth-child(1) .stat-foot{color:#641b0b}
+.stat:nth-child(2){background:#fff8eb}
+.stat:nth-child(3){background:#f3dfc4}
+.stat:nth-child(4){background:#741b0b;color:#fff0d8}
+.stat:nth-child(4) .stat-label,.stat:nth-child(4) .stat-foot{color:#f1c9a6}
+.stat-label{font:700 9px 'DM Mono',monospace;letter-spacing:.1em}
+.stat-value{font:800 28px 'Manrope',sans-serif;letter-spacing:-.05em;color:#741b0b}
+.stat:nth-child(1) .stat-value{color:#641b0b}
+.stat:nth-child(4) .stat-value{color:#fff0d8}
+.empty{background:#fffaf1;border-color:#dfbd98;color:#806653}
+.empty b{font:800 18px 'Manrope',sans-serif;color:#741b0b}
+.note{font:500 11px/1.75 'Manrope',sans-serif;color:#806653}
+.dialog-head,.dialog-content{background:#fff8eb}
+.toast{background:#581306;font-family:'Manrope',sans-serif}
+footer{font-family:'DM Mono',monospace;color:#806653}
+@media(max-width:620px){
+ .brand-mark-only{width:46px;min-width:46px}
+ .brand-mark-only img{width:46px;height:46px}
+ .panel-title{font-size:18px!important}
+ .hero-farm .farm-copy p{font-size:12px;line-height:1.75}
+ .stat-value{font-size:26px}
+}
+
+</style>
 </head>
 <body>
 <a class="skip-link" href="#stockTabs">Skip to stock desk</a>
