@@ -1,4 +1,4 @@
-const CACHE='somvanshi-stock-v21';
+const CACHE='somvanshi-stock-v22';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','./somvanshi-icon.png','./somvanshi-home.svg'];
 const EXTERNAL=[
   'https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js',
