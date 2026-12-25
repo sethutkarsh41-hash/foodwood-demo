@@ -1,5 +1,5 @@
-const CACHE='somvanshi-stock-v22';
-const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','./somvanshi-icon.png','./somvanshi-home.svg'];
+const CACHE='somvanshi-stock-v25';
+const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','./somvanshi-icon.png','./somvanshi-home.svg','./somvanshi-icon.png'];
 const EXTERNAL=[
   'https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js',
   'https://unpkg.com/lenis@1.3.32/dist/lenis.min.js',
