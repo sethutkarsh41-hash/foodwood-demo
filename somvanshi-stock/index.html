@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Somvanshi Stock. A precise product, price and inventory system.">
 <title>Somvanshi / Stock System</title>
-<link rel="icon" href="./somvanshi-home.svg?v=23" type="image/svg+xml" sizes="any">
-<link rel="apple-touch-icon" href="./somvanshi-home.svg?v=23">
+<link rel="icon" href="./somvanshi-home.svg?v=24" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="./somvanshi-icon.png?v=24">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.32/dist/lenis.css">
 <style>
@@ -422,7 +422,7 @@ footer{padding:21px 0 28px;border-top:1px solid var(--rule);display:flex;justify
                 <div class="field"><label for="pPrice">Selling price (₹) *</label><input class="field-input" id="pPrice" type="number" min="0" step="0.01" required placeholder="0.00"></div>
                 <div class="field"><label for="pCost">Purchase price (₹)</label><input class="field-input" id="pCost" type="number" min="0" step="0.01" placeholder="Optional"></div>
                 <div class="field"><label for="pLow">Low stock alert at</label><input class="field-input" id="pLow" type="number" min="0" step="0.01" value="5"></div>
-                <div class="field full"><label for="pCode">QR / product code</label><input class="field-input" id="pCode" type="text" autocomplete="off" placeholder="SCAN A CODE OR LEAVE BLANK"></div>
+                <div class="field full"><label for="pCode">QR / product code</label><div class="manual-lookup"><input class="field-input" id="pCode" type="text" autocomplete="off" placeholder="SCAN A CODE OR LEAVE BLANK"><button class="btn" id="scanProductCode" type="button">SCAN QR&nbsp; ↗</button></div><span class="field-hint">SCAN AN EXISTING LABEL TO FILL THIS CODE AUTOMATICALLY.</span></div>
               </div>
               <div class="form-actions"><button class="btn primary" type="submit">SAVE PRODUCT&nbsp; ↗</button><button class="btn ghost" id="resetForm" type="reset">CLEAR</button></div>
             </form>
@@ -502,6 +502,7 @@ const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matche
 let products=load(STORAGE_KEY,[]);
 let recent=load(RECENT_KEY,[]);
 let scanner=null;
+let scanPurpose="lookup";
 let activeQr='';
 let toastTimer=null;
 let lenis=null;
@@ -743,7 +744,9 @@ async function stopScan(){
   $('#startScan').disabled=false;
   $('#stopScan').disabled=true;
 }
-async function startScan(){
+async function startScan(purpose='lookup'){
+  if(scanner)return;
+  scanPurpose=purpose;
   if(!window.Html5Qrcode){notify('Camera scanner is unavailable. Enter the QR value manually.');return;}
   try{
     $('#reader').classList.remove('hidden');
@@ -754,10 +757,16 @@ async function startScan(){
       {facingMode:'environment'},
       {fps:12,qrbox:{width:230,height:230},aspectRatio:1},
       async decoded=>{
-        const value=decoded;
+        const value=String(decoded||'').trim();
         await stopScan();
-        $('#manualCode').value=value;
-        lookup(value);
+        if(scanPurpose==='register'){
+          $('#pCode').value=value;
+          $('#pCode').focus();
+          notify('QR code captured. Complete the product details.');
+        }else{
+          $('#manualCode').value=value;
+          lookup(value);
+        }
       },
       ()=>{}
     );
@@ -766,7 +775,11 @@ async function startScan(){
     notify('Camera unavailable. Allow camera access or enter the QR code manually.');
   }
 }
-$('#startScan').addEventListener('click',startScan);
+$('#startScan').addEventListener('click',()=>startScan('lookup'));
+$('#scanProductCode').addEventListener('click',()=>{
+  setPage('scan',false);
+  startScan('register');
+});
 $('#stopScan').addEventListener('click',stopScan);
 $('#lookupCode').addEventListener('click',()=>lookup($('#manualCode').value));
 $('#manualCode').addEventListener('keydown',event=>{
