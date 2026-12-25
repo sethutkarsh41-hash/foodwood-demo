@@ -9,7 +9,7 @@
   "theme_color": "#050505",
   "icons": [
     {
-      "src": "./somvanshi-icon.png?v=26",
+      "src": "./somvanshi-icon.png?v=27",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
