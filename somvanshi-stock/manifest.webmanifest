@@ -1,7 +1,7 @@
 {
-  "name": "Somvanshi Stock",
+  "name": "Somvanshi Stock / Inventory System",
   "short_name": "Somvanshi",
-  "description": "Somvanshi Stock — product lookup, pricing and stock control for fertiliser and seed inventory.",
+  "description": "A monochrome product identification, price control and inventory system.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,10 +9,10 @@
   "theme_color": "#050505",
   "icons": [
     {
-      "src": "../assets/somvanshi-mark.jpg",
-      "sizes": "128x128",
-      "type": "image/jpeg",
-      "purpose": "any"
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }
