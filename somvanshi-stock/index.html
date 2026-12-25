@@ -250,7 +250,7 @@ footer{padding:21px 0 28px;border-top:1px solid var(--rule);display:flex;justify
   .brand-title{font-size:11px;letter-spacing:.14em}.brand-subtitle{font-size:6px;letter-spacing:.1em}
   .topbar-right{gap:7px}.system-status,.system-id{display:none}
   .topbar-right .btn{min-height:31px;padding:5px 7px;font-size:7px}
-  main{padding:12px 0 92px}
+  main{padding:12px 0 24px}
   .hero{display:block;min-height:270px;padding:24px 17px 28px}
   .hero h1{font-size:clamp(55px,15vw,76px);margin:25px 0 15px}
   .hero-copy-bottom{display:block;max-width:95%}
@@ -268,9 +268,9 @@ footer{padding:21px 0 28px;border-top:1px solid var(--rule);display:flex;justify
   .stat-value{font-size:23px;margin-top:9px}
   .stat-foot{font-size:6px;margin-top:3px}
   .app-nav{
-    position:fixed;left:10px;right:10px;bottom:max(9px,env(safe-area-inset-bottom));z-index:120;
-    min-height:60px;margin:0;border:1px solid #666;background:rgba(5,5,5,.97);
-    box-shadow:0 8px 28px rgba(0,0,0,.55);backdrop-filter:blur(12px);
+    position:relative;inset:auto;z-index:1;
+    min-height:60px;margin:0 0 15px;border:1px solid var(--rule-strong);
+    background:#080808;box-shadow:none;backdrop-filter:none;
     grid-template-columns:repeat(4,minmax(0,1fr));
   }
   .nav-indicator{background:#f1f1ee}
