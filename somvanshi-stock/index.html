@@ -2023,6 +2023,68 @@ footer.editorial-footer{
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* FINAL RESPONSIVE OVERRIDES — replace legacy layout behaviour */
+html,body{background:#050505!important;color:#f3f3f3!important;color-scheme:dark!important}
+body{min-width:320px!important;overflow-x:hidden!important}
+.wrap{width:min(1320px,calc(100% - 40px))!important;max-width:100%!important;margin-inline:auto!important}
+.panel,.scan-box,.result-card,.product-row,.quick-stats,.stat,.searchbar input,.searchbar select,.field input,.field select,.code-chip{
+ background:#090909!important;color:#f3f3f3!important;border-color:#383838!important;box-shadow:none!important;border-radius:0!important
+}
+.panel-head{background:#0d0d0d!important;border-color:#383838!important}
+.panel-title,.product-row strong,.result-name,.detail-value,.scan-title{color:#f3f3f3!important}
+.panel-kicker,.note,.scan-hint,.product-row small,.stat-label,.stat-foot,.detail-label{color:#999!important}
+.tabs.editorial-tabs{
+ width:100%!important;max-width:100%!important;height:58px!important;min-height:58px!important;max-height:58px!important;
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:1fr!important;
+ align-items:stretch!important;align-content:stretch!important;overflow:hidden!important;
+ position:relative!important;inset:auto!important;transform:none!important;
+ margin:0 0 18px!important;padding:0!important;background:#080808!important;border:1px solid #454545!important;
+}
+.tabs.editorial-tabs button{
+ width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-height:none!important;
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+ gap:8px!important;padding:8px 4px!important;margin:0!important;
+ background:transparent!important;color:#aaa!important;border:0!important;border-right:1px solid #333!important;
+ font:600 10px var(--mono)!important;letter-spacing:.06em!important;white-space:nowrap!important;
+}
+.tabs.editorial-tabs button:last-child{border-right:0!important}
+.tabs.editorial-tabs button.active{background:#f1f1f1!important;color:#050505!important}
+.tabs.editorial-tabs .tab-icon{font:9px var(--mono)!important;color:inherit!important}
+.tabs.editorial-tabs .deva-tab{font:600 10px var(--mono)!important;letter-spacing:.06em!important;color:inherit!important}
+.tabs.editorial-tabs .tabs-indicator{display:none!important}
+.page{min-width:0!important}
+.page:not(.active){display:none!important}
+@media(max-width:900px){
+ .wrap{width:calc(100% - 24px)!important}
+ header.masthead{height:64px!important}
+ main{padding:16px 0 100px!important}
+ .hero-farm.editorial-hero{min-height:250px!important;padding:24px 18px!important;margin-bottom:12px!important}
+ .farm-copy{width:100%!important;max-width:100%!important}
+ .deva-display{font-size:clamp(48px,12vw,78px)!important}
+ .quick-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .tabs.editorial-tabs{
+  position:fixed!important;left:12px!important;right:12px!important;top:auto!important;bottom:max(10px,env(safe-area-inset-bottom))!important;
+  z-index:999!important;width:auto!important;height:64px!important;min-height:64px!important;max-height:64px!important;
+  margin:0!important;background:rgba(5,5,5,.98)!important;border:1px solid #555!important;
+  box-shadow:0 8px 30px rgba(0,0,0,.7)!important;backdrop-filter:blur(14px)!important;
+ }
+ .tabs.editorial-tabs button{
+  flex-direction:column!important;gap:4px!important;padding:6px 2px!important;
+  font-size:8px!important;line-height:1.1!important;
+ }
+ .tabs.editorial-tabs .tab-icon{font-size:9px!important}
+ .tabs.editorial-tabs .deva-tab{font-size:8px!important}
+ .lower{grid-template-columns:1fr!important}
+}
+@media(max-width:420px){
+ .status,.header-code{display:none!important}
+ .hero-farm.editorial-hero{min-height:225px!important}
+ .deva-display{font-size:clamp(43px,13vw,60px)!important}
+ .form-grid{grid-template-columns:1fr 1fr!important}
+ .panel-head{padding:13px!important}
+ .panel-body{padding:13px!important}
+}
 </style>
 </head>
 <body>
