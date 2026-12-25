@@ -9,10 +9,10 @@
   "theme_color": "#050505",
   "icons": [
     {
-      "src": "./somvanshi-home.svg?v=23",
+      "src": "./somvanshi-icon.png?v=24",
       "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
