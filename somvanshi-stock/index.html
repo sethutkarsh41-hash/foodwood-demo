@@ -41,7 +41,7 @@ a{color:inherit}
 [hidden],.hidden{display:none!important}
 .skip-link{position:absolute;left:-9999px;top:8px;z-index:200;background:#fff;color:#000;padding:10px}
 .skip-link:focus{left:10px}
-.app-shell{width:min(1480px,100% - 64px);margin:0 auto;padding-bottom:28px}
+.app-shell{width:min(1480px,calc(100% - 64px));margin:0 auto;padding-bottom:28px}
 .topbar{
   min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;
   border-bottom:1px solid var(--rule);
@@ -91,7 +91,7 @@ main{padding:26px 0 70px}
 .btn.danger{border-color:#777;color:#fff}
 .btn.small{min-height:32px;padding:7px 10px;font-size:8px}
 .btn:disabled{background:#151515;color:#777;border-color:#333}
-.hero-art{position:relative;z-index:1;width:100%;max-width:280px;justify-self:end}
+.hero-art{position:relative;z-index:1;width:100%;max-width:280px;justify-self:end;pointer-events:none}
 .orbit-stage{display:block;width:100%;height:auto;overflow:visible}
 .orbit-ring{fill:none;stroke:#f1f1ee;stroke-width:1;opacity:.4}
 .orbit-cross{stroke:#f1f1ee;stroke-width:1;opacity:.55}
@@ -610,7 +610,7 @@ function initMotion(){
       .from('.hero-copy-bottom',{opacity:0,y:10,duration:.35},'-=.2')
       .from('.hero-art',{opacity:0,x:12,duration:.45},'-=.25');
     const orbit=gsap.to('.orbit-rotator',{rotation:360,duration:36,repeat:-1,ease:'none',transformOrigin:'50% 50%'});
-    const barcode=gsap.fromTo('.barcode-beam',{x:-4,opacity:.12},{x:260,opacity:.75,duration:3.2,repeat:-1,yoyo:true,ease:'none'});
+    const barcode=gsap.fromTo('.barcode-beam',{x:-4,opacity:.12},{x:Math.max(60,($('.hero-barcode')?.clientWidth||280)-28),opacity:.75,duration:3.2,repeat:-1,yoyo:true,ease:'none'});
     heroLoops=[orbit,barcode];
     const setMotionState=()=>{
       const visible=!document.hidden;
